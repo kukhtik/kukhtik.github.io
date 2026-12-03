@@ -40,6 +40,14 @@ def main() -> int:
         else:
             print(f"WARNING: missing {src}")
 
+    # standalone pages that live outside the console builder
+    extras = ROOT / "extras"
+    if extras.exists():
+        for page in sorted(extras.iterdir()):
+            if page.is_dir() and (page / "index.html").exists():
+                shutil.copytree(page, dist / page.name, dirs_exist_ok=True)
+                print(f"EXTRA: copied {page.name}/")
+
     pages = len(list(dist.rglob("*.html")))
     print(f"BUILD OK: {pages} pages in dist/")
     return 0
