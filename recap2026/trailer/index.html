@@ -3,1225 +3,461 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Итоги 2026 — чёрный ящик машины</title>
-<meta name="description" content="Итоги 2026 глазами машины и агентов: 1 311 коммитов, 11 302 сообщения, 5 947 вызовов инструментов, 119 видео. 34 кадра бортового журнала.">
-<link rel="canonical" href="https://kukhto.is-a.dev/recap2026/">
-<meta name="theme-color" content="#0A0A0B">
-<meta property="og:title" content="Итоги 2026 — чёрный ящик машины">
-<meta property="og:description" content="34 кадра бортового журнала: код, сообщения, инструменты, токены, браузер, железо. Один факт на экран.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://kukhto.is-a.dev/recap2026/">
+<title>2026 — сборка года · трейлер</title>
+<meta name="description" content="2026: год собран из 1 311 коммитов, 59 репозиториев и 1,066 млрд токенов. 12 сцен.">
+<link rel="stylesheet" href="fonts.css">
 <style>
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/golos-text-400-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/golos-text-400-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/golos-text-500-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/golos-text-500-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/golos-text-700-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/golos-text-700-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jetbrains-mono-400-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jetbrains-mono-400-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/jetbrains-mono-700-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/jetbrains-mono-700-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/unbounded-600-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/unbounded-600-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/unbounded-800-cyr.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/unbounded-800-lat.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
 :root{
-  --bg:#0A0A0B; --panel:#101012; --ink:#F1EDE4; --dim:#8A867C;
-  --line:rgba(241,237,228,.14); --line-strong:rgba(241,237,228,.28);
-  --accent:#FF4D12; --accent-paper:#B02E00;
-  --paper:#E9E4D8; --paper-ink:#121110; --paper-dim:#5C584F;
-  --paper-line:rgba(18,17,16,.18); --paper-line-strong:rgba(18,17,16,.34);
-  --display:'Unbounded',system-ui,sans-serif;
-  --text:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.16,1,.3,1);
+  --cream:#F3EBDD;--ink:#0E0E0C;--red:#FF3B1F;--blue:#1D3BFF;--lime:#D6FF3F;
+  --display:'Unbounded',sans-serif;--text:'Golos Text',Arial,sans-serif;--mono:'JetBrains Mono',monospace;
+  --dur:3.6s;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-html{font-size:calc(100vh / 192);font-size:calc(100dvh / 192)}
-body{background:#050505;color:var(--ink);font-family:var(--text);font-weight:400;
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{margin:0;padding:0;box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html,body{height:100%;background:var(--ink);overflow:hidden}
+body{font-family:var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-b,strong{font-weight:700}
-.sr-only{position:absolute;left:-10000px;top:0;width:auto;height:auto;overflow:visible;white-space:nowrap}
-
-/* ── phone ───────────────────────────────────────────────────────── */
-#phone{position:relative;width:min(100vw,calc(100dvh * 9 / 16));height:min(100dvh,calc(100vw * 16 / 9));
-  background:var(--bg);overflow:hidden;isolation:isolate;
-  box-shadow:0 40px 140px rgba(0,0,0,.75),0 0 0 1px rgba(241,237,228,.06)}
-@media (max-aspect-ratio:9/16){#phone{width:100vw;height:100dvh;box-shadow:none}}
-#stage{position:absolute;inset:0;will-change:transform}
-.slide{position:absolute;left:0;right:0;top:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
-  visibility:hidden;pointer-events:none;display:none;--halo:#2A1208}
-.slide.near{display:block;visibility:visible}
-.slide.near *{animation-play-state:running}
-.slide:not(.near) *{animation-play-state:paused}
-.slide.paper{background:var(--paper);color:var(--paper-ink)}
-.slide.paper{--line:var(--paper-line);--line-strong:var(--paper-line-strong);--dim:var(--paper-dim)}
-.slide.paper .kicker{color:var(--accent-paper)}
-.slide.paper .kicker .rec{background:var(--accent-paper)}
-.slide.paper .kicker .ix{color:var(--paper-dim)}
-
-/* ── background layers ──────────────────────────────────────────── */
-.bg{position:absolute;inset:-6%;pointer-events:none;overflow:hidden}
-.halo{position:absolute;left:50%;bottom:-38%;width:120rem;height:90rem;margin-left:-60rem;
-  background:radial-gradient(closest-side,var(--halo),transparent 72%);opacity:.5;
-  animation:drift 22s ease-in-out infinite alternate;will-change:transform}
-.grid{position:absolute;inset:0;opacity:.55;
-  background-image:linear-gradient(to right,rgba(241,237,228,.035) 1px,transparent 1px),
-                   linear-gradient(to bottom,rgba(241,237,228,.035) 1px,transparent 1px);
-  background-size:6rem 6rem}
-.slide.paper .grid{background-image:linear-gradient(to right,rgba(18,17,16,.06) 1px,transparent 1px),
-                   linear-gradient(to bottom,rgba(18,17,16,.06) 1px,transparent 1px)}
-.rotor{position:absolute;left:50%;top:calc(50% - 120rem);width:2px;height:120rem;margin-left:-1px;
-  transform-origin:50% 100%;opacity:.65;
-  background:linear-gradient(to top,rgba(255,77,18,.18),rgba(255,77,18,.04) 55%,transparent 75%);
-  animation:spin 120s linear infinite;will-change:transform}
-.slide.paper .rotor{background:linear-gradient(to top,rgba(176,46,0,.16),rgba(176,46,0,.04) 55%,transparent 75%)}
-.scan{position:absolute;left:0;right:0;top:-18rem;height:18rem;
-  background:linear-gradient(to bottom,transparent,rgba(241,237,228,.035) 40%,rgba(241,237,228,.085) 50%,rgba(241,237,228,.03) 60%,transparent);
-  animation:scan 9s linear infinite;will-change:transform}
-.slide.paper .scan{background:linear-gradient(to bottom,transparent,rgba(18,17,16,.025) 40%,rgba(18,17,16,.06) 50%,rgba(18,17,16,.02) 60%,transparent)}
-.vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 92% at 50% 28%,transparent 38%,rgba(0,0,0,.52) 100%),
-             linear-gradient(to bottom,rgba(0,0,0,.34),transparent 17%,transparent 80%,rgba(0,0,0,.46))}
-.slide.paper .vig{background:radial-gradient(120% 92% at 50% 30%,transparent 46%,rgba(92,80,60,.14) 100%),
-             linear-gradient(to bottom,rgba(92,80,60,.07),transparent 20%,transparent 82%,rgba(92,80,60,.11))}
-.bgtype{position:absolute;left:-8rem;top:12rem;font-family:var(--display);font-weight:800;
-  font-size:48rem;line-height:.8;letter-spacing:-.06em;white-space:nowrap;
-  color:rgba(241,237,228,.045);
-  animation:slideType 46s linear infinite alternate;will-change:transform}
-.slide.paper .bgtype{color:rgba(18,17,16,.05)}
-@keyframes drift{0%{transform:translate3d(-6rem,2rem,0) scale(1)}100%{transform:translate3d(8rem,-4rem,0) scale(1.1)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes scan{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,210rem,0)}}
-@keyframes slideType{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-14rem,0,0)}}
-
-/* crop marks */
-.marks i{position:absolute;width:1.2rem;height:1.2rem;border-color:var(--line-strong);opacity:.5;pointer-events:none}
-.marks i:nth-child(1){left:4rem;top:4rem;border-left:1px solid;border-top:1px solid}
-.marks i:nth-child(2){right:4rem;top:4rem;border-right:1px solid;border-top:1px solid}
-.marks i:nth-child(3){left:4rem;bottom:4rem;border-left:1px solid;border-bottom:1px solid}
-.marks i:nth-child(4){right:4rem;bottom:4rem;border-right:1px solid;border-bottom:1px solid}
-
-/* ── composition ────────────────────────────────────────────────── */
-.wrap{position:absolute;inset:0;padding:17rem 6.8rem 16rem;display:flex;flex-direction:column;justify-content:center}
-.wrap.bottom{justify-content:flex-end}
-.wrap.top{justify-content:flex-start;padding-top:19rem}
-.wrap.center{align-items:center;text-align:center}
-.kicker{position:absolute;top:calc(10.6rem + env(safe-area-inset-top,0px));left:6.8rem;right:6.8rem;display:flex;align-items:center;
-  gap:1.4rem;font-family:var(--mono);font-weight:400;font-size:2.1rem;line-height:1;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);z-index:6}
-.kicker .rec{width:.9rem;height:.9rem;background:var(--accent);flex:none;animation:rec 1.6s steps(1,end) infinite}
-.kicker .bar{height:1px;background:var(--line);flex:1}
-.kicker .ix{color:var(--dim);letter-spacing:.16em;white-space:nowrap}
-@keyframes rec{0%,55%{opacity:1}56%,100%{opacity:.18}}
-
-/* ── type utilities ─────────────────────────────────────────────── */
-.display{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.9}
-.num{font-family:var(--display);font-weight:800;font-size:24rem;line-height:.8;letter-spacing:-.055em;
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{position:relative;width:1080px;height:1920px;flex:none;background:var(--cream);overflow:hidden;
+  transform-origin:center center;--chrome:var(--ink)}
+#phone.dark{--chrome:var(--cream)}
+.scene{position:absolute;inset:0;padding:168px 86px 154px;display:flex;flex-direction:column;
+  justify-content:space-between;transform:translateY(100%);transition:transform .82s cubic-bezier(.76,0,.24,1);
+  will-change:transform;overflow:hidden;z-index:1}
+.scene.before{transform:translateY(-100%)}
+.scene.on{transform:translateY(0);z-index:2}
+#phone.static .scene{transition:none}
+.scene[data-bg="cream"]{background:var(--cream);color:var(--ink)}
+.scene[data-bg="blue"]{background:var(--blue);color:var(--cream)}
+.scene[data-bg="red"]{background:var(--red);color:var(--ink)}
+.scene[data-bg="lime"]{background:var(--lime);color:var(--ink)}
+.scene[data-bg="ink"]{background:var(--ink);color:var(--cream)}
+.scene-top{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex:none}
+.kicker{font-family:var(--mono);font-size:21px;letter-spacing:.18em;text-transform:uppercase;line-height:1.3}
+.tiny{font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;opacity:.62}
+.scene-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0;padding:18px 0}
+.scene-bot{flex:none;border-top:3px solid currentColor;padding-top:22px;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:30px}
+.h1{font-family:var(--display);font-weight:800;font-size:94px;line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
+.h1.sm{font-size:74px}
+.h1 .red{color:var(--red)}
+.h1 .blue{color:var(--blue)}
+.huge{font-family:var(--display);font-weight:800;font-size:300px;line-height:.78;letter-spacing:-.07em;
   font-variant-numeric:tabular-nums;white-space:nowrap}
-.num.xl{font-size:30rem}
-.num.lg{font-size:21rem}
-.num.md{font-size:15rem}
-.num.sm{font-size:10rem}
-.cap{font-family:var(--text);font-weight:500;font-size:3.6rem;line-height:1.18;margin-top:2.6rem;letter-spacing:-.01em}
-.sub{font-family:var(--text);font-size:2.9rem;line-height:1.5;color:var(--dim);margin-top:2rem;max-width:34ch}
-.sub b{color:var(--ink);font-weight:700}
-.paper .sub b{color:var(--paper-ink)}
-.lead{font-family:var(--text);font-size:3.8rem;line-height:1.32;max-width:26ch;letter-spacing:-.01em}
-.mono{font-family:var(--mono);font-size:2.1rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase}
-.tag{display:inline-flex;align-items:center;gap:1rem;font-family:var(--mono);font-size:1.9rem;line-height:1;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
-  border:1px solid currentColor;padding:1.1rem 1.4rem .9rem}
-.paper .tag{color:var(--accent-paper)}
-.accent{color:var(--accent)}
-.paper .accent{color:var(--accent-paper)}
-.rule{height:1px;background:var(--line);margin:3rem 0}
-.rule.accent-rule{background:var(--accent);height:2px}
-
-/* entrance */
-.rise{opacity:0;transform:translateY(2.4rem);
-  transition:opacity .6s ease,transform .8s var(--ease);
-  transition-delay:calc(var(--i,0) * 90ms + 120ms)}
-.slide.active .rise,.slide.preview .rise{opacity:1;transform:none}
-.slide.near:not(.active):not(.preview) .rise{opacity:1;transform:none;transition:none}
-.slice{overflow:hidden;display:block}
-.slice > *{display:block;transform:translateY(110%);transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
-.slide.active .slice > *,.slide.preview .slice > *{transform:none}
-
-/* ── chrome ─────────────────────────────────────────────────────── */
-#prog{position:absolute;top:calc(2.4rem + env(safe-area-inset-top,0px));left:2.2rem;right:2.2rem;z-index:30;display:flex;gap:.3rem;height:2px}
-.seg{flex:1;background:rgba(241,237,228,.16);overflow:hidden;transition:background .3s}
-.seg > i{display:block;height:100%;width:0;background:var(--ink)}
-.seg.done{background:rgba(241,237,228,.38)}
-.seg.now{background:rgba(255,77,18,.35)}
-.seg.now > i{background:var(--accent)}
-#phone.paper-on #prog .seg{background:rgba(18,17,16,.18)}
-#phone.paper-on #prog .seg.done{background:rgba(18,17,16,.45)}
-#phone.paper-on #prog .seg.now > i{background:var(--accent-paper)}
-
-#hud{position:absolute;left:6.8rem;right:6.8rem;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));z-index:30;display:flex;
-  justify-content:space-between;align-items:flex-end;pointer-events:none;
-  font-family:var(--mono);font-size:1.9rem;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-#hud .hint{display:flex;align-items:center;gap:1rem;transition:opacity .4s}
-#hud .hint b{font-weight:400;color:var(--ink)}
-#hud .hint i{font-style:normal;display:inline-block;animation:bob 1.8s ease-in-out infinite}
-#phone.paper-on #hud{color:var(--paper-dim)}
-#phone.paper-on #hud .hint b{color:var(--paper-ink)}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5rem)}}
-#ticker{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:4.2rem;z-index:29;overflow:hidden;
-  border-top:1px solid var(--line);font-family:var(--mono);font-size:1.7rem;line-height:4.2rem;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap;
-  opacity:.85;background:linear-gradient(to right,rgba(10,10,11,.9),rgba(10,10,11,.4) 12%,rgba(10,10,11,.4) 88%,rgba(10,10,11,.9))}
-#phone.paper-on #ticker{border-color:var(--paper-line);color:var(--paper-dim);
-  background:linear-gradient(to right,rgba(233,228,216,.92),rgba(233,228,216,.4) 12%,rgba(233,228,216,.4) 88%,rgba(233,228,216,.92))}
-#ticker .track{display:inline-block;white-space:nowrap;animation:ticker 26s linear infinite;will-change:transform}
-#ticker .track span{padding-right:3.2rem}
-#ticker .track b{font-weight:400;color:var(--ink)}
-#phone.paper-on #ticker .track b{color:var(--paper-ink)}
-@keyframes ticker{to{transform:translate3d(-50%,0,0)}}
-
-#grain{position:absolute;inset:0;pointer-events:none;z-index:40;opacity:.055;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.7'/></svg>");
-  background-size:180px 180px}
-
-#frame-meta{position:fixed;left:4rem;right:4rem;bottom:3.4rem;z-index:50;display:flex;justify-content:space-between;
-  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,237,228,.34);pointer-events:none}
-#frame-side-l,#frame-side-r{position:fixed;top:50%;z-index:50;writing-mode:vertical-rl;
-  font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(241,237,228,.26);pointer-events:none}
-#frame-side-l{left:4rem;transform:translateY(-50%) rotate(180deg)}
-#frame-side-r{right:4rem;transform:translateY(-50%)}
-@media (max-width:1100px){#frame-meta,#frame-side-l,#frame-side-r{display:none}}
-
-/* ── rating ─────────────────────────────────────────────────────── */
-.rating{margin-top:4rem;border-bottom:1px solid var(--line)}
-.rrow{position:relative;display:grid;grid-template-columns:5.6rem 1fr auto;column-gap:2rem;align-items:baseline;
-  padding:2.3rem 0 1.7rem;border-top:1px solid var(--line)}
-.rrow .rk{font-family:var(--mono);font-weight:700;font-size:1.9rem;letter-spacing:.1em;color:var(--dim)}
-.rrow .nm{font-family:var(--display);font-weight:600;font-size:3.4rem;line-height:1;letter-spacing:-.02em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rrow .vl{font-family:var(--mono);font-weight:700;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
-.rrow .rb{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);
-  transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 70ms + 260ms)}
-.slide.active .rrow .rb,.slide.preview .rrow .rb{transform:scaleX(var(--w,0))}
-.rrow.hot .rk{color:var(--accent)}
-.rrow.hot .nm{font-weight:800}
-
-/* ── timeline / bars ────────────────────────────────────────────── */
-.tl{display:flex;align-items:flex-end;gap:1.1rem;height:48rem;margin-top:4rem;padding-bottom:3.6rem;
-  border-bottom:1px solid var(--line)}
-.tcol{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.tcol i{display:block;width:100%;height:calc(var(--h) * 100%);background:var(--ink);
-  transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ease);
-  transition-delay:calc(var(--i,0) * 60ms + 180ms)}
-.slide.active .tcol i,.slide.preview .tcol i{transform:scaleY(1)}
-.tcol.zero i{height:2px;background:var(--line-strong)}
-.tcol.hot i{background:var(--accent)}
-.tcol .tv{position:absolute;top:calc(100% - var(--h) * 100% - 3rem);font-family:var(--mono);font-weight:700;
-  font-size:1.8rem;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
-.tcol .tm{position:absolute;top:100%;margin-top:1.1rem;font-family:var(--mono);font-size:1.7rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.tcol.hot .tm{color:var(--ink)}
-
-/* ── rose ───────────────────────────────────────────────────────── */
-.rose{position:relative;width:62rem;height:62rem;margin:2rem auto 0}
-.rose i{position:absolute;left:50%;bottom:50%;width:.55rem;height:calc(var(--v) * 27rem);
-  background:var(--ink);transform-origin:50% 100%;
-  transform:translateX(-50%) rotate(var(--a)) scaleY(0);
-  transition:transform .8s var(--ease);transition-delay:calc(var(--i,0) * 18ms + 120ms)}
-.slide.active .rose i,.slide.preview .rose i{transform:translateX(-50%) rotate(var(--a)) scaleY(1)}
-.rose i.hot{background:var(--accent);width:.9rem}
-.rose .sweep{position:absolute;left:50%;bottom:50%;width:1px;height:28rem;transform-origin:50% 100%;
-  background:linear-gradient(to top,rgba(255,77,18,.35),transparent);
-  animation:sweep 14s linear infinite}
-@keyframes sweep{to{transform:rotate(360deg)}}
-.rose .lab{position:absolute;font-family:var(--mono);font-size:1.7rem;letter-spacing:.12em;color:var(--dim)}
-.rose .l0{left:50%;top:-2.6rem;transform:translateX(-50%)}
-.rose .l6{right:-2.4rem;top:50%;transform:translateY(-50%)}
-.rose .l12{left:50%;bottom:-2.6rem;transform:translateX(-50%)}
-.rose .l18{left:-2.4rem;top:50%;transform:translateY(-50%)}
-
-/* ── meter ──────────────────────────────────────────────────────── */
-.meter{position:relative;height:9rem;margin-top:4.2rem;border:1px solid var(--line-strong);overflow:hidden}
-.meter .fill{position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;
-  transition:transform 1.2s var(--ease);transition-delay:.2s}
-.slide.active .meter .fill,.slide.preview .meter .fill{transform:scaleX(var(--v,.574))}
-.meter .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(10,10,11,.28) calc(10% - 1px) 10%)}
-.meter .mlab{position:absolute;left:1.6rem;top:50%;transform:translateY(-50%);font-family:var(--mono);
-  font-weight:700;font-size:2rem;letter-spacing:.1em;color:#0A0A0B;mix-blend-mode:normal;z-index:2}
-.meter .mval{position:absolute;right:1.6rem;top:50%;transform:translateY(-50%);font-family:var(--mono);
-  font-weight:700;font-size:2rem;letter-spacing:.04em;color:#0A0A0B;z-index:2}
-
-/* ── compare / split ────────────────────────────────────────────── */
-.split{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:3.2rem;align-items:end;margin-top:3rem}
-.split .vr{background:var(--line-strong);align-self:stretch}
-.split .side .k{font-family:var(--mono);font-size:1.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.split .side .n{font-family:var(--display);font-weight:800;font-size:9rem;line-height:.86;letter-spacing:-.05em;margin-top:1.4rem;font-variant-numeric:tabular-nums}
-.split .side .n small{font-size:.42em;letter-spacing:0}
-.split .side.hot .n{color:var(--accent)}
-.badge{display:inline-block;margin-top:2.4rem;border:1px solid var(--accent);color:var(--accent);
-  font-family:var(--mono);font-weight:700;font-size:2.2rem;letter-spacing:.04em;padding:1.2rem 1.6rem .9rem}
-
-/* ── tokens ─────────────────────────────────────────────────────── */
-.tokens{margin-top:4rem;border-top:1px solid var(--line)}
-.trow{padding:2.6rem 0 2.2rem;border-bottom:1px solid var(--line)}
-.trow .th{display:flex;justify-content:space-between;align-items:baseline;gap:2rem}
-.trow .tl2{font-family:var(--mono);font-size:1.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.trow .tv2{font-family:var(--display);font-weight:600;font-size:4.4rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.trow .tt{margin-top:1.6rem;height:1.2rem;background:rgba(241,237,228,.1);position:relative}
-.trow .tf{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
-.slide.active .trow .tf,.slide.preview .trow .tf{transform:scaleX(var(--v,1))}
-.trow.hot .tv2{color:var(--accent)}
-.trow.hot .tf{background:var(--accent)}
-
-/* ── collectible ────────────────────────────────────────────────── */
-.collect{position:relative;margin-top:3rem;border:1px solid var(--line-strong);padding:4.2rem 3.8rem 3.4rem;
-  background:linear-gradient(150deg,rgba(241,237,228,.055),rgba(241,237,228,.012) 55%,transparent)}
-.collect::before,.collect::after{content:"";position:absolute;width:1.4rem;height:1.4rem;border:1px solid var(--accent)}
-.collect::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
-.collect::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.collect .serial{font-family:var(--mono);font-size:1.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.collect .ctitle{font-family:var(--display);font-weight:600;font-size:3.4rem;line-height:1;letter-spacing:-.02em;margin-top:2.4rem}
-.collect .cval{font-family:var(--display);font-weight:800;font-size:14rem;line-height:.82;letter-spacing:-.05em;margin-top:2rem;font-variant-numeric:tabular-nums}
-.collect .csub{font-family:var(--mono);font-size:1.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:1.8rem}
-.collect .quote{margin-top:3rem;padding-top:2.6rem;border-top:1px solid var(--line);font-size:2.8rem;line-height:1.35}
-.collect .quote span{color:var(--dim);display:block;margin-top:1.2rem;font-size:2rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
-
-/* ── award / stamps ─────────────────────────────────────────────── */
-.award{position:relative;margin-top:2rem;display:flex;flex-direction:column;align-items:center;text-align:center}
-.seal{position:relative;width:44rem;height:44rem;animation:sealSpin 40s linear infinite}
-.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.seal .ring{fill:none;stroke:var(--accent-paper);stroke-width:2;stroke-dasharray:5 7}
-.seal .rtext{fill:var(--accent-paper);font-family:var(--mono);font-size:13px;letter-spacing:3.4px;text-transform:uppercase}
-.seal .core{position:absolute;inset:5.4rem;border:2px solid var(--accent-paper);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:1rem}
-.seal .core .aw{font-family:var(--display);font-weight:800;font-size:4.6rem;line-height:.95;letter-spacing:-.03em;color:var(--accent-paper)}
-.seal .core .av{font-family:var(--mono);font-weight:700;font-size:2.4rem;letter-spacing:.04em}
-.seal .core .al{font-family:var(--mono);font-size:1.3rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim)}
-@keyframes sealSpin{to{transform:rotate(360deg)}}
-.award .awsub{margin-top:2.6rem;font-family:var(--mono);font-size:1.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
-.stamps{display:flex;flex-direction:column;gap:2.2rem;margin-top:3rem}
-.stamp{align-self:flex-start;border:2px solid var(--accent-paper);padding:1.8rem 2.4rem 1.4rem;transform:rotate(-2.4deg)}
-.stamp:nth-child(2){align-self:flex-end;transform:rotate(2.8deg)}
-.stamp:nth-child(3){transform:rotate(-1.2deg)}
-.stamp .st{font-family:var(--display);font-weight:800;font-size:4.4rem;line-height:.92;letter-spacing:.06em;color:var(--accent-paper);text-transform:uppercase}
-.stamp .ss{font-family:var(--mono);font-size:1.4rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);margin-top:1rem}
-
-/* ── field ──────────────────────────────────────────────────────── */
-.field{position:relative;height:52rem;margin-top:3.6rem;border:1px solid var(--line);overflow:hidden}
-.field .dot{position:absolute;width:.9rem;height:.9rem;border-radius:50%;background:var(--ink);opacity:.5;
-  transform:translate(-50%,-50%)}
-.field .dot.hot{width:1.5rem;height:1.5rem;background:var(--accent);opacity:1}
-.field .flab{position:absolute;transform:translate(1.6rem,-50%);font-family:var(--mono);font-size:1.5rem;
-  letter-spacing:.06em;color:var(--dim);white-space:nowrap}
-.field .flab b{color:var(--ink);font-weight:700}
-.field .flab.hot b{color:var(--accent)}
-.field .fnum{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
-.field .fnum .fn{font-family:var(--display);font-weight:800;font-size:12rem;line-height:.8;letter-spacing:-.05em;color:rgba(241,237,228,.10)}
-.field .fnum .fl{font-family:var(--mono);font-size:1.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:1rem}
-
-/* ── log ────────────────────────────────────────────────────────── */
-.log{margin-top:3.6rem;border-top:1px solid var(--line)}
-.lrow{display:grid;grid-template-columns:2.4rem 1fr auto;gap:2rem;align-items:baseline;padding:2.4rem 0;
-  border-bottom:1px solid var(--line)}
-.lrow .sq{width:1rem;height:1rem;background:var(--ink);align-self:center}
-.lrow.hot .sq{background:var(--accent)}
-.lrow .ln{font-family:var(--display);font-weight:600;font-size:2.8rem;line-height:1.1;letter-spacing:-.01em}
-.lrow .lv{font-family:var(--mono);font-weight:700;font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
-.lrow.hot .lv{color:var(--accent)}
-
-/* ── spec ───────────────────────────────────────────────────────── */
-.plate{position:relative;margin-top:2.6rem;border:1px solid var(--line-strong);padding:3.4rem 3.2rem}
-.plate .screw{position:absolute;width:1.2rem;height:1.2rem;border:1px solid var(--line-strong);border-radius:50%}
-.plate .screw:nth-child(1){left:1.2rem;top:1.2rem}
-.plate .screw:nth-child(2){right:1.2rem;top:1.2rem}
-.plate .screw:nth-child(3){left:1.2rem;bottom:1.2rem}
-.plate .screw:nth-child(4){right:1.2rem;bottom:1.2rem}
-.spec{margin-top:1.6rem}
-.srow{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:1.9rem 0;border-top:1px solid var(--line)}
-.srow .sl{font-family:var(--mono);font-size:1.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.srow .sv{font-family:var(--display);font-weight:600;font-size:3rem;line-height:1;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums}
-.srow.hot .sv{color:var(--accent)}
-
-/* ── warning ────────────────────────────────────────────────────── */
-.hazard{margin-top:3.4rem;height:4.2rem;background:repeating-linear-gradient(135deg,var(--accent) 0 2.2rem,transparent 2.2rem 4.4rem);opacity:.9}
-
-/* ── film ───────────────────────────────────────────────────────── */
-.film{position:relative;margin-top:3.4rem;height:13rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:.5rem;overflow:hidden;padding:0 1.2rem}
-.film i{display:block;width:.35rem;height:7.6rem;background:rgba(241,237,228,.22);flex:none}
-.film i.fin{background:var(--accent);height:9.4rem}
-.film .play{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);left:18%;animation:play 9s linear infinite}
-@keyframes play{0%{transform:translateX(0)}100%{transform:translateX(92rem)}}
-
-/* ── composition ────────────────────────────────────────────────── */
-.comp{margin-top:3.4rem}
-.comp .cl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:1.2rem}
-.comp .cbar{display:flex;height:5.4rem;border:1px solid var(--line);overflow:hidden;margin-bottom:2.8rem}
-.comp .cbar i{height:100%;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
-.slide.active .comp .cbar i,.slide.preview .comp .cbar i{transform:scaleX(1)}
-.comp .cbar i:nth-child(1){background:var(--ink);width:var(--w1)}
-.comp .cbar i:nth-child(2){background:rgba(241,237,228,.42);width:var(--w2)}
-.comp .cbar i:nth-child(3){background:var(--accent);width:var(--w3)}
-.comp .cbar i:nth-child(4){background:rgba(241,237,228,.16);width:var(--w4)}
-.legend{display:flex;flex-wrap:wrap;gap:1.1rem 2.4rem;margin-top:1.4rem;font-family:var(--mono);
-  font-size:1.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.legend span{display:flex;align-items:center;gap:.8rem}
-.legend i{width:1.2rem;height:1.2rem;display:block;flex:none}
-.legend .l1{background:var(--ink)}
-.legend .l2{background:rgba(241,237,228,.42)}
-.legend .l3{background:var(--accent)}
-.legend .l4{background:rgba(241,237,228,.16)}
-
-/* ── quiz ───────────────────────────────────────────────────────── */
-.quiz{margin-top:3.4rem;display:flex;flex-direction:column;gap:1.6rem}
-.qopt{display:grid;grid-template-columns:4rem 1fr;gap:2rem;align-items:center;text-align:left;pointer-events:auto;
-  border:1px solid var(--line-strong);padding:2.2rem 2.2rem 1.9rem;transition:border-color .25s,opacity .25s,background .25s}
-.qopt .qk{font-family:var(--mono);font-size:1.6rem;letter-spacing:.14em;color:var(--dim)}
-.qopt .qv{font-family:var(--display);font-weight:800;font-size:5.2rem;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.qopt .ql{grid-column:2;font-family:var(--mono);font-size:1.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:.6rem}
-.qopt:hover{border-color:var(--line-strong);background:rgba(241,237,228,.04)}
-.qopt.correct{border-color:var(--accent);background:rgba(255,77,18,.10)}
-.qopt.correct .qk,.qopt.correct .ql{color:var(--accent)}
-.qopt.wrong{opacity:.35}
-.quiz.done .qopt{cursor:default}
-.qres{margin-top:2.2rem;font-size:2.6rem;line-height:1.35;color:var(--ink);opacity:0;transform:translateY(1rem);transition:.4s var(--ease)}
-.qres.show{opacity:1;transform:none}
-.qres b{color:var(--accent)}
-
-/* ── summary ────────────────────────────────────────────────────── */
-.share{position:relative;margin-top:2.4rem;background:var(--paper);color:var(--paper-ink);
-  padding:3.6rem 3.2rem 3rem;border:1px solid var(--paper-line-strong)}
-.share .sh-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);
-  font-size:1.4rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
-.share .sh-top b{color:var(--accent-paper);font-weight:700}
-.share .sh-title{font-family:var(--display);font-weight:800;font-size:5.2rem;line-height:.95;letter-spacing:-.04em;margin-top:2.2rem}
-.share .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;margin-top:2.8rem}
-.share .cell{padding:1.8rem 0 1.4rem;border-top:1px solid var(--paper-line)}
-.share .cell .cn{font-family:var(--display);font-weight:800;font-size:4.2rem;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.share .cell .cl2{font-family:var(--mono);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);margin-top:.8rem}
-.share .sh-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--paper-line-strong)}
-.share .serial2{font-family:var(--mono);font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
-.share .barcode{width:15rem;height:3.4rem;background:repeating-linear-gradient(90deg,var(--paper-ink) 0 2px,transparent 2px 4px,var(--paper-ink) 4px 5px,transparent 5px 9px,var(--paper-ink) 9px 12px,transparent 12px 14px)}
-
-/* ── end ────────────────────────────────────────────────────────── */
-.marq{overflow:hidden;white-space:nowrap;width:100%}
-.marq .mt{display:inline-block;font-family:var(--display);font-weight:800;font-size:16rem;line-height:.9;
-  letter-spacing:-.06em;animation:marq 26s linear infinite;will-change:transform}
-.marq.rev .mt{animation-direction:reverse;color:transparent;-webkit-text-stroke:1px var(--ink)}
-@keyframes marq{to{transform:translate3d(-50%,0,0)}}
-.end-cta{display:inline-flex;align-items:center;gap:1.4rem;margin-top:3.4rem;pointer-events:auto;
-  background:var(--accent);color:#0A0A0B;border:1px solid var(--accent);
-  font-family:var(--mono);font-weight:700;font-size:2rem;letter-spacing:.18em;text-transform:uppercase;
-  padding:1.9rem 2.6rem 1.6rem}
-.end-cta:hover{background:#FF6A33;border-color:#FF6A33}
-
-/* ── static / reduced ───────────────────────────────────────────── */
-html.static *{animation-play-state:paused !important;transition-duration:0s !important;transition-delay:0s !important;animation-delay:0s !important}
-html.static .rise,html.static .slice > *{opacity:1 !important;transform:none !important}
-html.static .num{opacity:1 !important}
+.huge.sm{font-size:210px}
+.huge.xs{font-size:168px}
+.year{font-family:var(--display);font-weight:800;font-size:300px;line-height:.78;letter-spacing:-.08em;
+  color:transparent;-webkit-text-stroke:5px var(--ink)}
+.unit{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;line-height:1.4;opacity:.72}
+.lede{font-size:27px;line-height:1.4;color:inherit;max-width:720px}
+.lede b{font-weight:700}
+.sticker{display:inline-block;font-family:var(--mono);font-size:20px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:12px 22px;
+  transform:rotate(-3deg);box-shadow:7px 7px 0 var(--ink);white-space:nowrap}
+.scene[data-bg="lime"] .sticker{background:var(--cream)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+.three div{border-top:3px solid currentColor;padding-top:12px}
+.three b{display:block;font-family:var(--display);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.04em}
+.three span{display:block;font-family:var(--mono);font-size:15px;line-height:1.35;text-transform:uppercase;letter-spacing:.04em;margin-top:6px;opacity:.7}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.chip{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border:3px solid currentColor;
+  border-radius:18px;padding:14px 18px;font-size:22px;line-height:1.1;min-width:0}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b{font-family:var(--mono);font-size:17px;font-weight:400;white-space:nowrap;opacity:.7}
+.chip.muted{opacity:.5}
+.commit-bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.cb{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:14px;align-items:center}
+.cb span{font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.cb i{display:block;height:16px;background:currentColor;width:var(--w);min-width:8px}
+.cb b{font-family:var(--mono);font-size:18px;font-weight:400;text-align:right}
+.dotgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;width:100%;max-width:690px;margin:6px 0}
+.dotgrid i{display:block;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.22}
+.dotgrid i.pub{background:var(--blue);opacity:1}
+.diskgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;width:100%;max-width:840px;margin:2px 0 8px}
+.diskgrid i{display:block;aspect-ratio:1;background:currentColor;opacity:.2}
+.diskgrid i.free{background:var(--lime);opacity:1}
+.diskgrid i.part{background:linear-gradient(90deg,var(--lime) 40%,rgba(255,255,255,.08) 40%);opacity:1}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.mini{border:3px solid currentColor;border-radius:22px;padding:16px 18px;min-width:0}
+.mini b{display:block;font-family:var(--display);font-weight:800;font-size:36px;line-height:1;letter-spacing:-.04em}
+.mini span{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;opacity:.68}
+.token-rows{display:flex;flex-direction:column;gap:12px;width:100%}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;border-bottom:2px solid currentColor;padding-bottom:10px}
+.tr b{font-family:var(--display);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.04em}
+.tr span{font-family:var(--mono);font-size:16px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.tr.hot b{color:var(--lime)}
+.model-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.model{border:3px solid currentColor;border-radius:22px;padding:14px 16px 16px;min-width:0}
+.model i{display:block;height:9px;background:currentColor;width:var(--w);margin-bottom:12px}
+.model b{display:block;font-family:var(--display);font-weight:800;font-size:54px;line-height:.9;letter-spacing:-.05em}
+.model span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:7px;opacity:.68;line-height:1.35}
+.bubbles{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:2px}
+.bub{border:3px solid currentColor;border-radius:18px;padding:10px 16px;font-size:20px;line-height:1.2}
+.bub:nth-child(2){margin-left:70px}.bub:nth-child(3){margin-left:24px}
+.split{display:flex;align-items:baseline;font-family:var(--display);font-weight:800;font-size:108px;line-height:.86;letter-spacing:-.07em;white-space:nowrap}
+.split .left{color:var(--blue)}.split .right{color:var(--red)}
+.url-card{border:4px solid currentColor;border-radius:24px;padding:20px 22px;display:flex;justify-content:space-between;
+  align-items:center;gap:18px;box-shadow:9px 9px 0 currentColor;margin-top:8px}
+.url-card b{font-family:var(--mono);font-size:24px;font-weight:400;letter-spacing:-.02em}
+.url-card span{font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.chrome{position:absolute;left:0;right:0;top:0;z-index:20;padding:52px 62px 0;color:var(--chrome);pointer-events:none}
+.progress{display:flex;gap:5px}
+.seg{flex:1;height:6px;border-radius:3px;background:rgba(14,14,12,.16);overflow:hidden}
+#phone.dark .seg{background:rgba(243,235,221,.22)}
+.seg i{display:block;height:100%;background:var(--chrome);transform:scaleX(0);transform-origin:left}
+.seg.on i{animation:fill var(--dur) linear forwards}
+#phone.paused .seg.on i{animation-play-state:paused}
+.hud{display:flex;justify-content:space-between;gap:24px;margin-top:15px;font-family:var(--mono);
+  font-size:18px;letter-spacing:.16em;text-transform:uppercase}
+.controls{position:absolute;left:62px;right:62px;bottom:42px;z-index:20;display:flex;align-items:center;gap:14px;color:var(--chrome)}
+.belt{position:absolute;left:0;right:0;bottom:112px;height:28px;overflow:hidden;z-index:15;color:var(--chrome);opacity:.55;pointer-events:none;
+  border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.belt-track{display:flex;gap:0;width:max-content;white-space:nowrap;animation:belt 18s linear infinite;
+  font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:24px}
+.belt-track span{padding-right:42px}
+@keyframes belt{to{transform:translateX(-50%)}}
+.controls button{width:64px;height:64px;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:22px;line-height:1;pointer-events:auto;transition:transform .2s,background .2s,color .2s}
+.controls button:hover{background:var(--chrome);color:var(--ink)}
+.hint{margin-left:auto;font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;text-align:right}
+.scene .rise{opacity:0;transform:translateY(46px)}
+.scene.on .rise{animation:rise .72s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.scene.on .huge{animation:pop .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.scene.on .h1{animation:rise .72s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fill{to{transform:scaleX(1)}}
+.scene[data-bg="cream"] .scene-mid,.scene[data-bg="lime"] .scene-mid,.scene[data-bg="red"] .scene-mid{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
-  .rotor,.scan,.bgtype,#ticker .track,.rose .sweep,.seal,.film .play,.marq .mt{animation:none !important}
-  .rise,.slice > *{transition-duration:.01ms !important}
-  .kicker .rec{animation:none;opacity:1}
-  #hud .hint i{animation:none}
+  .scene{transition:none}
+  .scene .rise,.scene .huge,.scene .h1{opacity:1!important;transform:none!important;animation:none!important}
+  .seg.on i{animation:none;transform:scaleX(1)}
 }
+@media print{body{background:#fff}#viewport{position:static}#phone{transform:none!important;width:1080px;height:1920px}}
 </style>
 </head>
 <body>
-<h1 class="sr-only">Итоги 2026 — чёрный ящик машины: 34 кадра бортового журнала</h1>
-<div id="app">
-<div id="phone">
-  <div id="stage">
-    <!-- 01 · hook -->
-    <section class="slide near" data-type="hook" data-ch="00 · ПРЕДПОЛЁТНЫЙ" data-halo="#3A1A0C" data-bg="2026" data-od-id="s01">
-      <div class="wrap">
-        <div class="rise" style="--i:0"><span class="tag">запись 03.12.2026</span></div>
-        <h2 class="display rise" style="--i:1;font-size:11rem;line-height:.92;margin-top:3.2rem">Держись,<br>kukhtik</h2>
-        <p class="lead rise" style="--i:2;margin-top:3.4rem">Сервисы показали тебе год.<br><b class="accent">Машина — нет.</b></p>
-        <p class="sub rise" style="--i:3;max-width:30ch">Чёрный ящик на самом деле оранжевый. Открываем.</p>
-      </div>
-    </section>
-
-    <!-- 02 · first commit -->
-    <section class="slide" data-type="date" data-ch="00 · ПРЕДПОЛЁТНЫЙ" data-halo="#2A1208" data-bg="ИЮНЬ" data-od-id="s02">
-      <div class="wrap center">
-        <div class="rise" style="--i:0"><div class="mono" style="color:var(--dim)">первый коммит MPT</div></div>
-        <div class="rise" style="--i:1;margin-top:1.4rem"><div class="num xl" style="font-size:32rem">22</div></div>
-        <div class="rise" style="--i:2"><div class="display accent" style="font-size:9.4rem;line-height:.9">июня</div></div>
-        <p class="sub rise" style="--i:3;max-width:26ch">С этого дня у MPT есть история: <b>175 коммитов</b>.</p>
-      </div>
-    </section>
-
-    <!-- 03 · commits counter -->
-    <section class="slide" data-type="counter" data-ch="01 · КОД" data-halo="#2A1208" data-bg="КОД" data-od-id="s03">
-      <div class="wrap">
-        <div class="slice" style="--i:0"><div class="num" data-count="1311">0</div></div>
-        <div class="rise cap" style="--i:1">коммитов за 2026</div>
-        <p class="sub rise" style="--i:2">в <b>11 репозиториях</b> · 649 твоих · 9 авторов</p>
-      </div>
-    </section>
-
-    <!-- 04 · repos rating -->
-    <section class="slide" data-type="rating" data-ch="01 · КОД" data-halo="#2A1208" data-bg="РЕПО" data-od-id="s04">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:6.2rem;line-height:.95">Куда ушёл год</h2>
-        <div class="rating">
-          <div class="rrow hot" style="--i:0;--w:1"><span class="rk">01</span><span class="nm">VETKA_DWG</span><span class="vl">508</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:1;--w:.878"><span class="rk">02</span><span class="nm">neuro-property-trade</span><span class="vl">446</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:2;--w:.344"><span class="rk">03</span><span class="nm">MPT</span><span class="vl">175</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:3;--w:.266"><span class="rk">04</span><span class="nm">PENA_BOT</span><span class="vl">135</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:4;--w:.026"><span class="rk">05</span><span class="nm">family_tree</span><span class="vl">13</span><i class="rb"></i></div>
-        </div>
-        <p class="sub rise" style="--i:5">Пять из одиннадцати. Остальные шесть — по одному-два коммита.</p>
-      </div>
-    </section>
-
-    <!-- 05 · commits timeline -->
-    <section class="slide" data-type="timeline" data-ch="01 · КОД" data-halo="#2A1208" data-bg="ГОД" data-od-id="s05">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:6.2rem;line-height:.95">Год по месяцам</h2>
-        <div class="tl">
-          <div class="tcol zero" style="--i:0;--h:0"><span class="tm">янв</span><i></i></div>
-          <div class="tcol zero" style="--i:1;--h:0"><span class="tm">фев</span><i></i></div>
-          <div class="tcol zero" style="--i:2;--h:0"><span class="tm">мар</span><i></i></div>
-          <div class="tcol zero" style="--i:3;--h:0"><span class="tm">апр</span><i></i></div>
-          <div class="tcol" style="--i:4;--h:.464"><span class="tm">май</span><i></i></div>
-          <div class="tcol" style="--i:5;--h:.569"><span class="tm">июн</span><i></i></div>
-          <div class="tcol" style="--i:6;--h:.142"><span class="tm">июл</span><i></i></div>
-          <div class="tcol" style="--i:7;--h:.145"><span class="tm">авг</span><i></i></div>
-          <div class="tcol" style="--i:8;--h:.557"><span class="tm">сен</span><i></i></div>
-          <div class="tcol hot" style="--i:9;--h:1"><span class="tv">429</span><span class="tm">окт</span><i></i></div>
-          <div class="tcol" style="--i:10;--h:.091"><span class="tm">ноя</span><i></i></div>
-          <div class="tcol" style="--i:11;--h:.089"><span class="tm">дек</span><i></i></div>
-        </div>
-        <div class="cap rise" style="--i:12">октябрь — 429 коммитов</div>
-        <p class="sub rise" style="--i:13">Ноябрь — 39, декабрь — 38. После спринта машина выдохнула.</p>
-      </div>
-    </section>
-
-    <!-- 06 · churn split -->
-    <section class="slide" data-type="split" data-ch="01 · КОД" data-halo="#2A1208" data-bg="СТРОКИ" data-od-id="s06">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Что осталось после</h2>
-        <div class="split">
-          <div class="side"><div class="k">добавлено</div><div class="n" style="font-size:min(7rem,7vw)">+4&nbsp;756&nbsp;880</div></div>
-          <div class="vr"></div>
-          <div class="side hot"><div class="k">удалено</div><div class="n" style="font-size:min(7rem,7vw)">−3&nbsp;185&nbsp;763</div></div>
-        </div>
-        <p class="sub rise" style="--i:3">Чистыми <b>+1&nbsp;571&nbsp;117</b> строк. Почти всё добавленное — DXF-чертежи VETKA_DWG: <b>4,43 млн</b> строк.</p>
-      </div>
-    </section>
-
-    <!-- 07 · messages counter -->
-    <section class="slide" data-type="counter" data-ch="02 · СВЯЗЬ" data-halo="#0B1626" data-bg="СВЯЗЬ" data-od-id="s07">
-      <div class="wrap">
-        <div class="slice" style="--i:0"><div class="num" data-count="11302">0</div></div>
-        <div class="rise cap" style="--i:1">сообщений за год</div>
-        <p class="sub rise" style="--i:2"><b>340</b> твоих · 4&nbsp;986 ответов · 5&nbsp;973 результата инструментов</p>
-      </div>
-    </section>
-
-    <!-- 08 · you vs machine -->
-    <section class="slide" data-type="compare" data-ch="02 · СВЯЗЬ" data-halo="#0B1626" data-bg="340" data-od-id="s08">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.6rem;line-height:.95">Ты и машина</h2>
-        <div class="split" style="align-items:center">
-          <div class="side">
-            <div class="k">твоих сообщений</div>
-            <div class="n" style="font-size:min(12rem,11vw)" data-count="340">0</div>
-            <div class="tag" style="margin-top:2rem">3,0 % переписки</div>
-          </div>
-          <div class="vr"></div>
-          <div class="side hot">
-            <div class="k">сообщений машины</div>
-            <div class="n" style="font-size:min(13rem,11vw)" data-count="10959">0</div>
-            <div class="badge">×32</div>
-          </div>
-        </div>
-        <p class="sub rise" style="--i:3;max-width:34ch">На каждое твоё сообщение — <b>32 ответа</b>. Ты спрашивал, она работала.</p>
-      </div>
-    </section>
-
-    <!-- 09 · tools rating -->
-    <section class="slide" data-type="rating" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="ТОП" data-od-id="s09">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:6.2rem;line-height:.95">Чем работали</h2>
-        <div class="rating">
-          <div class="rrow hot" style="--i:0;--w:1"><span class="rk">01</span><span class="nm">terminal</span><span class="vl">3&nbsp;411</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:1;--w:.145"><span class="rk">02</span><span class="nm">write_file</span><span class="vl">495</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:2;--w:.142"><span class="rk">03</span><span class="nm">patch</span><span class="vl">485</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:3;--w:.115"><span class="rk">04</span><span class="nm">execute_code</span><span class="vl">393</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:4;--w:.095"><span class="rk">05</span><span class="nm">vision_analyze</span><span class="vl">325</span><i class="rb"></i></div>
-        </div>
-        <p class="sub rise" style="--i:5">Всего <b>5&nbsp;947</b> вызовов. На активный день — 330.</p>
-      </div>
-    </section>
-
-    <!-- 10 · terminal meter -->
-    <section class="slide" data-type="bar" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="TERMINAL" data-od-id="s10">
-      <div class="wrap">
-        <div class="rise" style="--i:0"><div class="num md" style="font-size:19rem" data-count="57.4" data-decimals="1" data-suffix=" %">0</div></div>
-        <div class="rise cap" style="--i:1">всех вызовов — terminal</div>
-        <div class="meter" style="--v:.574">
-          <div class="fill"></div>
-          <span class="mlab">terminal</span>
-        </div>
-        <p class="sub rise" style="--i:3"><b>3&nbsp;411</b> вызовов. В 6,9 раза больше второго места — write_file.</p>
-      </div>
-    </section>
-
-    <!-- 11 · 24h rose -->
-    <section class="slide" data-type="rose" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="24 Ч" data-od-id="s11">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Ритм суток</h2>
-        <div class="rose rise" style="--i:1" aria-hidden="true">
-          <i class="sweep"></i>
-          <i style="--a:0deg;--v:.19;--i:0"></i>
-          <i style="--a:15deg;--v:.28;--i:1"></i>
-          <i style="--a:30deg;--v:.16;--i:2"></i>
-          <i style="--a:45deg;--v:.28;--i:3"></i>
-          <i style="--a:60deg;--v:.10;--i:4"></i>
-          <i style="--a:75deg;--v:0;--i:5"></i>
-          <i style="--a:90deg;--v:0;--i:6"></i>
-          <i style="--a:105deg;--v:0;--i:7"></i>
-          <i style="--a:120deg;--v:.58;--i:8"></i>
-          <i style="--a:135deg;--v:.72;--i:9"></i>
-          <i style="--a:150deg;--v:.76;--i:10"></i>
-          <i style="--a:165deg;--v:.93;--i:11"></i>
-          <i style="--a:180deg;--v:.46;--i:12"></i>
-          <i style="--a:195deg;--v:.29;--i:13"></i>
-          <i style="--a:210deg;--v:1;--i:14" class="hot"></i>
-          <i style="--a:225deg;--v:.79;--i:15"></i>
-          <i style="--a:240deg;--v:.82;--i:16"></i>
-          <i style="--a:255deg;--v:.47;--i:17"></i>
-          <i style="--a:270deg;--v:.48;--i:18"></i>
-          <i style="--a:285deg;--v:.71;--i:19"></i>
-          <i style="--a:300deg;--v:.03;--i:20"></i>
-          <i style="--a:315deg;--v:.06;--i:21"></i>
-          <i style="--a:330deg;--v:.00;--i:22"></i>
-          <i style="--a:345deg;--v:0;--i:23"></i>
-          <span class="lab l0">00</span><span class="lab l6">06</span><span class="lab l12">12</span><span class="lab l18">18</span>
-        </div>
-        <div class="cap rise" style="--i:2">Пик — 14:00. 1&nbsp;242 сообщения</div>
-        <p class="sub rise" style="--i:3">Мёртвая зона 5:00–7:00 — <b>0 сообщений</b>.</p>
-      </div>
-    </section>
-
-    <!-- 12 · weekdays -->
-    <section class="slide" data-type="bars" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="7 ДНЕЙ" data-od-id="s12">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Семь дней</h2>
-        <div class="tl" style="height:40rem">
-          <div class="tcol" style="--i:0;--h:.159"><span class="tm">пн</span><i></i></div>
-          <div class="tcol" style="--i:1;--h:.742"><span class="tm">вт</span><i></i></div>
-          <div class="tcol" style="--i:2;--h:.735"><span class="tm">ср</span><i></i></div>
-          <div class="tcol hot" style="--i:3;--h:1"><span class="tv">3&nbsp;908</span><span class="tm">чт</span><i></i></div>
-          <div class="tcol" style="--i:4;--h:.255"><span class="tm">пт</span><i></i></div>
-          <div class="tcol zero" style="--i:5;--h:0"><span class="tm">сб</span><i></i></div>
-          <div class="tcol zero" style="--i:6;--h:0"><span class="tm">вс</span><i></i></div>
-        </div>
-        <div class="cap rise" style="--i:7">Выходных не было</div>
-        <p class="sub rise" style="--i:8">Суббота и воскресенье — по нулю. Четверг — 3&nbsp;908, больше всех.</p>
-      </div>
-    </section>
-
-    <!-- 13 · peak day -->
-    <section class="slide" data-type="date" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="ПИК" data-od-id="s13">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Пик года</h2>
-        <div class="slice" style="--i:1;margin-top:2rem"><div class="num" style="font-size:26rem" data-count="1865">0</div></div>
-        <div class="rise cap" style="--i:2">сообщений за один день</div>
-        <p class="sub rise" style="--i:3"><b>22 октября.</b> Почти три обычных дня: средний активный — 628.</p>
-      </div>
-    </section>
-
-    <!-- 14 · session collectible -->
-    <section class="slide" data-type="collect" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#07211E" data-bg="СЕССИЯ" data-od-id="s14">
-      <div class="wrap">
-        <div class="collect rise" style="--i:0">
-          <div class="serial">№ 01 · сессия года</div>
-          <div class="ctitle" style="font-size:3rem">Подготовка к собеседованию<br>AI video engineer</div>
-          <div class="cval" data-count="1014">0</div>
-          <div class="csub">сообщений в одной сессии</div>
-          <div class="quote">Средняя сессия — 292 сообщения.<span>эта — в 3,5 раза длиннее</span></div>
-        </div>
-        <p class="sub rise" style="--i:1;margin-top:2.6rem">Самая длинная сессия года. Один разговор — на целый рабочий день.</p>
-      </div>
-    </section>
-
-    <!-- 15 · tool calls counter -->
-    <section class="slide" data-type="counter" data-ch="03 · ИНСТРУМЕНТЫ" data-halo="#1A1026" data-bg="5 947" data-od-id="s15">
-      <div class="wrap">
-        <div class="slice" style="--i:0"><div class="num" data-count="5947">0</div></div>
-        <div class="rise cap" style="--i:1">вызовов инструментов</div>
-        <p class="sub rise" style="--i:2"><b>330</b> в активный день · <b>17,5</b> на твоё сообщение</p>
-      </div>
-    </section>
-
-    <!-- 16 · tokens -->
-    <section class="slide" data-type="tokens" data-ch="04 · РЕСУРСЫ" data-halo="#1A1026" data-bg="ТОКЕНЫ" data-od-id="s16">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Топливо</h2>
-        <div class="tokens">
-          <div class="trow" style="--i:1"><div class="th"><span class="tl2">вход</span><span class="tv2">57,38 млн</span></div><div class="tt"><i class="tf" style="--v:.054"></i></div></div>
-          <div class="trow" style="--i:2"><div class="th"><span class="tl2">выход</span><span class="tv2">4,55 млн</span></div><div class="tt"><i class="tf" style="--v:.0043"></i></div></div>
-          <div class="trow hot" style="--i:3"><div class="th"><span class="tl2">из кэша</span><span class="tv2">1,066 млрд</span></div><div class="tt"><i class="tf" style="--v:1"></i></div></div>
-        </div>
-        <div class="rise" style="--i:4;margin-top:2.4rem"><span class="badge" style="margin-top:0">×18,6 к входу</span></div>
-        <p class="sub rise" style="--i:5">Reasoning — 1,31 млн · 4&nbsp;824 API-вызова · 3,19 млн токенов в активный день.</p>
-      </div>
-    </section>
-
-    <!-- 17 · models rating -->
-    <section class="slide" data-type="rating" data-ch="04 · РЕСУРСЫ" data-halo="#1A1026" data-bg="МОДЕЛИ" data-od-id="s17">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:6.2rem;line-height:.95">Пять моделей</h2>
-        <div class="rating">
-          <div class="rrow hot" style="--i:0;--w:1"><span class="rk">01</span><span class="nm">deepseek</span><span class="vl">1&nbsp;620</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:1;--w:.683"><span class="rk">02</span><span class="nm">minimax</span><span class="vl">1&nbsp;107</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:2;--w:.596"><span class="rk">03</span><span class="nm">deepseek:1017</span><span class="vl">966</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:3;--w:.430"><span class="rk">04</span><span class="nm">glm</span><span class="vl">696</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:4;--w:.145"><span class="rk">05</span><span class="nm">beam</span><span class="vl">235</span><i class="rb"></i></div>
-        </div>
-        <p class="sub rise" style="--i:5">Любимая — <b>deepseek-v4.1-flash</b>. Самая прожорливая — glm-5.3-flash: 17,4 млн на входе.</p>
-      </div>
-    </section>
-
-    <!-- 18 · award (paper) -->
-    <section class="slide paper" data-type="award" data-ch="04 · РЕСУРСЫ" data-halo="#D9CFBB" data-bg="КЭШ" data-od-id="s18">
-      <div class="wrap center">
-        <div class="award rise" style="--i:0">
-          <div class="seal">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <circle class="ring" cx="200" cy="200" r="160"></circle>
-              <defs><path id="ringpath" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"></path></defs>
-              <text class="rtext"><textPath href="#ringpath" startOffset="0">ИТОГИ 2026 · НАГРАДА · 18,6× ВХОДА · </textPath></text>
-            </svg>
-            <div class="core">
-              <div class="aw">КЭШ<br>МАНЬЯК</div>
-              <div class="av">1,066 млрд</div>
-              <div class="al">токенов из кэша</div>
-            </div>
-          </div>
-          <div class="awsub">награда за верность кэшу</div>
-        </div>
-        <p class="sub rise" style="--i:1;max-width:28ch">Кэш прочитан <b>18,6 раза</b> больше, чем весь вход. Экономия — это тоже работа.</p>
-      </div>
-    </section>
-
-    <!-- 19 · browser field -->
-    <section class="slide" data-type="field" data-ch="05 · СЕТЬ" data-halo="#0A1830" data-bg="208" data-od-id="s19">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.6rem;line-height:.95">Сеть</h2>
-        <div class="slice" style="--i:1;margin-top:1rem"><div class="num md" style="font-size:14rem" data-count="4330">0</div></div>
-        <div class="rise cap" style="--i:2">визитов в браузерах</div>
-        <div class="field rise" style="--i:3" aria-hidden="true">
-          <span class="dot" style="left:8%;top:14%"></span><span class="dot" style="left:14%;top:72%"></span>
-          <span class="dot" style="left:22%;top:44%"></span><span class="dot" style="left:30%;top:88%"></span>
-          <span class="dot" style="left:36%;top:18%"></span><span class="dot" style="left:44%;top:66%"></span>
-          <span class="dot" style="left:52%;top:38%"></span><span class="dot" style="left:58%;top:84%"></span>
-          <span class="dot" style="left:66%;top:12%"></span><span class="dot" style="left:74%;top:48%"></span>
-          <span class="dot" style="left:82%;top:76%"></span><span class="dot" style="left:90%;top:30%"></span>
-          <span class="dot" style="left:10%;top:52%"></span><span class="dot" style="left:26%;top:26%"></span>
-          <span class="dot" style="left:48%;top:8%"></span><span class="dot" style="left:70%;top:92%"></span>
-          <span class="dot" style="left:92%;top:58%"></span><span class="dot" style="left:6%;top:90%"></span>
-          <span class="dot hot" style="left:18%;top:30%"></span><span class="flab hot" style="left:18%;top:30%"><b>opencode.ai</b> 436</span>
-          <span class="dot hot" style="left:52%;top:22%"></span><span class="flab hot" style="left:52%;top:22%"><b>ollama.com</b> 318</span>
-          <span class="dot hot" style="left:38%;top:58%"></span><span class="flab" style="left:38%;top:58%"><b>google.com</b> 273</span>
-          <span class="dot hot" style="left:72%;top:66%"></span><span class="flab" style="left:72%;top:66%;transform:translate(calc(-100% - 1.6rem),-50%)"><b>kukhto.is-a.dev</b> 231</span>
-          <span class="dot hot" style="left:30%;top:80%"></span><span class="flab" style="left:30%;top:80%"><b>github.com</b> 212</span>
-        </div>
-        <p class="sub rise" style="--i:4">68 визитов в день · 1&nbsp;567 уникальных URL.</p>
-      </div>
-    </section>
-
-    <!-- 20 · sites rating -->
-    <section class="slide" data-type="rating" data-ch="05 · СЕТЬ" data-halo="#0A1830" data-bg="САЙТЫ" data-od-id="s20">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:6.2rem;line-height:.95">Куда ходил</h2>
-        <div class="rating">
-          <div class="rrow hot" style="--i:0;--w:1"><span class="rk">01</span><span class="nm">opencode.ai</span><span class="vl">436</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:1;--w:.729"><span class="rk">02</span><span class="nm">ollama.com</span><span class="vl">318</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:2;--w:.626"><span class="rk">03</span><span class="nm">google.com</span><span class="vl">273</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:3;--w:.530"><span class="rk">04</span><span class="nm">kukhto.is-a.dev</span><span class="vl">231</span><i class="rb"></i></div>
-          <div class="rrow" style="--i:4;--w:.486"><span class="rk">05</span><span class="nm">github.com</span><span class="vl">212</span><i class="rb"></i></div>
-        </div>
-        <p class="sub rise" style="--i:5">Свой сайт — на четвёртом месте. Ты его не только строишь, но и читаешь.</p>
-      </div>
-    </section>
-
-    <!-- 21 · browsers duel -->
-    <section class="slide" data-type="duel" data-ch="05 · СЕТЬ" data-halo="#0A1830" data-bg="OPERA" data-od-id="s21">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Один браузер</h2>
-        <div class="split" style="align-items:center">
-          <div class="side"><div class="k">Opera</div><div class="n" data-count="4282">0</div></div>
-          <div class="vr"></div>
-          <div class="side hot"><div class="k">Chrome</div><div class="n" data-count="31">0</div><div class="badge" style="font-size:2rem">×138</div></div>
-        </div>
-        <p class="sub rise" style="--i:3">Edge — 17 визитов. Opera — <b>98,9 %</b> всего браузера. Остальное — статистическая погрешность.</p>
-      </div>
-    </section>
-
-    <!-- 22 · search quote -->
-    <section class="slide" data-type="quote" data-ch="05 · СЕТЬ" data-halo="#0A1830" data-bg="ПОИСК" data-od-id="s22">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">90 запросов</h2>
-        <div class="collect rise" style="--i:1">
-          <div class="serial">самый частый · 2 раза</div>
-          <div class="quote" style="font-family:var(--mono);font-size:2.4rem;line-height:1.45;letter-spacing:0;text-transform:none;margin-top:2.4rem">why AI generated video ads look cheap how to fix production quality 2026</div>
-          <div class="csub" style="margin-top:2.4rem">остальные — по разу</div>
-        </div>
-        <p class="sub rise" style="--i:2">1,4 запроса в день. Поиск был не про жизнь, а про продакшн.</p>
-      </div>
-    </section>
-
-    <!-- 23 · programs counter -->
-    <section class="slide" data-type="counter" data-ch="06 · СИСТЕМА" data-halo="#24100C" data-bg="СОФТ" data-od-id="s23">
-      <div class="wrap">
-        <div class="slice" style="--i:0"><div class="num" data-count="285">0</div></div>
-        <div class="rise cap" style="--i:1">программ установлено</div>
-        <p class="sub rise" style="--i:2"><b>157</b> — в 2026. Каждые 2,3 дня что-то новое.</p>
-      </div>
-    </section>
-
-    <!-- 24 · event log -->
-    <section class="slide" data-type="log" data-ch="06 · СИСТЕМА" data-halo="#24100C" data-bg="211" data-od-id="s24">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Журнал событий</h2>
-        <div class="log">
-          <div class="lrow hot" style="--i:1"><span class="sq"></span><span class="ln">Падения приложений</span><span class="lv">211</span></div>
-          <div class="lrow" style="--i:2"><span class="sq"></span><span class="ln">Загрузки Windows</span><span class="lv">45</span></div>
-          <div class="lrow" style="--i:3"><span class="sq"></span><span class="ln">Перезагрузки</span><span class="lv">34</span></div>
-        </div>
-        <p class="sub rise" style="--i:4">0,6 падения в день. Машина падала, но не останавливалась.</p>
-      </div>
-    </section>
-
-    <!-- 25 · hardware spec -->
-    <section class="slide" data-type="spec" data-ch="06 · СИСТЕМА" data-halo="#24100C" data-bg="9 ЛЕТ" data-od-id="s25">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">Паспорт машины</h2>
-        <div class="plate rise" style="--i:1">
-          <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
-          <div class="spec">
-            <div class="srow"><span class="sl">процессор</span><span class="sv">i5-8300H</span></div>
-            <div class="srow"><span class="sl">память</span><span class="sv">31,84 ГБ</span></div>
-            <div class="srow"><span class="sl">видеокарта</span><span class="sv">GTX 1050 · 4 ГБ</span></div>
-            <div class="srow hot"><span class="sl">машинный возраст</span><span class="sv">≈ 9 лет</span></div>
-          </div>
-        </div>
-        <p class="sub rise" style="--i:2">Железо старое, софт новый. В этом году — 157 новых программ.</p>
-      </div>
-    </section>
-
-    <!-- 26 · C: warning -->
-    <section class="slide" data-type="warning" data-ch="06 · СИСТЕМА" data-halo="#2A0A06" data-bg="C:" data-od-id="s26">
-      <div class="wrap">
-        <div class="rise" style="--i:0"><span class="tag">красная зона</span></div>
-        <div class="slice" style="--i:1;margin-top:2rem"><div class="num lg" style="font-size:18rem" data-count="8.07" data-decimals="2" data-suffix=" ГБ">0</div></div>
-        <div class="rise cap" style="--i:2">свободно на C:</div>
-        <div class="hazard rise" style="--i:3"></div>
-        <p class="sub rise" style="--i:4">На всех дисках — <b>99,65 ГБ</b>. C: держится на 8,07.</p>
-      </div>
-    </section>
-
-    <!-- 27 · video film -->
-    <section class="slide" data-type="film" data-ch="07 · НОСИТЕЛИ" data-halo="#1A1A08" data-bg="ВИДЕО" data-od-id="s27">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">119 видео</h2>
-        <div class="film rise" id="film" style="--i:1" aria-hidden="true"></div>
-        <div class="rise cap" style="--i:2">53,5 минуты · 2,45 ГБ</div>
-        <p class="sub rise" style="--i:3">7 финальных рендеров · средняя длина 27 с · самое длинное — 4,56 мин.</p>
-      </div>
-    </section>
-
-    <!-- 28 · file composition -->
-    <section class="slide" data-type="composition" data-ch="07 · НОСИТЕЛИ" data-halo="#1A1A08" data-bg="39 396" data-od-id="s28">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.6rem;line-height:.95">39 396 файлов</h2>
-        <div class="comp">
-          <div class="cl"><span>по количеству</span><span>37 052 на десктопе</span></div>
-          <div class="cbar" style="--w1:32.8%;--w2:16%;--w3:2.9%;--w4:48.3%"><i></i><i></i><i></i><i></i></div>
-          <div class="cl"><span>по весу</span><span>7,94 ГБ</span></div>
-          <div class="cbar" style="--w1:2.3%;--w2:0.2%;--w3:35.5%;--w4:62%"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="legend rise" style="--i:2">
-          <span><i class="l1"></i>py 12 151 · 180,7 МБ</span>
-          <span><i class="l2"></i>pyi 5 918</span>
-          <span><i class="l3"></i>dxf 1 086 · 2,82 ГБ</span>
-          <span><i class="l4"></i>остальное 10 129</span>
-        </div>
-        <div class="cap rise" style="--i:3">1 086 чертежей — 2,82 ГБ</div>
-        <p class="sub rise" style="--i:4">Python-файлов 12 151, все вместе — 180,7 МБ. Вес не равен количеству.</p>
-      </div>
-    </section>
-
-    <!-- 29 · MPT spec -->
-    <section class="slide" data-type="spec" data-ch="07 · НОСИТЕЛИ" data-halo="#1A1A08" data-bg="PY" data-od-id="s29">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.8rem;line-height:.95">MPT</h2>
-        <div class="slice" style="--i:1;margin-top:1rem"><div class="num md" style="font-size:14rem" data-count="21118">0</div></div>
-        <div class="rise cap" style="--i:2">строк Python</div>
-        <div class="plate rise" style="--i:3;margin-top:2rem">
-          <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
-          <div class="spec">
-            <div class="srow"><span class="sl">файлы</span><span class="sv">74</span></div>
-            <div class="srow"><span class="sl">FastAPI-роуты</span><span class="sv">46</span></div>
-            <div class="srow"><span class="sl">сервисы</span><span class="sv">32</span></div>
-            <div class="srow hot"><span class="sl">тесты</span><span class="sv">39</span></div>
-          </div>
-        </div>
-        <p class="sub rise" style="--i:4">18 LLM-провайдеров · 5 image · 8 render · 6 TTS.</p>
-      </div>
-    </section>
-
-    <!-- 30 · quiz (paper) -->
-    <section class="slide paper" data-type="quiz" data-ch="08 · ПРОВЕРКА" data-halo="#D9CFBB" data-bg="?" data-od-id="s30">
-      <div class="wrap">
-        <div class="rise" style="--i:0"><span class="tag">проверка связи</span></div>
-        <h2 class="display rise" style="--i:1;font-size:4.8rem;line-height:1.02;margin-top:2.4rem;max-width:22ch">Сколько сообщений ты написал за год?</h2>
-        <div class="quiz" data-quiz>
-          <button class="qopt" data-ok="0" aria-label="Вариант A: 1 014"><span class="qk">A</span><span class="qv">1&nbsp;014</span></button>
-          <button class="qopt" data-ok="1" aria-label="Вариант B: 340"><span class="qk">B</span><span class="qv">340</span></button>
-          <button class="qopt" data-ok="0" aria-label="Вариант C: 3 411"><span class="qk">C</span><span class="qv">3&nbsp;411</span></button>
-        </div>
-        <div class="qres" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- 31 · archetype stamps (paper) -->
-    <section class="slide paper" data-type="stamps" data-ch="08 · ПРОВЕРКА" data-halo="#D9CFBB" data-bg="ТИП" data-od-id="s31">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.4rem;line-height:.95">Три штампа</h2>
-        <div class="stamps">
-          <div class="stamp rise" style="--i:1"><div class="st" style="font-size:3.4rem">Терминальный<br>архитектор</div><div class="ss">твой тип · субъективно</div></div>
-          <div class="stamp rise" style="--i:2"><div class="st" style="font-size:3.4rem">Дневной,<br>без выходных</div><div class="ss">твой режим · субъективно</div></div>
-          <div class="stamp rise" style="--i:3"><div class="st" style="font-size:3.4rem">Октябрьский<br>спринтер</div><div class="ss">твой дух · субъективно</div></div>
-        </div>
-        <p class="sub rise" style="--i:4">Один против одиннадцати. Кэш-маньяк уже получил печать на предыдущей странице.</p>
-      </div>
-    </section>
-
-    <!-- 32 · surprise -->
-    <section class="slide" data-type="surprise" data-ch="09 · ЗАПИСЬ" data-halo="#2A0A06" data-bg="ДЛИНА" data-od-id="s32">
-      <div class="wrap">
-        <h2 class="display rise" style="--i:0;font-size:5.2rem;line-height:.95">Самое короткое<br>и самое длинное</h2>
-        <div class="split" style="margin-top:3.4rem">
-          <div class="side"><div class="k">твоё сообщение</div><div class="n" style="font-size:min(8rem,9vw)">«сделал»</div><div class="tag" style="margin-top:1.8rem">6 символов</div></div>
-          <div class="vr"></div>
-          <div class="side hot"><div class="k">вставленный лог</div><div class="n" style="font-size:min(7rem,8vw)" data-count="140203">0</div><div class="badge" style="font-size:2.4rem">×23 367</div></div>
-        </div>
-        <p class="sub rise" style="--i:3">Средняя длина — 1&nbsp;594 символа, медиана — 279. Один раз ты вставил файл на 140&nbsp;203 символа.</p>
-      </div>
-    </section>
-
-    <!-- 33 · share card (paper) -->
-    <section class="slide paper" data-type="summary" data-ch="09 · ЗАПИСЬ" data-halo="#D9CFBB" data-bg="2026" data-od-id="s33">
-      <div class="wrap">
-        <div class="share rise" style="--i:0">
-          <div class="sh-top"><b>2026</b><span>чёрный ящик</span></div>
-          <div class="sh-title">Год в одном кадре</div>
-          <div class="grid2">
-            <div class="cell"><div class="cn">1&nbsp;311</div><div class="cl2">коммитов</div></div>
-            <div class="cell"><div class="cn">11&nbsp;302</div><div class="cl2">сообщения</div></div>
-            <div class="cell"><div class="cn">5&nbsp;947</div><div class="cl2">вызовов</div></div>
-            <div class="cell"><div class="cn">119</div><div class="cl2">видео</div></div>
-            <div class="cell"><div class="cn">4&nbsp;330</div><div class="cl2">визитов</div></div>
-            <div class="cell"><div class="cn">57,38 млн</div><div class="cl2">токенов</div></div>
-          </div>
-          <div class="sh-bottom">
-            <div class="serial2">KV-2026-1203<br>снимок 03.12.2026 · 16:00</div>
-            <div class="barcode"></div>
-          </div>
-        </div>
-        <p class="sub rise" style="--i:1">Запись завершена. Сохрани кадр — остальное машина помнит сама.</p>
-      </div>
-    </section>
-
-    <!-- 34 · end -->
-    <section class="slide" data-type="end" data-ch="09 · ЗАПИСЬ" data-halo="#3A1A0C" data-bg="REC" data-od-id="s34">
-      <div class="wrap center">
-        <div class="marq rise" style="--i:0"><div class="mt">KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· KUKHTIK&nbsp;· </div></div>
-        <div class="marq rev rise" style="--i:1;margin-top:-1.4rem"><div class="mt" style="font-size:11rem">2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· 2026&nbsp;· </div></div>
-        <p class="lead rise" style="--i:2;margin-top:4rem">Запись завершена.</p>
-        <button class="end-cta rise" style="--i:3" data-restart>↑ ещё раз</button>
-        <p class="sub rise" style="--i:4;margin-top:3rem;max-width:32ch">1&nbsp;311 коммитов · 11&nbsp;302 сообщения · 5&nbsp;947 вызовов · 119 видео.</p>
-        <div class="mono rise" style="--i:5;margin-top:2.6rem;color:var(--dim);font-size:1.5rem">03.12.2026 · 16:00 · запись остановлена</div>
-      </div>
-    </section>
-  </div><!-- /stage -->
-  <div id="prog" aria-hidden="true"></div>
-  <div id="hud">
-    <div>KV-2026 · чёрный ящик</div>
-    <div class="hint" id="hint">свайп <b>↑</b></div>
+<h1 class="sr-only">2026 — сборка года: трейлер NITRO PC</h1>
+<div id="viewport"><div id="phone">
+  <div class="chrome">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="hud"><span>СБОРКА 2026</span><span id="counter">01 / 12</span></div>
   </div>
-  <div id="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
-  <div id="grain" aria-hidden="true"></div>
-</div><!-- /phone -->
-<div id="frame-side-l">итоги 2026 · бортовой журнал</div>
-<div id="frame-side-r">свайп · стрелки · колесо</div>
-<div id="frame-meta"><span>recap 2026 · 34 кадра</span><span>1080 × 1920 · 90 гц</span></div>
-</div><!-- /app -->
+
+  <main id="stage">
+    <section class="scene on" data-bg="cream" data-ch="01 · СБОРКА">
+      <div class="scene-top"><span class="kicker">01 · сборка</span><span class="tiny">12 сцен · 43 секунды</span></div>
+      <div class="scene-mid">
+        <div class="year rise" style="--d:.05s">2026</div>
+        <h2 class="h1 rise" style="--d:.14s">Собрано<br>из <span class="red">года</span></h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">1 311 коммитов · 59 репозиториев<br>57,38 млн токенов · 329 982 сообщения</p>
+        <span class="sticker">листай ↓</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="blue" data-dark="1" data-ch="02 · СТАРТ">
+      <div class="scene-top"><span class="kicker">02 · старт</span><span class="tiny">май</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">01.05</div>
+        <h2 class="h1 rise" style="--d:.14s">Год начался<br>в мае</h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <div class="three">
+          <div><b>4</b><span>месяца тишины</span></div>
+          <div><b>199</b><span>коммитов в мае</span></div>
+          <div><b>1 059</b><span>файлов</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="red" data-ch="03 · ПРОЕКТЫ">
+      <div class="scene-top"><span class="kicker">03 · проекты</span><span class="tiny">git</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">11<br>проектов</h2>
+        <div class="chips rise" style="--d:.14s">
+          <div class="chip"><span>VETKA_DWG</span><b>508</b></div>
+          <div class="chip"><span>neuro-property-trade</span><b>446</b></div>
+          <div class="chip"><span>MoneyPrinterTurbo</span><b>175</b></div>
+          <div class="chip"><span>PENA_BOT</span><b>135</b></div>
+          <div class="chip"><span>family_tree</span><b>13</b></div>
+          <div class="chip muted"><span>ещё 6</span><b>34</b></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede"><b>508 коммитов</b> — VETKA_DWG.<br>93,2 % строк года — в одном проекте.</p>
+        <span class="sticker">один проект</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="04 · КОД">
+      <div class="scene-top"><span class="kicker">04 · код</span><span class="tiny">git log</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">1 311</div>
+        <h2 class="h1 sm rise" style="--d:.14s">коммитов</h2>
+        <div class="commit-bars rise" style="--d:.24s">
+          <div class="cb"><span>feat</span><i style="--w:100%"></i><b>513</b></div>
+          <div class="cb"><span>fix</span><i style="--w:52.4%"></i><b>269</b></div>
+          <div class="cb"><span>docs</span><i style="--w:48.7%"></i><b>250</b></div>
+          <div class="cb"><span>other</span><i style="--w:54.4%"></i><b>279</b></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">39 % — feat. 21 % — fix. 19 % — docs.<br>Год не только писал, но и чинил.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="lime" data-ch="05 · GITHUB">
+      <div class="scene-top"><span class="kicker">05 · github</span><span class="tiny">создано за год</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">59</div>
+        <h2 class="h1 sm rise" style="--d:.14s">репозиториев</h2>
+        <div class="dotgrid" id="repoDots" aria-hidden="true"></div>
+        <p class="lede rise" style="--d:.24s"><b>15 public · 44 private.</b><br>Ноябрь — 17 новых репозиториев.</p>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">26 Python · 7 HTML · 6 JavaScript<br>6 Java · 3 Rust · остальное — по одному</p>
+        <span class="sticker">github.com/kukhtik</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="ink" data-dark="1" data-ch="06 · ФАЙЛЫ">
+      <div class="scene-top"><span class="kicker">06 · файлы</span><span class="tiny">декабрь</span></div>
+      <div class="scene-mid">
+        <div class="huge sm rise" style="--d:.05s">14 962</div>
+        <h2 class="h1 sm rise" style="--d:.14s">файла</h2>
+        <div class="mini-cards rise" style="--d:.24s">
+          <div class="mini"><b>6 617</b><span>медиафайлов</span></div>
+          <div class="mini"><b>2 851</b><span>в декабре</span></div>
+          <div class="mini"><b>1 086</b><span>DXF-чертежей</span></div>
+          <div class="mini"><b>6 364</b><span>изображения</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">Год начался с 29 файлов за январь–апрель.<br>Закончился 2 851 файлом в декабре.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="blue" data-dark="1" data-ch="07 · ТОПЛИВО">
+      <div class="scene-top"><span class="kicker">07 · топливо</span><span class="tiny">токены</span></div>
+      <div class="scene-mid">
+        <div class="huge sm rise" style="--d:.05s">57,38</div>
+        <div class="unit rise" style="--d:.12s">млн входных токенов</div>
+        <div class="token-rows rise" style="--d:.2s">
+          <div class="tr hot"><b>1,066 млрд</b><span>из кэша · ×18,6</span></div>
+          <div class="tr"><b>4,55 млн</b><span>выход</span></div>
+          <div class="tr"><b>1,31 млн</b><span>reasoning</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.3s">
+        <p class="lede">94,9 % чтения — из кэша.<br>4 824 API-вызова за год.</p>
+        <span class="sticker">кэш-маньяк</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="08 · МОДЕЛИ">
+      <div class="scene-top"><span class="kicker">08 · модели</span><span class="tiny">4 семейства</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">4 модели</h2>
+        <div class="model-cards rise" style="--d:.14s">
+          <div class="model"><i style="--w:100%"></i><b>57,8 %</b><span>DeepSeek · 2 786 вызовов</span></div>
+          <div class="model"><i style="--w:39.7%"></i><b>22,9 %</b><span>MiniMax · 1 107</span></div>
+          <div class="model"><i style="--w:25%"></i><b>14,4 %</b><span>GLM · 696</span></div>
+          <div class="model"><i style="--w:8.4%"></i><b>4,9 %</b><span>Beam · 235</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">Один кэш на миллиард.<br>Четыре модели — один год.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="red" data-ch="09 · ДИАЛОГ">
+      <div class="scene-top"><span class="kicker">09 · диалог</span><span class="tiny">state.db</span></div>
+      <div class="scene-mid">
+        <div class="huge xs rise" style="--d:.05s">329 982</div>
+        <h2 class="h1 sm rise" style="--d:.14s">сообщения</h2>
+        <div class="bubbles rise" style="--d:.22s">
+          <div class="bub">сделал</div>
+          <div class="bub">1 865 за день</div>
+          <div class="bub">140 203 символа</div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.3s">
+        <p class="lede">1 865 сообщений — 22 октября.<br>140 203 символа — 18 ноября.</p>
+        <span class="sticker">пик октября</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="ink" data-dark="1" data-ch="10 · ИЗНОС">
+      <div class="scene-top"><span class="kicker">10 · износ</span><span class="tiny">C:</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">8,07</div>
+        <h2 class="h1 sm rise" style="--d:.14s">ГБ свободно</h2>
+        <div class="diskgrid" id="diskDots" aria-hidden="true"></div>
+        <p class="lede rise" style="--d:.24s"><b>3,4 % из 237,87 ГБ.</b> 3,4 клетки из 100.<br>96,6 % занято. 211 падений за 71 день.</p>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">Диск забит не кодом:<br>DXF, видео и изображения — 6,64 ГБ.</p>
+        <span class="sticker">почти полный</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="11 · СЛОВО">
+      <div class="scene-top"><span class="kicker">11 · слово</span><span class="tiny">YearCompass</span></div>
+      <div class="scene-mid">
+        <div class="split rise" style="--d:.05s"><span class="left">РАЗДЕ</span><span class="right">ЛЕНИЕ</span></div>
+        <h2 class="h1 sm rise" style="--d:.14s">Слово года</h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">Не итог, а развилка.<br>Один год — восемь видов.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="lime" data-ch="12 · ГОТОВО">
+      <div class="scene-top"><span class="kicker">12 · готово</span><span class="tiny">конец сборки</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">Год<br>собран.</h2>
+        <div class="url-card rise" style="--d:.14s"><b>kukhto.is-a.dev/recap2026</b><span>открыть ↗</span></div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">1 311 коммитов · 59 репозиториев<br>57,38 млн токенов · 329 982 сообщения</p>
+        <span class="sticker">смотреть все 8 видов</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="belt" aria-hidden="true"><div class="belt-track">
+    <span>2026 · сборка · 1 311 коммитов · 59 репозиториев · 57,38 млн токенов · 329 982 сообщения · 1 066 515 593 из кэша ·</span>
+    <span>2026 · сборка · 1 311 коммитов · 59 репозиториев · 57,38 млн токенов · 329 982 сообщения · 1 066 515 593 из кэша ·</span>
+  </div></div>
+  <div class="controls">
+    <button id="prev" aria-label="Предыдущая сцена">←</button>
+    <button id="play" aria-label="Пауза">❚❚</button>
+    <button id="next" aria-label="Следующая сцена">→</button>
+    <span class="hint">свайп · стрелки · колесо</span>
+  </div>
+</div></div>
 
 <script>
-(function(){
-  "use strict";
+(() => {
   const phone = document.getElementById('phone');
-  const stage = document.getElementById('stage');
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const prog = document.getElementById('prog');
-  const hint = document.getElementById('hint');
-  const N = slides.length;
+  const scenes = [...document.querySelectorAll('.scene')];
+  const segs = scenes.map(() => {
+    const s = document.createElement('span'); s.className = 'seg'; s.innerHTML = '<i></i>';
+    document.getElementById('progress').appendChild(s); return s;
+  });
+  const counter = document.getElementById('counter');
+  const playBtn = document.getElementById('play');
   const params = new URLSearchParams(location.search);
-  const STATIC = params.has('static');
-  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (STATIC) document.documentElement.classList.add('static');
-  if (!N) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STATIC = params.has('static') || reduced;
+  let i = 0, playing = !STATIC, timer = null;
+  const DUR = 3600;
 
-  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  /* background, kicker, crop marks */
-  slides.forEach((s, i) => {
-    s.style.top = (i * 100) + '%';
-    if (s.dataset.halo) s.style.setProperty('--halo', s.dataset.halo);
-    const bg = document.createElement('div');
-    bg.className = 'bg';
-    bg.setAttribute('aria-hidden', 'true');
-    bg.innerHTML = '<i class="halo"></i><i class="grid"></i><i class="rotor"></i><i class="scan"></i>' +
-      '<b class="bgtype">' + esc(s.dataset.bg || '') + '</b><i class="vig"></i>';
-    s.prepend(bg);
-    const marks = document.createElement('div');
-    marks.className = 'marks';
-    marks.setAttribute('aria-hidden', 'true');
-    marks.innerHTML = '<i></i><i></i><i></i><i></i>';
-    s.append(marks);
-    const kick = document.createElement('div');
-    kick.className = 'kicker';
-    kick.innerHTML = '<span class="rec"></span><span class="ch">' + esc(s.dataset.ch || '') +
-      '</span><span class="bar"></span><span class="ix">' + String(i + 1).padStart(2, '0') + ' / ' + N + '</span>';
-    s.append(kick);
-  });
-
-  /* progress segments */
-  const segs = [];
-  for (let i = 0; i < N; i++) {
-    const seg = document.createElement('div');
-    seg.className = 'seg';
-    seg.innerHTML = '<i></i>';
-    prog.appendChild(seg);
-    segs.push(seg);
+  // 59 repos: 15 public, 44 private
+  const repoDots = document.getElementById('repoDots');
+  if (repoDots) {
+    for (let k = 0; k < 59; k++) {
+      const d = document.createElement('i');
+      if (k < 15) d.className = 'pub';
+      repoDots.appendChild(d);
+    }
   }
-
-  /* ticker */
-  const tickerTrack = document.getElementById('tickerTrack');
-  const facts = [
-    '1 311 коммитов', '11 302 сообщения', '5 947 вызовов', '119 видео', '4 330 визитов',
-    '57,38 млн токенов', '208 доменов', '8,07 ГБ на C:', '1 066 000 000 из кэша'
-  ];
-  const half = facts.map(f => '<span>' + f + ' <b>·</b></span>').join('');
-  tickerTrack.innerHTML = half + half;
-
-  /* film strip: 119 videos, 7 final renders */
-  const film = document.getElementById('film');
-  if (film) {
-    const marks = new Set([12, 34, 51, 68, 84, 99, 112]);
-    let html = '<span class="play"></span>';
-    for (let i = 0; i < 119; i++) html += '<i' + (marks.has(i) ? ' class="fin"' : '') + '></i>';
-    film.innerHTML = html;
-  }
-
-  /* fit the 1080x1920 frame to the viewport */
-  function fit() {
-    const h = phone.clientHeight || window.innerHeight;
-    document.documentElement.style.fontSize = (h / 1920 * 10) + 'px';
-  }
-  fit();
-  addEventListener('resize', fit);
-  addEventListener('orientationchange', () => setTimeout(fit, 120));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-
-  const fmt = (v, d) => new Intl.NumberFormat('ru-RU', {
-    minimumFractionDigits: d, maximumFractionDigits: d
-  }).format(v);
-
-  function runCount(node) {
-    const target = parseFloat(node.dataset.count);
-    if (!isFinite(target)) return;
-    const d = parseInt(node.dataset.decimals || '0', 10);
-    const pre = node.dataset.prefix || '';
-    const suf = node.dataset.suffix || '';
-    if (STATIC || REDUCED) { node.textContent = pre + fmt(target, d) + suf; return; }
-    const t0 = performance.now(), dur = 1100;
-    const from = 0;
-    const tick = t => {
-      const k = Math.min(1, (t - t0) / dur);
-      const e = 1 - Math.pow(1 - k, 3);
-      node.textContent = pre + fmt(from + (target - from) * e, d) + suf;
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  let v = 0, idx = 0, dragging = false, startY = 0, dy = 0, lastY = 0, lastT = 0, vel = 0;
-  let anim = null, lastNear = -99, activeIdx = -1;
-
-  function near(p) {
-    const c = Math.round(p);
-    if (c === lastNear) return;
-    lastNear = c;
-    slides.forEach((s, i) => {
-      s.classList.toggle('near', Math.abs(i - c) <= 1);
-      s.classList.toggle('preview', i === c);
-    });
-  }
-
-  function progressAll(p) {
-    for (let i = 0; i < N; i++) {
-      const f = Math.max(0, Math.min(1, p - i));
-      segs[i].firstElementChild.style.width = (f * 100) + '%';
-      segs[i].classList.toggle('done', p > i + 0.02);
-      segs[i].classList.toggle('now', Math.floor(p + 0.001) === i && f < 0.999);
+  // 100 disk cells: 3 free
+  const diskDots = document.getElementById('diskDots');
+  if (diskDots) {
+    for (let k = 0; k < 100; k++) {
+      const d = document.createElement('i');
+      if (k < 3) d.className = 'free'; else if (k === 3) d.className = 'part';
+      diskDots.appendChild(d);
     }
   }
 
-  function settle(p) {
-    v = p;
-    stage.style.transform = 'translate3d(0,' + (-p * 100) + '%,0)';
-    near(p);
-    progressAll(p);
-  }
-
-  function activate(i) {
-    if (i === activeIdx) return;
-    activeIdx = i;
-    slides.forEach((s, k) => {
-      s.classList.toggle('active', k === i);
-      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+  function paint() {
+    scenes.forEach((s, k) => {
+      s.classList.toggle('on', k === i);
+      s.classList.toggle('before', k < i);
     });
-    phone.classList.toggle('paper-on', slides[i].classList.contains('paper'));
-    slides[i].querySelectorAll('[data-count]').forEach(runCount);
-    if (i > 0 && hint) hint.style.opacity = '0';
-    if (!STATIC) {
-      try { history.replaceState(null, '', '#c' + (i + 1)); } catch (e) {}
-    }
+    segs.forEach((s, k) => {
+      s.classList.remove('on');
+      const bar = s.firstChild;
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      if (k === i) s.classList.add('on');
+    });
+    counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
+    phone.classList.toggle('dark', scenes[i].dataset.dark === '1');
   }
 
-  function go(target, animate) {
-    target = Math.max(0, Math.min(N - 1, target));
-    if (animate === false || STATIC || REDUCED) { settle(target); activate(target); return; }
-    if (anim) cancelAnimationFrame(anim);
-    const from = v, to = target, dur = 560, t0 = performance.now();
-    const ease = t => 1 - Math.pow(1 - t, 3);
-    const step = t => {
-      const k = Math.min(1, (t - t0) / dur);
-      const p = from + (to - from) * ease(k);
-      v = p;
-      stage.style.transform = 'translate3d(0,' + (-p * 100) + '%,0)';
-      near(p); progressAll(p);
-      if (k < 1) anim = requestAnimationFrame(step);
-      else { settle(to); activate(to); anim = null; }
-    };
-    anim = requestAnimationFrame(step);
+  function stop() { clearTimeout(timer); timer = null; }
+  function schedule() {
+    stop();
+    if (!playing) return;
+    timer = setTimeout(() => {
+      if (i < scenes.length - 1) show(i + 1);
+      else { pause(); }
+    }, DUR);
+  }
+  function show(n, user) {
+    i = Math.max(0, Math.min(scenes.length - 1, n));
+    if (user) pause();
+    paint();
+    if (!STATIC) schedule();
+  }
+  function pause() {
+    playing = false; stop(); phone.classList.add('paused');
+    playBtn.textContent = '▶'; playBtn.setAttribute('aria-label', 'Играть');
+  }
+  function play() {
+    if (i === scenes.length - 1) i = 0;
+    playing = true; phone.classList.remove('paused');
+    playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Пауза');
+    paint(); schedule();
   }
 
-  /* swipe */
-  function isControl(t) {
-    return !!(t && t.closest && t.closest('[data-quiz],button,a,[data-restart]'));
-  }
-  phone.addEventListener('pointerdown', e => {
-    if (isControl(e.target)) return;
-    dragging = true; startY = e.clientY; dy = 0; lastY = e.clientY; lastT = performance.now(); vel = 0;
-    if (anim) cancelAnimationFrame(anim);
-    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  phone.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    dy = e.clientY - startY;
-    const now = performance.now();
-    vel = (e.clientY - lastY) / Math.max(1, now - lastT);
-    lastY = e.clientY; lastT = now;
-    const p = Math.max(-0.25, Math.min(N - 0.75, idx - dy / phone.clientHeight));
-    v = p;
-    stage.style.transform = 'translate3d(0,' + (-p * 100) + '%,0)';
-    near(p); progressAll(p);
-  });
-  function up() {
-    if (!dragging) return;
-    dragging = false;
-    const th = phone.clientHeight * 0.1;
-    if (dy < -th || vel < -0.45) { idx = Math.min(N - 1, idx + 1); go(idx); }
-    else if (dy > th || vel > 0.45) { idx = Math.max(0, idx - 1); go(idx); }
-    else go(idx);
-  }
-  phone.addEventListener('pointerup', up);
-  phone.addEventListener('pointercancel', up);
+  if (STATIC) { phone.classList.add('paused', 'static'); playBtn.textContent = '▶'; }
+  document.getElementById('next').addEventListener('click', () => show(i + 1, true));
+  document.getElementById('prev').addEventListener('click', () => show(i - 1, true));
+  playBtn.addEventListener('click', () => playing ? pause() : play());
 
-  let acc = 0;
-  phone.addEventListener('wheel', e => {
-    e.preventDefault();
-    acc += e.deltaY;
-    if (Math.abs(acc) > 70) { idx = Math.max(0, Math.min(N - 1, idx + (acc > 0 ? 1 : -1))); go(idx); acc = 0; }
-  }, { passive: false });
-
+  // keyboard
   addEventListener('keydown', e => {
-    if (e.target && e.target.closest && e.target.closest('input,textarea')) return;
-    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); idx = Math.min(N - 1, idx + 1); go(idx); }
-    if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); idx = Math.max(0, idx - 1); go(idx); }
-    if (e.key === 'Home') { idx = 0; go(0); }
-    if (e.key === 'End') { idx = N - 1; go(idx); }
-    if (['1', '2', '3'].includes(e.key)) {
-      const q = slides[activeIdx] && slides[activeIdx].querySelector('[data-quiz]');
-      if (q && !q.classList.contains('done')) {
-        const opt = q.querySelectorAll('.qopt')[parseInt(e.key, 10) - 1];
-        if (opt) opt.click();
-      }
-    }
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1, true); }
+    if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1, true); }
+    if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+    if (e.key === 'End') { e.preventDefault(); show(scenes.length - 1, true); }
   });
 
-  /* quiz */
-  document.querySelectorAll('[data-quiz]').forEach(q => {
-    q.addEventListener('click', e => {
-      const b = e.target.closest('.qopt');
-      if (!b || q.classList.contains('done')) return;
-      q.classList.add('done');
-      const ok = b.dataset.ok === '1';
-      q.querySelectorAll('.qopt').forEach(o => {
-        if (o.dataset.ok === '1') o.classList.add('correct');
-        else if (o === b) o.classList.add('wrong');
-      });
-      const res = q.parentElement.querySelector('.qres');
-      if (res) {
-        res.innerHTML = ok
-          ? 'Верно. <b>340</b>. Остальные 10&nbsp;959 — машина.'
-          : 'Мимо. Твоих — <b>340</b>. Остальные 10&nbsp;959 — машина.';
-        res.classList.add('show');
-      }
-    });
+  // wheel
+  let acc = 0;
+  addEventListener('wheel', e => {
+    acc += e.deltaY;
+    if (Math.abs(acc) > 60) { show(i + (acc > 0 ? 1 : -1), true); acc = 0; }
+  }, { passive: true });
+
+  // swipe
+  let sy = 0, sx = 0, down = false;
+  phone.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    down = true; sy = e.clientY; sx = e.clientX;
+  });
+  phone.addEventListener('pointerup', e => {
+    if (!down) return; down = false;
+    const dy = e.clientY - sy, dx = e.clientX - sx;
+    if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy)) return;
+    show(i + (dy < 0 ? 1 : -1), true);
   });
 
-  /* restart */
-  const restart = document.querySelector('[data-restart]');
-  if (restart) restart.addEventListener('click', () => { idx = 0; go(0); });
-
-  /* deep links */
-  function jump() {
-    const m = location.hash.match(/^#c(\d+)$/);
-    if (!m) return false;
-    const i = Math.max(0, Math.min(N - 1, parseInt(m[1], 10) - 1));
-    settle(i); activate(i); idx = i;
-    return true;
+  // fit 1080×1920 into the viewport
+  function fit() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+    phone.style.transform = 'scale(' + s + ')';
   }
+  addEventListener('resize', fit); fit();
 
-  settle(0); activate(0);
-  if (!jump()) { idx = 0; }
-  addEventListener('hashchange', jump);
+  const q = params.get('scene');
+  if (q !== null) { playing = false; pause(); i = Math.max(0, Math.min(scenes.length - 1, parseInt(q, 10) || 0)); paint(); }
+  else { paint(); if (!STATIC) schedule(); }
 })();
 </script>
 </body>
