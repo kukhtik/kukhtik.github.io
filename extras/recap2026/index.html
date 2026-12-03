@@ -37,17 +37,17 @@
   .a2{width:110rem;height:110rem;right:-40rem;bottom:-30rem;opacity:.7;
     background:radial-gradient(circle at 50% 50%,var(--c2),var(--c1) 42%,transparent 62%);
     animation:drift2 46s ease-in-out infinite alternate}
-  .irid{position:absolute;inset:-20%;mix-blend-mode:screen;opacity:.14;
+  .irid{position:absolute;inset:-20%;opacity:.12;
     background:conic-gradient(from 0deg at 50% 50%,var(--c1),transparent 30%,var(--c2) 55%,transparent 75%,var(--c1));
     animation:spin 120s linear infinite;will-change:transform}
   .glow{position:absolute;width:90rem;height:60rem;left:20%;top:28%;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent 70%);
-    mix-blend-mode:screen;animation:drift3 34s ease-in-out infinite alternate;will-change:transform}
+    background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent 70%);
+    opacity:.9;animation:drift3 34s ease-in-out infinite alternate;will-change:transform}
   @keyframes drift3{0%{transform:translate3d(-6rem,4rem,0) scale(1)}100%{transform:translate3d(10rem,-8rem,0) scale(1.15)}}
   @keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(8rem,10rem,0) scale(1.12)}}
   @keyframes drift2{0%{transform:translate3d(0,0,0) scale(1.08)}100%{transform:translate3d(-9rem,-7rem,0) scale(.96)}}
-  .beam{position:absolute;inset:-45%;mix-blend-mode:screen;opacity:.8;
-    background:conic-gradient(from 0deg at 62% 38%,transparent 0 30%,rgba(255,255,255,.14) 36%,transparent 44% 100%);
+  .beam{position:absolute;inset:-45%;opacity:.55;
+    background:conic-gradient(from 0deg at 62% 38%,transparent 0 30%,rgba(255,255,255,.16) 36%,transparent 44% 100%);
     animation:spin 84s linear infinite;will-change:transform}
   @keyframes spin{to{transform:rotate(360deg)}}
   .vignette{position:absolute;inset:0;background:
