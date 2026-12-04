@@ -1,0 +1,711 @@
+{
+  "snapshot": "2026-12-03 16:10",
+  "totals": {
+    "messages": 329982,
+    "sessions": 2135,
+    "input": 1771691331,
+    "output": 126666487,
+    "cache": 24681662082,
+    "reasoning": 9073418,
+    "calls": 131505
+  },
+  "commits_by_month": {
+    "01": 0,
+    "02": 0,
+    "03": 0,
+    "04": 0,
+    "05": 199,
+    "06": 244,
+    "07": 61,
+    "08": 62,
+    "09": 239,
+    "10": 429,
+    "11": 39,
+    "12": 38
+  },
+  "months": [
+    "январь",
+    "февраль",
+    "март",
+    "апрель",
+    "май",
+    "июнь",
+    "июль",
+    "август",
+    "сентябрь",
+    "октябрь",
+    "ноябрь",
+    "декабрь"
+  ],
+  "profiles": [
+    {
+      "name": "wnn",
+      "role": "нейросети / WNN",
+      "messages": 57272,
+      "sessions": 339,
+      "active_days": 40,
+      "cache": 3492281696,
+      "input": 436158185,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "research-parent",
+      "role": "исследования и оркестрация",
+      "messages": 53170,
+      "sessions": 277,
+      "active_days": 48,
+      "cache": 3798660420,
+      "input": 450846903,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "cad",
+      "role": "CAD/DWG",
+      "messages": 35469,
+      "sessions": 196,
+      "active_days": 17,
+      "cache": 3015064026,
+      "input": 63508029,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "monopoly",
+      "role": "игра «Монополия»",
+      "messages": 34163,
+      "sessions": 64,
+      "active_days": 14,
+      "cache": 3177684034,
+      "input": 93286363,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "quiz",
+      "role": "квиз",
+      "messages": 32322,
+      "sessions": 66,
+      "active_days": 11,
+      "cache": 3437494773,
+      "input": 76670964,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "engineer-companion",
+      "role": "Hermes Desktop",
+      "messages": 30164,
+      "sessions": 61,
+      "active_days": 21,
+      "cache": 1731101057,
+      "input": 59357424,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "webdev",
+      "role": "веб-разработка",
+      "messages": 27882,
+      "sessions": 190,
+      "active_days": 20,
+      "cache": 2184913503,
+      "input": 71702087,
+      "top_model": "minimax-m3.1-flash",
+      "top_tool": "execute_code"
+    },
+    {
+      "name": "settings",
+      "role": "настройка Hermes",
+      "messages": 22180,
+      "sessions": 97,
+      "active_days": 43,
+      "cache": 1284545308,
+      "input": 264714420,
+      "top_model": "minimax-m3.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "vetka-dwg",
+      "role": "VETKA_DWG",
+      "messages": 16750,
+      "sessions": 51,
+      "active_days": 16,
+      "cache": 893013685,
+      "input": 478068428,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "mpt",
+      "role": "MoneyPrinterTurbo",
+      "messages": 11310,
+      "sessions": 22,
+      "active_days": 17,
+      "cache": 1016622653,
+      "input": 44071505,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "innovations",
+      "role": "идеи и патенты",
+      "messages": 10468,
+      "sessions": 300,
+      "active_days": 11,
+      "cache": 545926212,
+      "input": 18127669,
+      "top_model": "minimax-m3.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "worker",
+      "role": "воркер оркестратора",
+      "messages": 6371,
+      "sessions": 199,
+      "active_days": 14,
+      "cache": 132720736,
+      "input": 36768063,
+      "top_model": "beam",
+      "top_tool": "execute_code"
+    },
+    {
+      "name": "assistant",
+      "role": "карьера и личные дела",
+      "messages": 5976,
+      "sessions": 10,
+      "active_days": 11,
+      "cache": 460924050,
+      "input": 5277123,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "tool_call"
+    },
+    {
+      "name": "sp",
+      "role": "тестовый профиль",
+      "messages": 3254,
+      "sessions": 126,
+      "active_days": 2,
+      "cache": 57362112,
+      "input": 9443529,
+      "top_model": "beam",
+      "top_tool": "execute_code"
+    },
+    {
+      "name": "trading-bot",
+      "role": "торговый бот",
+      "messages": 2448,
+      "sessions": 2,
+      "active_days": 3,
+      "cache": 261896722,
+      "input": 6201024,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "freelance",
+      "role": "фриланс и доходы",
+      "messages": 2379,
+      "sessions": 8,
+      "active_days": 8,
+      "cache": 155762700,
+      "input": 4454423,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "geo-converter",
+      "role": "гео-конвертер",
+      "messages": 1600,
+      "sessions": 3,
+      "active_days": 3,
+      "cache": 198572202,
+      "input": 6924224,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "ods",
+      "role": "ODS-таблицы",
+      "messages": 863,
+      "sessions": 2,
+      "active_days": 1,
+      "cache": 58379648,
+      "input": 601298,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "verifier",
+      "role": "приёмка и проверки",
+      "messages": 454,
+      "sessions": 38,
+      "active_days": 4,
+      "cache": 5469568,
+      "input": 1292856,
+      "top_model": "beam",
+      "top_tool": "execute_code"
+    },
+    {
+      "name": "orchestrator",
+      "role": "оркестратор",
+      "messages": 337,
+      "sessions": 4,
+      "active_days": 4,
+      "cache": 1019282,
+      "input": 7759439,
+      "top_model": "deepseek-v4-flash:0731",
+      "top_tool": "terminal"
+    },
+    {
+      "name": "outsider",
+      "role": "внешний/тестовый",
+      "messages": 281,
+      "sessions": 61,
+      "active_days": 1,
+      "cache": 1551616,
+      "input": 258795,
+      "top_model": "deepseek-v4.1-flash",
+      "top_tool": "read_file"
+    },
+    {
+      "name": "worker-analyst",
+      "role": "аналитик оркестратора",
+      "messages": 224,
+      "sessions": 15,
+      "active_days": 5,
+      "cache": 3143552,
+      "input": 461866,
+      "top_model": "beam",
+      "top_tool": "execute_code"
+    },
+    {
+      "name": "disp-mpt",
+      "role": "диспетчер MPT",
+      "messages": 16,
+      "sessions": 1,
+      "active_days": 1,
+      "cache": 71808,
+      "input": 47860,
+      "top_model": "beam",
+      "top_tool": "tool_search"
+    },
+    {
+      "name": "family-tree",
+      "role": "родословное дерево",
+      "messages": 6,
+      "sessions": 2,
+      "active_days": 1,
+      "cache": 14208,
+      "input": 29298,
+      "top_model": "glm-5.3-flash",
+      "top_tool": "skill_view"
+    },
+    {
+      "name": "designer",
+      "role": "дизайн",
+      "messages": 1,
+      "sessions": 1,
+      "active_days": 1,
+      "cache": 0,
+      "input": 0,
+      "top_model": "",
+      "top_tool": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "VETKA_DWG",
+      "description": "CAD/DWG: автоматизация чертежей, Python; крупнейший проект года по строкам.",
+      "commits": 508,
+      "lines_added": 4434183,
+      "lines_deleted": 3112655,
+      "files_changed": 4142,
+      "first": "2026-05-01",
+      "last": "2026-10-24",
+      "size_mb": 3078.6,
+      "top_commit": {
+        "hash": "7a73ffdd",
+        "date": "2026-05-24",
+        "author": "VETKA Builder",
+        "subject": "chore(T-20..T-22): remove OLD/ legacy (22MB), update runner + PROGRESS",
+        "add": 53,
+        "del": 1342225,
+        "changes": 1342278
+      }
+    },
+    {
+      "name": "neuro-property-trade",
+      "description": "Настольная property-trading игра для Neuro-sdk: rules engine, AI-intents.",
+      "commits": 446,
+      "lines_added": 157783,
+      "lines_deleted": 50766,
+      "files_changed": 2980,
+      "first": "2026-09-06",
+      "last": "2026-10-23",
+      "size_mb": 1305.6,
+      "top_commit": {
+        "hash": "7038f612",
+        "date": "2026-10-16",
+        "author": "Nitro",
+        "subject": "chore(P0.1): drop archive/ui-legacy-2026-10 (207 files)",
+        "add": 0,
+        "del": 20039,
+        "changes": 20039
+      }
+    },
+    {
+      "name": "engineer-companion",
+      "description": "Offline RAG-компаньон по технической документации; публичный showcase.",
+      "commits": 396,
+      "lines_added": 367711,
+      "lines_deleted": 18617,
+      "files_changed": 1993,
+      "first": "2026-05-04",
+      "last": "2026-10-21",
+      "size_mb": 3102.4,
+      "top_commit": {
+        "hash": "22e5cd34",
+        "date": "2026-09-18",
+        "author": "Engineer Companion",
+        "subject": "feat(parity): one contract for the desktop and mobile RAG pipeline",
+        "add": 66063,
+        "del": 998,
+        "changes": 67061
+      }
+    },
+    {
+      "name": "MoneyPrinterTurbo",
+      "description": "AI-видео: FastAPI, LLM/TTS/render-бэкенды, генерация коротких видео.",
+      "commits": 175,
+      "lines_added": 76919,
+      "lines_deleted": 14035,
+      "files_changed": 931,
+      "first": "2026-06-22",
+      "last": "2026-12-02",
+      "size_mb": 2409.4,
+      "top_commit": {
+        "hash": "9b7ecddb",
+        "date": "2026-06-22",
+        "author": "Nitro",
+        "subject": "Initial commit: MoneyPrinterTurbo",
+        "add": 30483,
+        "del": 0,
+        "changes": 30483
+      }
+    },
+    {
+      "name": "PENA_BOT",
+      "description": "Telegram-бот PENA/PIVOBOT.",
+      "commits": 135,
+      "lines_added": 39956,
+      "lines_deleted": 7836,
+      "files_changed": 486,
+      "first": "2026-06-27",
+      "last": "2026-07-22",
+      "size_mb": 49.3,
+      "top_commit": {
+        "hash": "4696fb4b",
+        "date": "2026-06-27",
+        "author": "Nitro",
+        "subject": "test: харнесс Vitest (покрытие 98.6%) + Stryker mutation + гейт в CI",
+        "add": 6548,
+        "del": 36,
+        "changes": 6584
+      }
+    },
+    {
+      "name": "geo-converter",
+      "description": "GeoConverter 7.31: пересчёт координат МСК/СК-63/СК-95/WGS84, сетки коррекции.",
+      "commits": 91,
+      "lines_added": 323999,
+      "lines_deleted": 378291,
+      "files_changed": 2431,
+      "first": "2026-01-05",
+      "last": "2026-09-26",
+      "size_mb": 3098.0,
+      "top_commit": {
+        "hash": "5bb7bdeb",
+        "date": "2026-05-04",
+        "author": "Nitro",
+        "subject": "security: B5 last_seen_at + clock rollback detection + test fixes",
+        "add": 241806,
+        "del": 250,
+        "changes": 242056
+      }
+    },
+    {
+      "name": "trading-bot",
+      "description": "Trading Bot MVP: CCXT/Bybit, RSI/EMA, risk manager, backtest.",
+      "commits": 83,
+      "lines_added": 251408,
+      "lines_deleted": 3310,
+      "files_changed": 795,
+      "first": "2026-06-10",
+      "last": "2026-08-21",
+      "size_mb": 759.8,
+      "top_commit": {
+        "hash": "0b516601",
+        "date": "2026-06-21",
+        "author": "kukhtik",
+        "subject": "MoE pipeline: CPCV/PBO/effective-N, exit-logic variants, ML/genetic/statarb experts, regime ensemble",
+        "add": 112820,
+        "del": 58,
+        "changes": 112878
+      }
+    },
+    {
+      "name": "family_tree",
+      "description": "Родословное дерево; первый коммит 6 мая.",
+      "commits": 13,
+      "lines_added": 11515,
+      "lines_deleted": 309,
+      "files_changed": 71,
+      "first": "2026-05-06",
+      "last": "2026-05-07",
+      "size_mb": 84.6,
+      "top_commit": {
+        "hash": "2e601289",
+        "date": "2026-05-06",
+        "author": "Nitro",
+        "subject": "Phase A: remove data.js duplicate, remove render() from saveData(), compactStatePhotos in emergency listeners, render() after savePerson/deletePerson",
+        "add": 11154,
+        "del": 0,
+        "changes": 11154
+      }
+    },
+    {
+      "name": "Open_space",
+      "description": "Публичный showcase: измеренные результаты, скриншоты, runbook-и.",
+      "commits": 12,
+      "lines_added": 869,
+      "lines_deleted": 58,
+      "files_changed": 25,
+      "first": "2026-10-01",
+      "last": "2026-11-30",
+      "size_mb": 9.8,
+      "top_commit": {
+        "hash": "3ced7ca5",
+        "date": "2026-10-01",
+        "author": "kukhtik",
+        "subject": "Project showcase: overview, screenshots, stack and measured results",
+        "add": 285,
+        "del": 0,
+        "changes": 285
+      }
+    },
+    {
+      "name": "vetka-library-webgui",
+      "description": "Веб-библиотека VETKA.",
+      "commits": 12,
+      "lines_added": 4226,
+      "lines_deleted": 95,
+      "files_changed": 34,
+      "first": "2026-09-18",
+      "last": "2026-09-20",
+      "size_mb": 0.6,
+      "top_commit": {
+        "hash": "1b95ed29",
+        "date": "2026-09-18",
+        "author": "Nitro",
+        "subject": "feat: block-library verification WebGUI (views A/B/C/D, catalog rules, flags, verdicts)",
+        "add": 2482,
+        "del": 0,
+        "changes": 2482
+      }
+    },
+    {
+      "name": "hermes-coontour",
+      "description": "Автономный агентский контур: планировщик → рой → машинная приёмка.",
+      "commits": 5,
+      "lines_added": 11746,
+      "lines_deleted": 4,
+      "files_changed": 121,
+      "first": "2026-10-23",
+      "last": "2026-10-24",
+      "size_mb": 4.7,
+      "top_commit": {
+        "hash": "ead41d47",
+        "date": "2026-10-23",
+        "author": "research-parent",
+        "subject": "contour v2: роли, гейты, машинная приёмка, линтер положительных изменений, отчёты пилота",
+        "add": 7839,
+        "del": 0,
+        "changes": 7839
+      }
+    },
+    {
+      "name": "kukhtik-site",
+      "description": "Личный сайт-портфолио (GitHub Pages).",
+      "commits": 5,
+      "lines_added": 18229,
+      "lines_deleted": 325,
+      "files_changed": 121,
+      "first": "2026-10-30",
+      "last": "2026-12-03",
+      "size_mb": 7.8,
+      "top_commit": {
+        "hash": "007ef302",
+        "date": "2026-10-30",
+        "author": "Maksim Kukhto",
+        "subject": "The design code, as a package, and the console built from it",
+        "add": 17450,
+        "del": 0,
+        "changes": 17450
+      }
+    },
+    {
+      "name": "kukhtik-profile",
+      "description": "GitHub profile README.",
+      "commits": 2,
+      "lines_added": 19,
+      "lines_deleted": 0,
+      "files_changed": 2,
+      "first": "2026-10-02",
+      "last": "2026-11-03",
+      "size_mb": 0.0,
+      "top_commit": {
+        "hash": "0c91baeb",
+        "date": "2026-10-02",
+        "author": "kukhtik",
+        "subject": "Initial commit: profile README",
+        "add": 18,
+        "del": 0,
+        "changes": 18
+      }
+    },
+    {
+      "name": "autolab",
+      "description": "Три автономные архитектуры, каталог по стеку, free-only модели.",
+      "commits": 1,
+      "lines_added": 2209,
+      "lines_deleted": 0,
+      "files_changed": 24,
+      "first": "2026-10-23",
+      "last": "2026-10-23",
+      "size_mb": 0.2,
+      "top_commit": {
+        "hash": "3b1c82c8",
+        "date": "2026-10-23",
+        "author": "kukhtik",
+        "subject": "feat(autolab): три автономные архитектуры, каталог по всему стеку, free-only модели",
+        "add": 2209,
+        "del": 0,
+        "changes": 2209
+      }
+    }
+  ],
+  "github": {
+    "repos": 59,
+    "public": 15,
+    "private": 44,
+    "created_2026": 57,
+    "forks": 3,
+    "disk_mb": 6172.9,
+    "languages": {
+      "Python": 26,
+      "—": 7,
+      "HTML": 7,
+      "JavaScript": 6,
+      "Java": 6,
+      "Rust": 3,
+      "CSS": 1,
+      "C++": 1,
+      "TypeScript": 1,
+      "Dart": 1
+    }
+  },
+  "museum": [
+    {
+      "n": "01",
+      "title": "Пустой коридор",
+      "value": "29",
+      "unit": "файлов до мая",
+      "text": "Машина включалась, работы ещё нет."
+    },
+    {
+      "n": "02",
+      "title": "Майский стек",
+      "value": "113",
+      "unit": "установок",
+      "text": "Visual Studio, Python, JDK за один месяц."
+    },
+    {
+      "n": "03",
+      "title": "Коммит 7a73ffdd",
+      "value": "−1,34 млн",
+      "unit": "строк за один коммит",
+      "text": "VETKA Builder удалил legacy."
+    },
+    {
+      "n": "04",
+      "title": "Сообщение на 140 203",
+      "value": "140 203",
+      "unit": "символа",
+      "text": "Один человек. Один день."
+    },
+    {
+      "n": "05",
+      "title": "Видео на 676,69 МБ",
+      "value": "89",
+      "unit": "вертикальных видео",
+      "text": "53,5 минуты производства."
+    },
+    {
+      "n": "06",
+      "title": "Кэш на 24,68 млрд",
+      "value": "93,3 %",
+      "unit": "чтения из кэша",
+      "text": "Топливо, которое уже прочитали."
+    }
+  ],
+  "models": [
+    {
+      "name": "DeepSeek",
+      "calls": 67085,
+      "share": 57.8
+    },
+    {
+      "name": "MiniMax",
+      "calls": 27905,
+      "share": 22.9
+    },
+    {
+      "name": "Beam",
+      "calls": 11699,
+      "share": 9.6
+    },
+    {
+      "name": "GLM",
+      "calls": 11393,
+      "share": 9.4
+    },
+    {
+      "name": "Other",
+      "calls": 3403,
+      "share": 2.8
+    }
+  ],
+  "disk": {
+    "free": 8.07,
+    "total": 237.87,
+    "pct": 3.4
+  },
+  "crashes": {
+    "total": 211,
+    "sep": 80,
+    "oct": 42,
+    "nov": 89,
+    "days": 71
+  },
+  "tokens": {
+    "measured": 26.59,
+    "estimate": 53,
+    "cache": 24.68,
+    "input": 1.77,
+    "output": 126.7,
+    "reasoning": 9.07,
+    "api": 131505
+  }
+}

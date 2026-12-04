@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 — год в движении</title>
+<meta name="description" content="2026: восемь комнат одного года. Живая система, данные, траектории.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — год в движении: восемь комнат</h1>
+<div class="cosmos" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="orbit-line ol1"></i><i class="orbit-line ol2"></i><i class="grain"></i></div>
+
+<header class="site-head">
+  <a class="brand" href="#orbit"><span>NITRO</span><b>2026</b></a>
+  <div class="head-note">восемь комнат одного года</div>
+  <a class="trailer-link" href="../trailer/">фильм <span>30 кадров</span> ↗</a>
+</header>
+
+<nav class="rail" aria-label="Комнаты">
+  <button data-view="orbit" class="on"><b>01</b><span>орбита</span></button>
+  <button data-view="stack"><b>02</b><span>стек</span></button>
+  <button data-view="vault"><b>03</b><span>хранилище</span></button>
+  <button data-view="body"><b>04</b><span>тело</span></button>
+  <button data-view="models"><b>05</b><span>модели</span></button>
+  <button data-view="year"><b>06</b><span>год</span></button>
+  <button data-view="agent"><b>07</b><span>агент</span></button>
+  <button data-view="next"><b>08</b><span>дальше</span></button>
+</nav>
+
+<main id="stage">
+  <section class="room orbit on" id="orbit" data-theme="orbit">
+    <div class="room-head"><span>01 · ОРБИТА</span><span>12 месяцев · 1 884 коммита</span></div>
+    <div class="orbit-stage">
+      <div class="orbit-ring" id="orbit-ring"></div>
+      <div class="orbit-core"><small>2026</small><strong id="orbit-value">199</strong><span id="orbit-label">май · старт</span><i class="core-glow"></i></div>
+      <div class="orbit-cards">
+        <div class="data-card"><span>сообщения</span><b>341 634</b><i>с легаси</i></div>
+        <div class="data-card hot"><span>токены измерено</span><b>26,59</b><i>млрд · ≈53 оценка</i></div>
+        <div class="data-card"><span>профили</span><b>25</b><i>2 135 сессий</i></div>
+      </div>
+    </div>
+    <div class="room-foot"><span>нажми на месяц в кольце</span><span class="hint-line">орбита живёт · данные меняются</span></div>
+  </section>
+
+  <section class="room stack" id="stack" data-theme="stack" hidden>
+    <div class="room-head"><span>02 · СТЕК</span><span>14 проектов · 1 884 коммита</span></div>
+    <div class="stack-stage">
+      <div class="stack-deck" id="stack-deck"></div>
+      <aside class="stack-focus">
+        <span class="micro" id="stack-index">01 / 14</span>
+        <h2 id="stack-name">VETKA_DWG</h2>
+        <p id="stack-desc">CAD/DWG: автоматизация чертежей.</p>
+        <div class="focus-stats"><div><span>коммиты</span><b id="stack-commits">508</b></div><div><span>строк</span><b id="stack-lines">+4,43 млн</b></div><div><span>размер</span><b id="stack-size">3,08 ГБ</b></div></div>
+        <div class="focus-bar"><i id="stack-bar"></i></div>
+      </aside>
+    </div>
+    <div class="room-foot"><span>наведи и выбери карту</span><span>VETKA — 77,8 % добавленных строк</span></div>
+  </section>
+
+  <section class="room vault" id="vault" data-theme="vault" hidden>
+    <div class="room-head"><span>03 · ХРАНИЛИЩЕ</span><span>6 объектов · музей года</span></div>
+    <div class="vault-stage">
+      <div class="vault-orbit" id="vault-orbit"></div>
+      <div class="vault-focus">
+        <div class="object-visual" id="object-visual"><span id="object-num">06</span><i></i></div>
+        <div class="object-copy"><span class="micro" id="object-kicker">ОБЪЕКТ 06 / 06</span><h2 id="object-title">Кэш на 24,68 млрд</h2><p id="object-text">Почти всё, что читал агент, уже было прочитано.</p><b id="object-value">93,3 %</b><span id="object-unit">чтения из кэша</span></div>
+      </div>
+    </div>
+    <div class="room-foot"><span>выбери объект на орбите</span><span>свет · стекло · масштаб</span></div>
+  </section>
+
+  <section class="room body" id="body" data-theme="body" hidden>
+    <div class="room-head"><span>04 · ТЕЛО МАШИНЫ</span><span>диск · 211 падений</span></div>
+    <div class="body-stage">
+      <div class="disk-wrap"><div class="disk-head"><span>C: / FREE</span><b id="disk-free">8,07 ГБ</b><i id="disk-pct">3,4 %</i></div><div class="cell-field" id="cell-field"></div><div class="disk-legend"><span>3 свободные</span><span>1 частичная</span><span>96 занято</span></div></div>
+      <div class="crash-panel"><div class="crash-number"><b>211</b><span>падений / 71 день</span></div><div class="crash-bars"><i style="--h:38"></i><i style="--h:20"></i><i style="--h:42"></i><i style="--h:100"></i></div><div class="crash-labels"><span>сен 80</span><span>окт 42</span><span>ноя 89</span></div></div>
+    </div>
+    <div class="room-foot"><span>клетки — проценты диска</span><span>красные импульсы — падения</span></div>
+  </section>
+
+  <section class="room models" id="models" data-theme="models" hidden>
+    <div class="room-head"><span>05 · МОДЕЛИ</span><span>15 моделей · 131 505 вызовов</span></div>
+    <div class="models-stage">
+      <div class="model-map" id="model-map"><div class="model-core"><span>топ</span><b>DeepSeek</b><i>67 085</i></div></div>
+      <div class="model-list" id="model-list"></div>
+    </div>
+    <div class="room-foot"><span>размер — вызовы</span><span>кэш 24,68 млрд · 93,3 %</span></div>
+  </section>
+
+  <section class="room year" id="year" data-theme="year" hidden>
+    <div class="room-head"><span>06 · ГОД</span><span>вертикальная лента · 12 месяцев</span></div>
+    <div class="year-stage"><div class="year-line"><i id="year-progress"></i></div><div class="year-list" id="year-list"></div><aside class="year-note"><span class="micro">ключ года</span><b>РАЗДЕЛЕНИЕ</b><p>До мая и после. Не итог, а развилка.</p></aside></div>
+    <div class="room-foot"><span>прокрути ленту</span><span>высота — коммиты</span></div>
+  </section>
+
+  <section class="room agent" id="agent" data-theme="agent" hidden>
+    <div class="room-head"><span>07 · АГЕНТ</span><span>25 профилей · 2 135 сессий</span></div>
+    <div class="agent-stage">
+      <div class="agent-figure"><div class="halo h1"></div><div class="halo h2"></div><div class="agent-core"><span id="agent-initial">W</span></div><div class="agent-label" id="agent-name">wnn</div></div>
+      <aside class="agent-copy"><span class="micro" id="agent-index">01 / 25</span><h2 id="agent-role">нейросети / WNN</h2><b id="agent-value">57 272</b><span>сообщений</span><div class="agent-stats"><div><span>сессий</span><b id="agent-sessions">339</b></div><div><span>дней</span><b id="agent-days">40</b></div><div><span>модель</span><b id="agent-model">deepseek</b></div></div></aside>
+      <div class="agent-rail" id="agent-rail"></div>
+    </div>
+    <div class="room-foot"><span>выбери профиль</span><span>размер — сообщения</span></div>
+  </section>
+
+  <section class="room next" id="next" data-theme="next" hidden>
+    <div class="room-head"><span>08 · ДАЛЬШЕ</span><span>три решения</span></div>
+    <div class="next-stage">
+      <a class="portal p1" href="../trailer/"><span>01</span><b>Освободить C:</b><i>8,07 ГБ — 3,3 копии видео</i><em>цель ≥20 ГБ ↗</em></a>
+      <a class="portal p2" href="../trailer/"><span>02</span><b>Разгрузить VETKA</b><i>77,8 % строк в одном проекте</i><em>одна точка отказа ↗</em></a>
+      <a class="portal p3" href="../trailer/"><span>03</span><b>Включить автоматизацию</b><i>0 cron при 33 профилях</i><em>ночная сборка ↗</em></a>
+    </div>
+    <div class="room-foot"><span>слово года: РАЗДЕЛЕНИЕ</span><span>не итог, а развилка</span></div>
+  </section>
+</main>
+
+<div class="status"><span id="status-room">01 / 08 · орбита</span><span>снимок 03.12.2026 · 16:10</span><span>восемь комнат · один год</span></div>
+<script src="site.js" defer></script>
+</body>
+</html>
