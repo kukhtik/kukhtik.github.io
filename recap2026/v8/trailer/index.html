@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 · 30 кадров · монтажный стол</title>
+<meta name="description" content="2026 как плёнка: тридцать кадров на световом столе. Выбери, собери, прояви.">
+<link rel="stylesheet" href="trailer.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — тридцать кадров на монтажном столе</h1>
+
+<div class="bench">
+  <header class="bench-top">
+    <a class="back" href="../site/">← архив</a>
+    <div class="leader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="title">2026 <span>/</span> монтажный стол</div>
+    <div class="meta">30 кадров · <b id="clock">03.12.2026</b></div>
+  </header>
+
+  <main class="layout">
+    <section class="sheet" aria-label="Контактный лист">
+      <div class="sheet-head">
+        <div><span class="eyebrow">световой стол / контактный лист</span><h2>Тридцать кадров.<br>Один год.</h2></div>
+        <div class="sheet-note">щёлкни кадр<br>двойной — в монтаж</div>
+      </div>
+      <div class="contact" id="contact">
+        <svg class="thread" id="thread" aria-hidden="true"></svg>
+      </div>
+      <div class="sheet-foot">
+        <span>01 — 30</span>
+        <span id="sheet-status">выбери кадр</span>
+        <span>35 мм / 2026</span>
+      </div>
+    </section>
+
+    <aside class="desk" aria-label="Просмотр и монтаж">
+      <div class="gate-wrap">
+        <div class="gate-head"><span>ПРОСМОТР</span><span id="gate-index">— / 30</span></div>
+        <div class="gate" id="gate" data-state="closed">
+          <div class="gate-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="gate-print" id="gate-print">
+            <div class="gate-kicker">КАДР НЕ ВЫБРАН</div>
+            <div class="gate-value">—</div>
+            <div class="gate-note">Нажми на кадр в контактном листе. Он откроется здесь; второй щелчок отправит его в монтаж.</div>
+            <div class="gate-stats"></div>
+          </div>
+        </div>
+        <div class="gate-actions">
+          <button id="add" class="btn primary" disabled>Взять в монтаж <span>+</span></button>
+          <button id="step-prev" class="btn square" aria-label="Предыдущий кадр">←</button>
+          <button id="step-next" class="btn square" aria-label="Следующий кадр">→</button>
+        </div>
+      </div>
+
+      <div class="crank-wrap">
+        <div class="crank-label">РУЧКА / КАДР</div>
+        <div class="crank" id="crank" role="slider" tabindex="0" aria-label="Прокрутка кадров" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1">
+          <div class="crank-dial"><i></i><b></b></div>
+          <span>тяни вверх / вниз</span>
+        </div>
+      </div>
+
+      <div class="cut">
+        <div class="cut-head"><span>МОНТАЖ</span><span id="cut-count">0 / 5</span></div>
+        <ol class="cut-list" id="cut-list"><li class="cut-empty">пока пусто — собери свой ряд</li></ol>
+        <div class="cut-actions">
+          <button id="play" class="btn play" disabled>Проявить монтаж <span>▶</span></button>
+          <button id="clear" class="btn text" disabled>сбросить</button>
+        </div>
+        <p class="cut-hint" id="cut-hint">Двойной щелчок по кадру или «Взять в монтаж».</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bench-foot">
+    <span>один год / тридцать кадров</span>
+    <span>щелчок · двойной щелчок · ручка · P — проявить · Esc — закрыть</span>
+    <span>2026 · CUT</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">×</button>
+  <div class="lightbox-card" id="lightbox-card"></div>
+</div>
+
+<script src="trailer.js" defer></script>
+</body>
+</html>

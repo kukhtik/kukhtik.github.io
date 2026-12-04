@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 · архив года</title>
+<meta name="description" content="2026: восемь катушек, тридцать кадров, один год.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — архив года: восемь катушек и тридцать кадров</h1>
+
+<header class="top">
+  <a class="mark" href="./">2026<span>®</span></a>
+  <div class="top-title">архив года <i>/</i> восемь катушек</div>
+  <a class="cut-link" href="../trailer/">монтажный стол <span>30 кадров ↗</span></a>
+</header>
+
+<div class="archive">
+  <nav class="reels" id="reels" aria-label="Катушки года">
+    <button data-room="chronicle" class="reel on"><b>01</b><span>хроника</span><i>1 884</i></button>
+    <button data-room="works" class="reel"><b>02</b><span>работы</span><i>14</i></button>
+    <button data-room="objects" class="reel"><b>03</b><span>объекты</span><i>6</i></button>
+    <button data-room="body" class="reel"><b>04</b><span>диск</span><i>8,07</i></button>
+    <button data-room="models" class="reel"><b>05</b><span>модели</span><i>15</i></button>
+    <button data-room="year" class="reel"><b>06</b><span>журнал</span><i>12</i></button>
+    <button data-room="agent" class="reel"><b>07</b><span>оператор</span><i>25</i></button>
+    <button data-room="next" class="reel"><b>08</b><span>дальше</span><i>3</i></button>
+  </nav>
+
+  <main class="stage" id="stage">
+    <section class="room on" id="room-chronicle" data-title="хроника">
+      <div class="room-head"><span>01 / ХРОНИКА</span><span>2026 · снимок 03.12.2026 16:10</span></div>
+      <div class="chronicle">
+        <div class="chron-big">
+          <span class="micro">коммитов за год</span>
+          <b id="ch-total">1 884</b>
+          <p id="ch-note">Четыре месяца тишины, затем май — и год пошёл.</p>
+        </div>
+        <div class="chron-ledger">
+          <div class="ledger-head"><span>месяц</span><span>кадры</span><span>коммиты</span></div>
+          <div id="months" class="months"></div>
+        </div>
+      </div>
+      <div class="room-foot"><span>01 / 08</span><span>нажми на месяц, чтобы проявить</span><span>катушка 01</span></div>
+    </section>
+
+    <section class="room" id="room-works" data-title="работы" hidden>
+      <div class="room-head"><span>02 / РАБОТЫ</span><span>14 проектов · 1 884 коммита</span></div>
+      <div class="works">
+        <div class="works-grid" id="projects"></div>
+        <aside class="work-focus">
+          <span class="micro" id="project-index">01 / 14</span>
+          <h2 id="project-name">VETKA_DWG</h2>
+          <p id="project-note"></p>
+          <div class="facts"><div><span>коммиты</span><b id="project-commits">508</b></div><div><span>строки</span><b id="project-lines">+4,4 млн</b></div><div><span>размер</span><b id="project-size">3,0 ГБ</b></div></div>
+        </aside>
+      </div>
+      <div class="room-foot"><span>02 / 08</span><span>выбери отпечаток</span><span>катушка 02</span></div>
+    </section>
+
+    <section class="room" id="room-objects" data-title="объекты" hidden>
+      <div class="room-head"><span>03 / ОБЪЕКТЫ</span><span>6 объектов · музей года</span></div>
+      <div class="objects">
+        <div class="cans" id="cans"></div>
+        <article class="object-focus">
+          <span class="micro" id="object-index">объект 01 / 06</span>
+          <b class="object-number" id="object-num">01</b>
+          <h2 id="object-title">Пустой коридор</h2>
+          <p id="object-text"></p>
+          <div class="object-value"><b id="object-value">29</b><span id="object-unit">файлов до мая</span></div>
+        </article>
+      </div>
+      <div class="room-foot"><span>03 / 08</span><span>открой банку</span><span>катушка 03</span></div>
+    </section>
+
+    <section class="room" id="room-body" data-title="диск" hidden>
+      <div class="room-head"><span>04 / ДИСК</span><span>237,87 ГБ · 3 свободные лунки</span></div>
+      <div class="body-room">
+        <div class="disk-sheet">
+          <div class="disk-top"><span class="micro">свободно на C:</span><b id="disk-free">8,07 ГБ</b><i id="disk-pct">3,4 %</i></div>
+          <div class="holes" id="holes" aria-label="Контактная карта диска"></div>
+          <div class="disk-legend"><span>свободно</span><span>занято</span><span>сбой</span></div>
+        </div>
+        <aside class="crash">
+          <span class="micro">падения за 71 день</span>
+          <b id="crash-total">211</b>
+          <p>Сентябрь — 80. Октябрь — 42. Ноябрь — 89. Машина держится на трёх свободных лунках.</p>
+          <div class="crash-bars"><i style="--h:38"></i><i style="--h:20"></i><i style="--h:42"></i></div>
+          <div class="crash-labels"><span>сен</span><span>окт</span><span>ноя</span></div>
+        </aside>
+      </div>
+      <div class="room-foot"><span>04 / 08</span><span>каждая лунка — 2,38 ГБ</span><span>катушка 04</span></div>
+    </section>
+
+    <section class="room" id="room-models" data-title="модели" hidden>
+      <div class="room-head"><span>05 / МОДЕЛИ</span><span>15 моделей · 131 505 API-вызовов</span></div>
+      <div class="models-room">
+        <div class="lens">
+          <div class="lens-core" id="lens-core"><span>лидер</span><b>DeepSeek</b><i id="lens-calls">67 085</i></div>
+          <div class="lens-ring"><i></i><i></i><i></i></div>
+        </div>
+        <div class="model-list" id="model-list"></div>
+      </div>
+      <div class="room-foot"><span>05 / 08</span><span>выбери объектив</span><span>катушка 05</span></div>
+    </section>
+
+    <section class="room" id="room-year" data-title="журнал" hidden>
+      <div class="room-head"><span>06 / ЖУРНАЛ</span><span>12 записей · 1 884 коммита</span></div>
+      <div class="year-room">
+        <div class="year-list" id="year-rows"></div>
+        <aside class="year-note">
+          <span class="micro">самый громкий месяц</span>
+          <b>429</b>
+          <p>Октябрь. VETKA, NPT и три агентских контура сошлись в одной точке.</p>
+          <div class="stamp">2026</div>
+        </aside>
+      </div>
+      <div class="room-foot"><span>06 / 08</span><span>журнал без сокращений</span><span>катушка 06</span></div>
+    </section>
+
+    <section class="room" id="room-agent" data-title="оператор" hidden>
+      <div class="room-head"><span>07 / ОПЕРАТОР</span><span>25 профилей · 329 982 сообщения</span></div>
+      <div class="agent-room">
+        <div class="operator-card">
+          <div class="op-top"><span class="micro">оператор</span><span id="agent-index">01 / 25</span></div>
+          <b class="op-initial" id="agent-initial">W</b>
+          <h2 id="agent-name">wnn</h2>
+          <p id="agent-role">нейросети / WNN</p>
+          <div class="op-facts"><div><span>сообщения</span><b id="agent-messages">57 272</b></div><div><span>сессии</span><b id="agent-sessions">339</b></div><div><span>модель</span><b id="agent-model">deepseek</b></div></div>
+        </div>
+        <div class="profiles" id="profiles"></div>
+      </div>
+      <div class="room-foot"><span>07 / 08</span><span>лента операторов</span><span>катушка 07</span></div>
+    </section>
+
+    <section class="room" id="room-next" data-title="дальше" hidden>
+      <div class="room-head"><span>08 / ДАЛЬШЕ</span><span>три решения · один 2027</span></div>
+      <div class="next-room">
+        <a class="next-can" href="../trailer/"><span>01</span><b>Освободить C:</b><p>8,07 ГБ — три копии видео. Цель: ≥20 ГБ.</p><em>открыть плёнку ↗</em></a>
+        <a class="next-can" href="../trailer/"><span>02</span><b>Разгрузить VETKA</b><p>77,8 % строк в одном проекте. Одна точка отказа.</p><em>открыть плёнку ↗</em></a>
+        <a class="next-can" href="../trailer/"><span>03</span><b>Включить автоматизацию</b><p>0 cron при 33 профилях. Ночная сборка.</p><em>открыть плёнку ↗</em></a>
+      </div>
+      <div class="room-foot"><span>08 / 08</span><span>год собран. что дальше?</span><span>катушка 08</span></div>
+    </section>
+  </main>
+</div>
+
+<footer class="bottom">
+  <span>2026 · восемь катушек</span>
+  <span>снимок 03.12.2026 · 16:10</span>
+  <span>цифры не округлены</span>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
