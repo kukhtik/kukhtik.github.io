@@ -457,11 +457,8 @@ tr:hover td{background:rgba(241,237,228,.025)}
   .foot div{border-top:1px solid var(--line);padding:10px 0}
   .foot div:last-child{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){
-  .bg .ray,.bg .scan,.eyebrow .rec{animation:none!important}
-  html{scroll-behavior:auto}
-  .view.on,.obj{animation:none}
-}
+/* v5: animation is the default; ?calm=1 is the explicit opt-out. */
+
 
 /* ── projects ─────────────────────────────────────────────────────────── */
 .proj-totals .tot b{font-size:clamp(20px,2.2vw,32px)}

@@ -1,0 +1,59 @@
+{
+  "current": "0.5",
+  "versions": [
+    {
+      "slug": "00-hyperframes",
+      "title": "HyperFrames-спека",
+      "note": "54-секундный фильм, 13 шотов. Не сайт: исходный замысел.",
+      "entry": "archive/00-hyperframes/"
+    },
+    {
+      "slug": "01-deck-13",
+      "title": "13 карточек",
+      "note": "Первый плоский монтаж.",
+      "entry": "archive/01-deck-13/"
+    },
+    {
+      "slug": "02-deck-16-backup",
+      "title": "16 слайдов · backup",
+      "note": "Копия перед третьей сборкой.",
+      "entry": "archive/02-deck-16-backup/"
+    },
+    {
+      "slug": "03-deck-16-v3",
+      "title": "16 слайдов · v3",
+      "note": "Третья сборка колоды.",
+      "entry": "archive/03-deck-16-v3/"
+    },
+    {
+      "slug": "04-deck-34",
+      "title": "34 слайда · чёрный ящик",
+      "note": "26 типов карточек, самая плотная колода.",
+      "entry": "archive/04-deck-34/"
+    },
+    {
+      "slug": "05-site-8views",
+      "title": "8 видов · круговая статистика",
+      "note": "Альманах, музей, donut, проекты, отчёт.",
+      "entry": "archive/05-site-8views/"
+    },
+    {
+      "slug": "06-trailer-12",
+      "title": "12 сцен · трейлер",
+      "note": "Сценарная анимация, play/pause, колесо.",
+      "entry": "archive/06-trailer-12/"
+    },
+    {
+      "slug": "07-year-box",
+      "title": "30 экранов · year box",
+      "note": "Линейный эксперимент; не эталон.",
+      "entry": "archive/07-year-box/"
+    },
+    {
+      "slug": "08-v5-current",
+      "title": "0.5 · текущая",
+      "note": "8 видов + 30 сцен, motion-слой, новые оценки.",
+      "entry": "archive/08-v5-current/"
+    }
+  ]
+}

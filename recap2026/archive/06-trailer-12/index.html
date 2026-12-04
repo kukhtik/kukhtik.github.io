@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 — сборка года · трейлер</title>
+<meta name="description" content="2026: год собран из 1 311 коммитов, 59 репозиториев и 1,066 млрд токенов. 12 сцен.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --cream:#F3EBDD;--ink:#0E0E0C;--red:#FF3B1F;--blue:#1D3BFF;--lime:#D6FF3F;
+  --display:'Unbounded',sans-serif;--text:'Golos Text',Arial,sans-serif;--mono:'JetBrains Mono',monospace;
+  --dur:3.6s;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html,body{height:100%;background:var(--ink);overflow:hidden}
+body{font-family:var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{position:relative;width:1080px;height:1920px;flex:none;background:var(--cream);overflow:hidden;
+  transform-origin:center center;--chrome:var(--ink)}
+#phone.dark{--chrome:var(--cream)}
+.scene{position:absolute;inset:0;padding:168px 86px 154px;display:flex;flex-direction:column;
+  justify-content:space-between;transform:translateY(100%);transition:transform .82s cubic-bezier(.76,0,.24,1);
+  will-change:transform;overflow:hidden;z-index:1}
+.scene.before{transform:translateY(-100%)}
+.scene.on{transform:translateY(0);z-index:2}
+#phone.static .scene{transition:none}
+.scene[data-bg="cream"]{background:var(--cream);color:var(--ink)}
+.scene[data-bg="blue"]{background:var(--blue);color:var(--cream)}
+.scene[data-bg="red"]{background:var(--red);color:var(--ink)}
+.scene[data-bg="lime"]{background:var(--lime);color:var(--ink)}
+.scene[data-bg="ink"]{background:var(--ink);color:var(--cream)}
+.scene-top{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex:none}
+.kicker{font-family:var(--mono);font-size:21px;letter-spacing:.18em;text-transform:uppercase;line-height:1.3}
+.tiny{font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;opacity:.62}
+.scene-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0;padding:18px 0}
+.scene-bot{flex:none;border-top:3px solid currentColor;padding-top:22px;display:flex;justify-content:space-between;
+  align-items:flex-end;gap:30px}
+.h1{font-family:var(--display);font-weight:800;font-size:94px;line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
+.h1.sm{font-size:74px}
+.h1 .red{color:var(--red)}
+.h1 .blue{color:var(--blue)}
+.huge{font-family:var(--display);font-weight:800;font-size:300px;line-height:.78;letter-spacing:-.07em;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.huge.sm{font-size:210px}
+.huge.xs{font-size:168px}
+.year{font-family:var(--display);font-weight:800;font-size:300px;line-height:.78;letter-spacing:-.08em;
+  color:transparent;-webkit-text-stroke:5px var(--ink)}
+.unit{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;line-height:1.4;opacity:.72}
+.lede{font-size:27px;line-height:1.4;color:inherit;max-width:720px}
+.lede b{font-weight:700}
+.sticker{display:inline-block;font-family:var(--mono);font-size:20px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:12px 22px;
+  transform:rotate(-3deg);box-shadow:7px 7px 0 var(--ink);white-space:nowrap}
+.scene[data-bg="lime"] .sticker{background:var(--cream)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+.three div{border-top:3px solid currentColor;padding-top:12px}
+.three b{display:block;font-family:var(--display);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.04em}
+.three span{display:block;font-family:var(--mono);font-size:15px;line-height:1.35;text-transform:uppercase;letter-spacing:.04em;margin-top:6px;opacity:.7}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.chip{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border:3px solid currentColor;
+  border-radius:18px;padding:14px 18px;font-size:22px;line-height:1.1;min-width:0}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b{font-family:var(--mono);font-size:17px;font-weight:400;white-space:nowrap;opacity:.7}
+.chip.muted{opacity:.5}
+.commit-bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.cb{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:14px;align-items:center}
+.cb span{font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.cb i{display:block;height:16px;background:currentColor;width:var(--w);min-width:8px}
+.cb b{font-family:var(--mono);font-size:18px;font-weight:400;text-align:right}
+.dotgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;width:100%;max-width:690px;margin:6px 0}
+.dotgrid i{display:block;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.22}
+.dotgrid i.pub{background:var(--blue);opacity:1}
+.diskgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;width:100%;max-width:840px;margin:2px 0 8px}
+.diskgrid i{display:block;aspect-ratio:1;background:currentColor;opacity:.2}
+.diskgrid i.free{background:var(--lime);opacity:1}
+.diskgrid i.part{background:linear-gradient(90deg,var(--lime) 40%,rgba(255,255,255,.08) 40%);opacity:1}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.mini{border:3px solid currentColor;border-radius:22px;padding:16px 18px;min-width:0}
+.mini b{display:block;font-family:var(--display);font-weight:800;font-size:36px;line-height:1;letter-spacing:-.04em}
+.mini span{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;opacity:.68}
+.token-rows{display:flex;flex-direction:column;gap:12px;width:100%}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;border-bottom:2px solid currentColor;padding-bottom:10px}
+.tr b{font-family:var(--display);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.04em}
+.tr span{font-family:var(--mono);font-size:16px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.tr.hot b{color:var(--lime)}
+.model-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.model{border:3px solid currentColor;border-radius:22px;padding:14px 16px 16px;min-width:0}
+.model i{display:block;height:9px;background:currentColor;width:var(--w);margin-bottom:12px}
+.model b{display:block;font-family:var(--display);font-weight:800;font-size:54px;line-height:.9;letter-spacing:-.05em}
+.model span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:7px;opacity:.68;line-height:1.35}
+.bubbles{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:2px}
+.bub{border:3px solid currentColor;border-radius:18px;padding:10px 16px;font-size:20px;line-height:1.2}
+.bub:nth-child(2){margin-left:70px}.bub:nth-child(3){margin-left:24px}
+.split{display:flex;align-items:baseline;font-family:var(--display);font-weight:800;font-size:108px;line-height:.86;letter-spacing:-.07em;white-space:nowrap}
+.split .left{color:var(--blue)}.split .right{color:var(--red)}
+.url-card{border:4px solid currentColor;border-radius:24px;padding:20px 22px;display:flex;justify-content:space-between;
+  align-items:center;gap:18px;box-shadow:9px 9px 0 currentColor;margin-top:8px}
+.url-card b{font-family:var(--mono);font-size:24px;font-weight:400;letter-spacing:-.02em}
+.url-card span{font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.chrome{position:absolute;left:0;right:0;top:0;z-index:20;padding:52px 62px 0;color:var(--chrome);pointer-events:none}
+.progress{display:flex;gap:5px}
+.seg{flex:1;height:6px;border-radius:3px;background:rgba(14,14,12,.16);overflow:hidden}
+#phone.dark .seg{background:rgba(243,235,221,.22)}
+.seg i{display:block;height:100%;background:var(--chrome);transform:scaleX(0);transform-origin:left}
+.seg.on i{animation:fill var(--dur) linear forwards}
+#phone.paused .seg.on i{animation-play-state:paused}
+.hud{display:flex;justify-content:space-between;gap:24px;margin-top:15px;font-family:var(--mono);
+  font-size:18px;letter-spacing:.16em;text-transform:uppercase}
+.controls{position:absolute;left:62px;right:62px;bottom:42px;z-index:20;display:flex;align-items:center;gap:14px;color:var(--chrome)}
+.belt{position:absolute;left:0;right:0;bottom:112px;height:28px;overflow:hidden;z-index:15;color:var(--chrome);opacity:.55;pointer-events:none;
+  border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.belt-track{display:flex;gap:0;width:max-content;white-space:nowrap;animation:belt 18s linear infinite;
+  font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:24px}
+.belt-track span{padding-right:42px}
+@keyframes belt{to{transform:translateX(-50%)}}
+.controls button{width:64px;height:64px;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:22px;line-height:1;pointer-events:auto;transition:transform .2s,background .2s,color .2s}
+.controls button:hover{background:var(--chrome);color:var(--ink)}
+.hint{margin-left:auto;font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;text-align:right}
+.scene .rise{opacity:0;transform:translateY(46px)}
+.scene.on .rise{animation:rise .72s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.scene.on .huge{animation:pop .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.scene.on .h1{animation:rise .72s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fill{to{transform:scaleX(1)}}
+.scene[data-bg="cream"] .scene-mid,.scene[data-bg="lime"] .scene-mid,.scene[data-bg="red"] .scene-mid{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .scene{transition:none}
+  .scene .rise,.scene .huge,.scene .h1{opacity:1!important;transform:none!important;animation:none!important}
+  .seg.on i{animation:none;transform:scaleX(1)}
+}
+@media print{body{background:#fff}#viewport{position:static}#phone{transform:none!important;width:1080px;height:1920px}}
+</style>
+</head>
+<body>
+<h1 class="sr-only">2026 — сборка года: трейлер NITRO PC</h1>
+<div id="viewport"><div id="phone">
+  <div class="chrome">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="hud"><span>СБОРКА 2026</span><span id="counter">01 / 12</span></div>
+  </div>
+
+  <main id="stage">
+    <section class="scene on" data-bg="cream" data-ch="01 · СБОРКА">
+      <div class="scene-top"><span class="kicker">01 · сборка</span><span class="tiny">12 сцен · 43 секунды</span></div>
+      <div class="scene-mid">
+        <div class="year rise" style="--d:.05s">2026</div>
+        <h2 class="h1 rise" style="--d:.14s">Собрано<br>из <span class="red">года</span></h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">1 311 коммитов · 59 репозиториев<br>57,38 млн токенов · 329 982 сообщения</p>
+        <span class="sticker">листай ↓</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="blue" data-dark="1" data-ch="02 · СТАРТ">
+      <div class="scene-top"><span class="kicker">02 · старт</span><span class="tiny">май</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">01.05</div>
+        <h2 class="h1 rise" style="--d:.14s">Год начался<br>в мае</h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <div class="three">
+          <div><b>4</b><span>месяца тишины</span></div>
+          <div><b>199</b><span>коммитов в мае</span></div>
+          <div><b>1 059</b><span>файлов</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="red" data-ch="03 · ПРОЕКТЫ">
+      <div class="scene-top"><span class="kicker">03 · проекты</span><span class="tiny">git</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">11<br>проектов</h2>
+        <div class="chips rise" style="--d:.14s">
+          <div class="chip"><span>VETKA_DWG</span><b>508</b></div>
+          <div class="chip"><span>neuro-property-trade</span><b>446</b></div>
+          <div class="chip"><span>MoneyPrinterTurbo</span><b>175</b></div>
+          <div class="chip"><span>PENA_BOT</span><b>135</b></div>
+          <div class="chip"><span>family_tree</span><b>13</b></div>
+          <div class="chip muted"><span>ещё 6</span><b>34</b></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede"><b>508 коммитов</b> — VETKA_DWG.<br>93,2 % строк года — в одном проекте.</p>
+        <span class="sticker">один проект</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="04 · КОД">
+      <div class="scene-top"><span class="kicker">04 · код</span><span class="tiny">git log</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">1 311</div>
+        <h2 class="h1 sm rise" style="--d:.14s">коммитов</h2>
+        <div class="commit-bars rise" style="--d:.24s">
+          <div class="cb"><span>feat</span><i style="--w:100%"></i><b>513</b></div>
+          <div class="cb"><span>fix</span><i style="--w:52.4%"></i><b>269</b></div>
+          <div class="cb"><span>docs</span><i style="--w:48.7%"></i><b>250</b></div>
+          <div class="cb"><span>other</span><i style="--w:54.4%"></i><b>279</b></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">39 % — feat. 21 % — fix. 19 % — docs.<br>Год не только писал, но и чинил.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="lime" data-ch="05 · GITHUB">
+      <div class="scene-top"><span class="kicker">05 · github</span><span class="tiny">создано за год</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">59</div>
+        <h2 class="h1 sm rise" style="--d:.14s">репозиториев</h2>
+        <div class="dotgrid" id="repoDots" aria-hidden="true"></div>
+        <p class="lede rise" style="--d:.24s"><b>15 public · 44 private.</b><br>Ноябрь — 17 новых репозиториев.</p>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">26 Python · 7 HTML · 6 JavaScript<br>6 Java · 3 Rust · остальное — по одному</p>
+        <span class="sticker">github.com/kukhtik</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="ink" data-dark="1" data-ch="06 · ФАЙЛЫ">
+      <div class="scene-top"><span class="kicker">06 · файлы</span><span class="tiny">декабрь</span></div>
+      <div class="scene-mid">
+        <div class="huge sm rise" style="--d:.05s">14 962</div>
+        <h2 class="h1 sm rise" style="--d:.14s">файла</h2>
+        <div class="mini-cards rise" style="--d:.24s">
+          <div class="mini"><b>6 617</b><span>медиафайлов</span></div>
+          <div class="mini"><b>2 851</b><span>в декабре</span></div>
+          <div class="mini"><b>1 086</b><span>DXF-чертежей</span></div>
+          <div class="mini"><b>6 364</b><span>изображения</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">Год начался с 29 файлов за январь–апрель.<br>Закончился 2 851 файлом в декабре.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="blue" data-dark="1" data-ch="07 · ТОПЛИВО">
+      <div class="scene-top"><span class="kicker">07 · топливо</span><span class="tiny">токены</span></div>
+      <div class="scene-mid">
+        <div class="huge sm rise" style="--d:.05s">57,38</div>
+        <div class="unit rise" style="--d:.12s">млн входных токенов</div>
+        <div class="token-rows rise" style="--d:.2s">
+          <div class="tr hot"><b>1,066 млрд</b><span>из кэша · ×18,6</span></div>
+          <div class="tr"><b>4,55 млн</b><span>выход</span></div>
+          <div class="tr"><b>1,31 млн</b><span>reasoning</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.3s">
+        <p class="lede">94,9 % чтения — из кэша.<br>4 824 API-вызова за год.</p>
+        <span class="sticker">кэш-маньяк</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="08 · МОДЕЛИ">
+      <div class="scene-top"><span class="kicker">08 · модели</span><span class="tiny">4 семейства</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">4 модели</h2>
+        <div class="model-cards rise" style="--d:.14s">
+          <div class="model"><i style="--w:100%"></i><b>57,8 %</b><span>DeepSeek · 2 786 вызовов</span></div>
+          <div class="model"><i style="--w:39.7%"></i><b>22,9 %</b><span>MiniMax · 1 107</span></div>
+          <div class="model"><i style="--w:25%"></i><b>14,4 %</b><span>GLM · 696</span></div>
+          <div class="model"><i style="--w:8.4%"></i><b>4,9 %</b><span>Beam · 235</span></div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">Один кэш на миллиард.<br>Четыре модели — один год.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="red" data-ch="09 · ДИАЛОГ">
+      <div class="scene-top"><span class="kicker">09 · диалог</span><span class="tiny">state.db</span></div>
+      <div class="scene-mid">
+        <div class="huge xs rise" style="--d:.05s">329 982</div>
+        <h2 class="h1 sm rise" style="--d:.14s">сообщения</h2>
+        <div class="bubbles rise" style="--d:.22s">
+          <div class="bub">сделал</div>
+          <div class="bub">1 865 за день</div>
+          <div class="bub">140 203 символа</div>
+        </div>
+      </div>
+      <div class="scene-bot rise" style="--d:.3s">
+        <p class="lede">1 865 сообщений — 22 октября.<br>140 203 символа — 18 ноября.</p>
+        <span class="sticker">пик октября</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="ink" data-dark="1" data-ch="10 · ИЗНОС">
+      <div class="scene-top"><span class="kicker">10 · износ</span><span class="tiny">C:</span></div>
+      <div class="scene-mid">
+        <div class="huge rise" style="--d:.05s">8,07</div>
+        <h2 class="h1 sm rise" style="--d:.14s">ГБ свободно</h2>
+        <div class="diskgrid" id="diskDots" aria-hidden="true"></div>
+        <p class="lede rise" style="--d:.24s"><b>3,4 % из 237,87 ГБ.</b> 3,4 клетки из 100.<br>96,6 % занято. 211 падений за 71 день.</p>
+      </div>
+      <div class="scene-bot rise" style="--d:.32s">
+        <p class="lede">Диск забит не кодом:<br>DXF, видео и изображения — 6,64 ГБ.</p>
+        <span class="sticker">почти полный</span>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="cream" data-ch="11 · СЛОВО">
+      <div class="scene-top"><span class="kicker">11 · слово</span><span class="tiny">YearCompass</span></div>
+      <div class="scene-mid">
+        <div class="split rise" style="--d:.05s"><span class="left">РАЗДЕ</span><span class="right">ЛЕНИЕ</span></div>
+        <h2 class="h1 sm rise" style="--d:.14s">Слово года</h2>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">Не итог, а развилка.<br>Один год — восемь видов.</p>
+      </div>
+    </section>
+
+    <section class="scene" data-bg="lime" data-ch="12 · ГОТОВО">
+      <div class="scene-top"><span class="kicker">12 · готово</span><span class="tiny">конец сборки</span></div>
+      <div class="scene-mid">
+        <h2 class="h1 rise" style="--d:.05s">Год<br>собран.</h2>
+        <div class="url-card rise" style="--d:.14s"><b>kukhto.is-a.dev/recap2026</b><span>открыть ↗</span></div>
+      </div>
+      <div class="scene-bot rise" style="--d:.24s">
+        <p class="lede">1 311 коммитов · 59 репозиториев<br>57,38 млн токенов · 329 982 сообщения</p>
+        <span class="sticker">смотреть все 8 видов</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="belt" aria-hidden="true"><div class="belt-track">
+    <span>2026 · сборка · 1 311 коммитов · 59 репозиториев · 57,38 млн токенов · 329 982 сообщения · 1 065 515 593 из кэша ·</span>
+    <span>2026 · сборка · 1 311 коммитов · 59 репозиториев · 57,38 млн токенов · 329 982 сообщения · 1 065 515 593 из кэша ·</span>
+  </div></div>
+  <div class="controls">
+    <button id="prev" aria-label="Предыдущая сцена">←</button>
+    <button id="play" aria-label="Пауза">❚❚</button>
+    <button id="next" aria-label="Следующая сцена">→</button>
+    <span class="hint">свайп · стрелки · колесо</span>
+  </div>
+</div></div>
+
+<script>
+(() => {
+  const phone = document.getElementById('phone');
+  const scenes = [...document.querySelectorAll('.scene')];
+  const segs = scenes.map(() => {
+    const s = document.createElement('span'); s.className = 'seg'; s.innerHTML = '<i></i>';
+    document.getElementById('progress').appendChild(s); return s;
+  });
+  const counter = document.getElementById('counter');
+  const playBtn = document.getElementById('play');
+  const params = new URLSearchParams(location.search);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STATIC = params.has('static') || reduced;
+  let i = 0, playing = !STATIC, timer = null;
+  const DUR = 3600;
+
+  // 59 repos: 15 public, 44 private
+  const repoDots = document.getElementById('repoDots');
+  if (repoDots) {
+    for (let k = 0; k < 59; k++) {
+      const d = document.createElement('i');
+      if (k < 15) d.className = 'pub';
+      repoDots.appendChild(d);
+    }
+  }
+  // 100 disk cells: 3 free
+  const diskDots = document.getElementById('diskDots');
+  if (diskDots) {
+    for (let k = 0; k < 100; k++) {
+      const d = document.createElement('i');
+      if (k < 3) d.className = 'free'; else if (k === 3) d.className = 'part';
+      diskDots.appendChild(d);
+    }
+  }
+
+  function paint() {
+    scenes.forEach((s, k) => {
+      s.classList.toggle('on', k === i);
+      s.classList.toggle('before', k < i);
+    });
+    segs.forEach((s, k) => {
+      s.classList.remove('on');
+      const bar = s.firstChild;
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      if (k === i) s.classList.add('on');
+    });
+    counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(scenes.length).padStart(2, '0');
+    phone.classList.toggle('dark', scenes[i].dataset.dark === '1');
+  }
+
+  function stop() { clearTimeout(timer); timer = null; }
+  function schedule() {
+    stop();
+    if (!playing) return;
+    timer = setTimeout(() => {
+      if (i < scenes.length - 1) show(i + 1);
+      else { pause(); }
+    }, DUR);
+  }
+  function show(n, user) {
+    i = Math.max(0, Math.min(scenes.length - 1, n));
+    if (user) pause();
+    paint();
+    if (!STATIC) schedule();
+  }
+  function pause() {
+    playing = false; stop(); phone.classList.add('paused');
+    playBtn.textContent = '▶'; playBtn.setAttribute('aria-label', 'Играть');
+  }
+  function play() {
+    if (i === scenes.length - 1) i = 0;
+    playing = true; phone.classList.remove('paused');
+    playBtn.textContent = '❚❚'; playBtn.setAttribute('aria-label', 'Пауза');
+    paint(); schedule();
+  }
+
+  if (STATIC) { phone.classList.add('paused', 'static'); playBtn.textContent = '▶'; }
+  document.getElementById('next').addEventListener('click', () => show(i + 1, true));
+  document.getElementById('prev').addEventListener('click', () => show(i - 1, true));
+  playBtn.addEventListener('click', () => playing ? pause() : play());
+
+  // keyboard
+  addEventListener('keydown', e => {
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1, true); }
+    if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1, true); }
+    if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+    if (e.key === 'End') { e.preventDefault(); show(scenes.length - 1, true); }
+  });
+
+  // wheel
+  let acc = 0;
+  addEventListener('wheel', e => {
+    acc += e.deltaY;
+    if (Math.abs(acc) > 60) { show(i + (acc > 0 ? 1 : -1), true); acc = 0; }
+  }, { passive: true });
+
+  // swipe
+  let sy = 0, sx = 0, down = false;
+  phone.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    down = true; sy = e.clientY; sx = e.clientX;
+  });
+  phone.addEventListener('pointerup', e => {
+    if (!down) return; down = false;
+    const dy = e.clientY - sy, dx = e.clientX - sx;
+    if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy)) return;
+    show(i + (dy < 0 ? 1 : -1), true);
+  });
+
+  // fit 1080×1920 into the viewport
+  function fit() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+    phone.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('resize', fit); fit();
+
+  const q = params.get('scene');
+  if (q !== null) { playing = false; pause(); i = Math.max(0, Math.min(scenes.length - 1, parseInt(q, 10) || 0)); paint(); }
+  else { paint(); if (!STATIC) schedule(); }
+})();
+</script>
+</body>
+</html>

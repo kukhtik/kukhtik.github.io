@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Итоги 2026 — отчёт машины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0A0A0B;
+    --ink:#F2F2EA;
+    --dim:#8B8B80;
+    --accent:#D8F73E;
+    --line:rgba(242,242,234,.055);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:#050506;
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  body::before{
+    content:"STORYBEAM · RECAP 2026";
+    position:fixed;top:24px;left:28px;
+    font:400 11px/1 'JetBrains Mono',monospace;
+    letter-spacing:.18em;color:#2c2c2e;
+  }
+  #phone{
+    position:relative;
+    width:min(100vw, calc(100dvh * 9 / 16));
+    height:min(100dvh, calc(100vw * 16 / 9));
+    background:var(--ground);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  @media (max-aspect-ratio: 9/16){
+    #phone{width:100vw;height:100dvh}
+  }
+  /* grid + grain */
+  #grid{
+    position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 60px);
+  }
+  #grain{
+    position:absolute;inset:-20%;pointer-events:none;z-index:40;opacity:.055;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.6'/></svg>");
+    background-size:160px 160px;
+    animation:grainShift 1.2s steps(3) infinite;
+  }
+  @keyframes grainShift{
+    0%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}100%{transform:translate(0,0)}
+  }
+  /* progress */
+  #prog{
+    position:absolute;top:26px;left:24px;right:24px;z-index:30;
+    display:flex;gap:5px;height:3px;
+  }
+  .seg{flex:1;background:rgba(242,242,234,.16);overflow:hidden;border-radius:2px}
+  .seg > i{display:block;height:100%;width:0;background:var(--ink);transform-origin:left}
+  .seg.done > i{width:100%}
+  /* deck */
+  #deck{
+    position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;
+    overscroll-behavior:contain;scrollbar-width:none;z-index:10;
+  }
+  #deck::-webkit-scrollbar{display:none}
+  .card{
+    position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:9rem 6.4rem 10rem;
+  }
+  .label{
+    font:700 2.9rem/1.25 'JetBrains Mono',monospace;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    margin-bottom:3.6rem;
+    opacity:0;transform:translateY(1.6rem);
+    transition:opacity .36s ease,transform .36s ease;
+  }
+  .label::before{
+    content:"";display:inline-block;width:3.2rem;height:2px;background:var(--accent);
+    vertical-align:middle;margin-right:1.6rem;transform:scaleX(0);transform-origin:left;
+  }
+  .hero{
+    font-weight:900;letter-spacing:-.045em;line-height:.94;
+    font-size:clamp(6rem, 16rem, 22rem);
+    opacity:0;transform:translateY(2.4rem) scale(1.04);
+    transition:opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1);
+    font-variant-numeric:tabular-nums;
+    will-change:transform;
+  }
+  .hero.tight{font-size:clamp(5rem, 13rem, 16rem);line-height:1}
+  .hero.sm{font-size:clamp(6rem, 11.5rem, 15rem);line-height:1.04}
+  .sub{
+    margin-top:3.4rem;
+    font:400 4.2rem/1.28 'Inter',sans-serif;color:var(--dim);max-width:72rem;
+    opacity:0;transform:translateY(1.6rem);
+    transition:opacity .4s ease .06s,transform .4s ease .06s;
+  }
+  .sub b{color:var(--ink);font-weight:700}
+  .accent{color:var(--accent)}
+  .card.on .label,
+  .card.on .sub{opacity:1;transform:none}
+  .card.on .label::before{transform:scaleX(1);transition:transform .3s ease}
+  .card.on .hero{opacity:1;transform:none}
+  /* bars */
+  .bars{margin-top:4.4rem;display:flex;flex-direction:column;gap:1.5rem;opacity:0;transition:opacity .3s ease;width:100%;max-width:100%}
+  .card.on .bars{opacity:1}
+  .bar{display:flex;align-items:center;gap:1.6rem;width:100%}
+  .bar .name{flex:0 0 22rem;width:22rem;font:400 2.6rem/1 'JetBrains Mono',monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .track{flex:1 1 auto;min-width:0;height:2.4rem;background:rgba(242,242,234,.08);position:relative;overflow:hidden}
+  .bar .fill{position:absolute;inset:0;background:rgba(242,242,234,.42);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .bar.hot .fill{background:var(--accent)}
+  .bar .num{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font:700 2.2rem/1 'JetBrains Mono',monospace;color:#0A0A0B}
+  .bar:not(.hot) .num{display:none}
+  /* two numbers */
+  .pair{display:flex;flex-direction:column;gap:2.4rem}
+  .pair .row{display:flex;align-items:baseline;gap:1.8rem;white-space:nowrap}
+  .pair .big{font-weight:900;letter-spacing:-.04em;font-size:clamp(5rem,11rem,13rem);line-height:1}
+  .pair .cap{font:400 3.2rem/1.2 'JetBrains Mono',monospace;color:var(--dim)}
+  /* hint */
+  #hint{
+    position:absolute;left:0;right:0;bottom:4.2rem;z-index:30;text-align:center;
+    font:400 2.9rem/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--dim);transition:opacity .4s ease;pointer-events:none;
+  }
+  #hint i{display:block;font-style:normal;margin-top:1.2rem;font-size:3.4rem;animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8rem)}}
+  #hint.off{opacity:0}
+  /* final */
+  .end .hero{font-size:clamp(7rem,12rem,15rem);line-height:1.02}
+  .stats{
+    margin-top:4rem;font:400 3.2rem/1.6 'JetBrains Mono',monospace;color:var(--dim);
+    opacity:0;transform:translateY(1.6rem);transition:.4s ease .1s;
+  }
+  .card.on .stats{opacity:1;transform:none}
+  .mark{
+    margin-top:6rem;font:700 4.4rem/1 'Inter',sans-serif;letter-spacing:.02em;
+    display:flex;align-items:center;gap:2rem;
+  }
+  .mark span{width:3.6rem;height:3.6rem;background:var(--accent);display:inline-block}
+  .end .hint2{margin-top:4.4rem;font:400 3rem/1 'JetBrains Mono',monospace;color:var(--dim)}
+  .log{
+    position:absolute;left:-2rem;right:-2rem;top:8%;bottom:12%;z-index:-1;
+    font:400 1.9rem/1.55 'JetBrains Mono',monospace;color:rgba(242,242,234,.045);
+    white-space:pre;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+            mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+  }
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="grid"></div>
+
+  <div id="prog"></div>
+
+  <div id="deck">
+
+    <section class="card" data-i="0">
+      <div class="label">2026 · отчёт машины</div>
+      <h1 class="hero tight">Держись,<br>kukhtik</h1>
+      <p class="sub">Сервисы показали тебе год.<br><b>Машина — нет.</b></p>
+    </section>
+
+    <section class="card" data-i="1">
+      <div class="label">Столько насчитали сервисы</div>
+      <h1 class="hero" data-count="207" data-suffix=" ч">0 ч</h1>
+      <p class="sub"><b>12 415 минут</b> музыки · Spotify + YouTube Music + Яндекс</p>
+    </section>
+
+    <section class="card" data-i="2">
+      <div class="log">$ git log --oneline | wc -l
+175
+$ git log --since=2026-06-22 --pretty=format:'%ad %s'
+feat(omni): reference-to-video chain
+fix(auth): desktop loopback bypass
+docs(interview): 8 pages, demo runbook</div>
+      <div class="label">У машины был свой лог</div>
+      <h1 class="hero" data-count="175" data-suffix="">0</h1>
+      <p class="sub">коммитов в MPT <b>с 22 июня</b></p>
+    </section>
+
+    <section class="card" data-i="3">
+      <div class="label">Код за год</div>
+      <h1 class="hero" data-count="76564" data-prefix="+" data-suffix="">+0</h1>
+      <p class="sub">строк кода · <b>455 файлов</b> · −13 690 удалено</p>
+    </section>
+
+    <section class="card" data-i="4">
+      <div class="label">Вызовов инструментов</div>
+      <h1 class="hero" data-count="5727" data-suffix="">0</h1>
+      <div class="bars">
+        <div class="bar hot"><span class="name">terminal</span><span class="track"><span class="fill" data-w="100"></span><span class="num">3 270</span></span></div>
+        <div class="bar"><span class="name">write_file</span><span class="track"><span class="fill" data-w="14.4"></span></span></div>
+        <div class="bar"><span class="name">patch</span><span class="track"><span class="fill" data-w="13.9"></span></span></div>
+        <div class="bar"><span class="name">execute_code</span><span class="track"><span class="fill" data-w="12.0"></span></span></div>
+        <div class="bar"><span class="name">read_file</span><span class="track"><span class="fill" data-w="9.9"></span></span></div>
+      </div>
+      <p class="sub"><b class="accent">terminal — 57 %</b> всех вызовов</p>
+    </section>
+
+    <section class="card" data-i="5">
+      <div class="label">Сообщений</div>
+      <h1 class="hero" data-count="10861" data-suffix="">0</h1>
+      <p class="sub">твоих — <b>329</b>. Остальное — ответы и результаты инструментов.</p>
+    </section>
+
+    <section class="card" data-i="6">
+      <div class="label">Пик года</div>
+      <h1 class="hero" data-count="1865" data-suffix="">0</h1>
+      <p class="sub"><b>22 октября</b> — столько сообщений за один день</p>
+    </section>
+
+    <section class="card" data-i="7">
+      <div class="label">Токенов на входе</div>
+      <h1 class="hero" data-count="56.6" data-decimals="1" data-suffix=" млн">0</h1>
+      <p class="sub"><b>4,35 млн</b> на выходе · 6 моделей</p>
+    </section>
+
+    <section class="card" data-i="8">
+      <div class="label">Раз смотрел на кадры</div>
+      <h1 class="hero" data-count="311" data-suffix="">0</h1>
+      <p class="sub"><b>470</b> файлов записано · <b>453</b> патча</p>
+    </section>
+
+    <section class="card" data-i="9">
+      <div class="label">Видео в проекте</div>
+      <h1 class="hero" data-count="96" data-suffix="">0</h1>
+      <p class="sub"><b>16</b> финальных рендеров · <b>7 минут</b> готового видео</p>
+    </section>
+
+    <section class="card" data-i="10">
+      <div class="label">Два счёта</div>
+      <div class="pair">
+        <div class="row"><span class="big accent">207 ч</span><span class="cap">сервисам</span></div>
+        <div class="row"><span class="big">18 дней</span><span class="cap">машине</span></div>
+      </div>
+      <p class="sub">Оба счёта — про один и тот же год.</p>
+    </section>
+
+    <section class="card" data-i="11">
+      <div class="label">Вывод</div>
+      <h1 class="hero sm">Машина<br>помнит<br>больше</h1>
+      <p class="sub">Она записывает всё. <b>Даже этот свайп.</b></p>
+    </section>
+
+    <section class="card end" data-i="12">
+      <div class="label">Твой 2026 в цифрах</div>
+      <h1 class="hero">175<br>коммитов</h1>
+      <div class="stats">10 861 сообщение · 207 часов музыки<br>5 727 вызовов · 96 видео</div>
+      <div class="mark"><span></span>MPT · STORYBEAM</div>
+      <div class="hint2">свайп вверх — ещё раз ↑</div>
+    </section>
+
+  </div>
+
+  <div id="hint">свайп вверх<i>↑</i></div>
+  <div id="grain"></div>
+</div>
+
+<script>
+(function(){
+  const phone = document.getElementById('phone');
+  const deck  = document.getElementById('deck');
+  const cards = [...document.querySelectorAll('.card')];
+  const prog  = document.getElementById('prog');
+  const hint  = document.getElementById('hint');
+
+  // 10px design unit -> scales with the stage height (1920 design px)
+  function fit(){
+    const u = phone.clientHeight / 1920;
+    document.documentElement.style.fontSize = (u * 10) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+
+  // progress segments
+  cards.forEach(()=>{ const s=document.createElement('div'); s.className='seg'; s.innerHTML='<i></i>'; prog.appendChild(s); });
+  const segs = [...prog.children];
+
+  const fmt = (v, dec) => {
+    const s = dec ? v.toFixed(dec).replace('.', ',') : Math.round(v).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  };
+
+  const anims = new Map();
+  const STATIC = location.search.includes('static');
+  function activate(card){
+    if (card.classList.contains('on')) return;
+    card.classList.add('on');
+    // counters
+    card.querySelectorAll('[data-count]').forEach(el=>{
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals||'0',10);
+      const pre = el.dataset.prefix||'';
+      const suf = el.dataset.suffix||'';
+      if (STATIC){ el.innerHTML = pre + fmt(target, dec) + suf; return; }
+      const dur = 1100, t0 = performance.now();
+      const run = (t)=>{
+        const p = Math.min(1,(t-t0)/dur);
+        const e = 1 - Math.pow(1-p, 3);
+        el.innerHTML = pre + fmt(target*e, dec) + suf;
+        if (p<1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    });
+    // bars
+    card.querySelectorAll('.fill').forEach((f,i)=>{
+      f.style.transitionDelay = (0.15 + i*0.09) + 's';
+      f.style.transform = 'scaleX(' + (parseFloat(f.dataset.w)/100) + ')';
+    });
+  }
+  function deactivate(card){
+    if (!card.classList.contains('on')) return;
+    card.classList.remove('on');
+    card.querySelectorAll('[data-count]').forEach(el=>{
+      el.innerHTML = (el.dataset.prefix||'') + '0' + (el.dataset.suffix||'');
+    });
+    card.querySelectorAll('.fill').forEach(f=>{ f.style.transform='scaleX(0)'; });
+  }
+
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if (e.isIntersecting && e.intersectionRatio > .55) activate(e.target);
+      else if (!e.isIntersecting) deactivate(e.target);
+    });
+  }, {root:deck, threshold:[0,.55,1]});
+  cards.forEach(c=>io.observe(c));
+
+  // progress + hint
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(()=>{
+      const h = deck.clientHeight;
+      const y = deck.scrollTop;
+      const idx = Math.min(cards.length-1, Math.floor(y / h + 0.0001));
+      const local = Math.min(1, Math.max(0,(y - idx*h)/h));
+      segs.forEach((s,i)=>{
+        s.classList.toggle('done', i < idx);
+        s.firstElementChild.style.width = i < idx ? '100%' : (i===idx ? (local*100)+'%' : '0%');
+      });
+      if (y > 40) hint.classList.add('off');
+      ticking = false;
+    });
+  }
+  deck.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // deep link: #c3 opens card 3 (1-based)
+  const jump = ()=>{
+    const m = location.hash.match(/^#c(\d+)$/);
+    if (!m) return;
+    const i = Math.min(cards.length-1, Math.max(0, parseInt(m[1],10)-1));
+    deck.scrollTo({top:i*deck.clientHeight, behavior:'auto'});
+  };
+  jump();
+  addEventListener('hashchange', jump);
+
+
+  // debug: ?debug=1 writes layout boxes into the page for headless checks
+  if (location.search.includes('debug')){
+    requestAnimationFrame(()=>{
+      const r = (el)=>{ const b = el.getBoundingClientRect(); return [Math.round(b.x),Math.round(b.y),Math.round(b.width),Math.round(b.height)]; };
+      const card = cards[4];
+      const pre = document.createElement('pre');
+      pre.id = 'dbg';
+      pre.textContent = JSON.stringify({
+        vw: innerWidth, vh: innerHeight,
+        phone: r(phone), deck: r(deck), card: r(card),
+        bars: r(card.querySelector('.bars')),
+        bar: r(card.querySelector('.bar')),
+        track: r(card.querySelector('.track')),
+        rootFont: getComputedStyle(document.documentElement).fontSize,
+        cardPad: getComputedStyle(card).padding
+      });
+      document.body.appendChild(pre);
+    });
+  }
+
+  // keyboard
+  addEventListener('keydown', e=>{
+    const h = deck.clientHeight;
+    const idx = Math.round(deck.scrollTop / h);
+    if (['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); deck.scrollTo({top:(idx+1)*h,behavior:'smooth'}); }
+    if (['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); deck.scrollTo({top:(idx-1)*h,behavior:'smooth'}); }
+  });
+})();
+</script>
+</body>
+</html>
