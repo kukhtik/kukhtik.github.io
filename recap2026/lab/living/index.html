@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Живая система · 25 профилей</title>
+<meta name="description" content="25 профилей 2026 как узлы и состояния.">
+<link rel="stylesheet" href="living.css">
+</head>
+<body>
+<div class="shell">
+<header class="living-top">
+  <a class="back" href="../">← пробы</a>
+  <span class="mark">NITRO PC <b>2026</b></span>
+  <span class="probe-tag">D · LIVING / 02</span>
+</header>
+
+<main class="living">
+  <section class="map-pane">
+    <div class="map-head">
+      <span class="eyebrow">25 профилей · 2 135 сессий · 329 982 сообщения</span>
+      <span class="state-badge" id="state-badge">idle</span>
+    </div>
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 800 620" role="group" aria-label="Карта профилей Hermes">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#b7ff4a" stop-opacity=".32"/><stop offset="1" stop-color="#b7ff4a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="links" id="links"></g>
+        <g class="nodes" id="nodes"></g>
+        <g class="labels" id="labels"></g>
+      </svg>
+      <div class="map-key"><span><i class="dot hot"></i> активный</span><span><i class="dot"></i> профиль</span><span>размер = сообщения</span></div>
+    </div>
+    <div class="map-foot"><span>Источник: 25 × state.db</span><span>снимок 03.12.2026 · 16:10</span></div>
+  </section>
+
+  <aside class="detail" aria-live="polite">
+    <div class="detail-head">
+      <span class="eyebrow">выбранный профиль</span>
+      <span class="detail-index" id="living-index">01 / 25</span>
+    </div>
+    <h1>Живая<br>система.</h1>
+    <div class="profile-name" id="living-name">wnn</div>
+    <p class="profile-role" id="living-role">нейросети / WNN</p>
+    <div class="big" id="living-value">57 272 сообщений</div>
+    <div class="metrics">
+      <div><span>сессий</span><b id="living-sessions">339</b></div>
+      <div><span>активных дней</span><b id="living-days">40</b></div>
+      <div><span>кэш</span><b id="living-cache">3,49 млрд</b></div>
+      <div><span>топ-модель</span><b id="living-model">deepseek</b></div>
+    </div>
+    <div class="state-line"><span id="living-state-label">состояние</span><b id="living-state">active</b></div>
+    <p class="detail-note">Клик по узлу меняет состояние и деталь. Это не таблица: у профиля есть размер, место и состояние. Цифры — из снимка, не из макета.</p>
+    <a class="next" href="../trailer/">следующая проба · кинетическая сцена <span>↗</span></a>
+  </aside>
+</main>
+<footer class="living-foot"><span>25 из 33 каталогов · 8 пустых</span><span>проба D · не финальный сайт</span></footer>
+</div>
+<script src="living.js" defer></script>
+</body>
+</html>

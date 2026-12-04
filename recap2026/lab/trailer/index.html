@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кинетический альманах · одна сцена</title>
+<meta name="description" content="Проба B: одна кинетическая сцена 2026.">
+<link rel="stylesheet" href="trailer.css">
+</head>
+<body>
+<h1 class="sr-only">Кинетический альманах 2026 — одна сцена</h1>
+<div class="stage">
+  <div class="stage-top">
+    <a href="../">← пробы</a>
+    <span>B · KINETIC / 03</span>
+    <span>одна сцена · 1080×1920</span>
+  </div>
+  <div class="phone-wrap">
+    <div id="phone" aria-label="Кинетическая сцена: РАЗДЕЛЕНИЕ">
+      <div class="scene" id="scene">
+        <div class="scene-top"><span>01 · СЛОВО ГОДА</span><span>2026</span></div>
+        <div class="scene-mid">
+          <div class="kicker">после мая · до декабря</div>
+          <div class="word" id="word" aria-label="РАЗДЕЛЕНИЕ">
+            <span class="word-half left">РАЗДЕ</span><span class="word-half right">ЛЕНИЕ</span>
+          </div>
+          <div class="rule" id="rule"></div>
+          <div class="caption" id="caption">не итог, а развилка</div>
+          <div class="numbers" id="numbers">
+            <div><b>1 884</b><span>коммита</span></div>
+            <div><b>341 634</b><span>сообщения</span></div>
+            <div><b>26,59</b><span>млрд токенов</span></div>
+          </div>
+        </div>
+        <div class="scene-bot"><span>25 профилей · 59 репозиториев</span><span id="scene-phase">01 / 03</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="play" type="button" aria-pressed="false" aria-label="Играть">▶</button>
+    <button id="replay" type="button" aria-label="Повторить">↺</button>
+    <input id="progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="Прогресс сцены">
+    <span id="timecode">00.0 / 04.2</span>
+  </div>
+  <p class="hint">пробел — play/pause · R — replay · движения: линия → слово → числа</p>
+</div>
+<script src="trailer.js" defer></script>
+</body>
+</html>
