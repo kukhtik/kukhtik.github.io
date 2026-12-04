@@ -257,6 +257,10 @@
     addEventListener('hashchange', () => show(location.hash.slice(1) || 'orbit', false));
     const initial = location.hash.slice(1) || 'orbit';
     show(initial, false);
+    if (params.has('tour')) {
+      let ti = 0;
+      setInterval(() => { ti = (ti + 1) % order.length; show(order[ti], false); }, 1800);
+    }
     // pointer parallax for the project deck: cards move a little, the data stays still
     const deck = $('#stack-deck');
     if (deck) deck.addEventListener('pointermove', e => {
