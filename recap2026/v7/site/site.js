@@ -217,6 +217,18 @@
   }
 
   function renderAgent() {
+    const fig = $('.agent-figure');
+    if (fig && !fig.querySelector('.agent-dots')) {
+      const dots = document.createElement('div');
+      dots.className = 'agent-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      dots.innerHTML = Array.from({length:25}, (_, i) => {
+        const a = i * (360 / 25);
+        const r = 78 + (i % 4) * 18;
+        return `<i style="--a:${a}deg;--r:${r}px;--d:${-i * .17}s"></i>`;
+      }).join('');
+      fig.appendChild(dots);
+    }
     const rail = $('#agent-rail');
     rail.innerHTML = data.profiles.map((p, i) => `<button class="agent-chip" data-profile="${p.name}" style="--i:${i}"><span>${p.name}</span><b>${fmt(p.messages)}</b></button>`).join('');
     rail.querySelectorAll('.agent-chip').forEach(b => b.addEventListener('click', () => {
