@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 — карта следов</title>
+<meta name="description" content="2026: интерактивная карта следов машины, проектов, агентов и моделей.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — карта следов</h1>
+<header class="hud">
+  <div class="brand"><b>2026</b><span>карта следов</span></div>
+  <input id="search" class="search" type="search" placeholder="найти след" aria-label="Поиск">
+  <nav class="filters" aria-label="Фильтр">
+    <button class="f on" data-cat="all">всё</button>
+    <button class="f" data-cat="projects">проекты</button>
+    <button class="f" data-cat="people">люди</button>
+    <button class="f" data-cat="machine">машина</button>
+    <button class="f" data-cat="life">жизнь</button>
+  </nav>
+  <a class="cut" href="../trailer/">проиграть ↗</a>
+</header>
+<div id="space" aria-label="Карта следов">
+  <div id="map"></div>
+  <div class="hint">тяни · колесо — масштаб · клик — след</div>
+</div>
+<aside id="detail" class="detail" hidden>
+  <button id="close" aria-label="Закрыть">×</button>
+  <div id="d-img" class="d-img"></div>
+  <span id="d-cat" class="d-cat"></span>
+  <h2 id="d-title"></h2>
+  <div id="d-value" class="d-value"></div>
+  <p id="d-note"></p>
+  <div id="d-stats" class="d-stats"></div>
+</aside>
+<div id="grain" aria-hidden="true"></div>
+<script src="site.js" defer></script>
+</body>
+</html>
