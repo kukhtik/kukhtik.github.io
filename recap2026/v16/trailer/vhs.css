@@ -1,0 +1,20 @@
+/* v16: tape / CRT / cut transitions */
+#story:before{content:"";position:fixed;inset:0;z-index:21;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 4px);opacity:.35;mix-blend-mode:multiply}
+#story:after{content:"";position:fixed;inset:0;z-index:22;pointer-events:none;box-shadow:inset 0 0 14vw rgba(0,0,0,.55);background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.16) 100%)}
+.crt{position:fixed;inset:0;z-index:23;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.22}
+.crt i{position:absolute;left:0;right:0;height:2px;background:rgba(217,255,63,.4);top:-2%;animation:track 9s linear infinite;box-shadow:0 0 12px rgba(217,255,63,.5)}
+@keyframes track{0%{top:-2%;opacity:0}8%{opacity:.8}92%{opacity:.5}100%{top:102%;opacity:0}}
+.photo{opacity:.8!important;filter:saturate(.55) contrast(1.14) sepia(.12)!important}
+.photo:after{background:linear-gradient(110deg,color-mix(in srgb,var(--bg) 72%,transparent) 0,color-mix(in srgb,var(--bg) 36%,transparent) 44%,transparent 77%),linear-gradient(0deg,color-mix(in srgb,var(--bg) 68%,transparent),transparent 50%)!important}
+.cover-collage{opacity:1!important}.cover-collage:after{background:linear-gradient(110deg,rgba(9,9,11,.86),rgba(9,9,11,.38) 46%,rgba(9,9,11,.04) 78%),linear-gradient(0deg,rgba(9,9,11,.72),transparent 55%)!important}
+.scene.motion-cut.on{animation:cutIn .48s steps(4) both}
+.scene.motion-wipe.on{animation:wipeIn .55s cubic-bezier(.7,0,.2,1) both}
+.scene.motion-zoom.on{animation:zoomIn .65s cubic-bezier(.16,1,.3,1) both}
+.scene.motion-flip.on{animation:flipIn .7s cubic-bezier(.16,1,.3,1) both}
+.scene.motion-slide.on{animation:slideIn .52s cubic-bezier(.16,1,.3,1) both}
+@keyframes cutIn{0%{clip-path:inset(0 0 100% 0);transform:translateY(2%)}30%{clip-path:inset(0 0 58% 0);transform:translateY(-1%)}60%{clip-path:inset(0 0 22% 0)}100%{clip-path:inset(0);transform:none}}
+@keyframes wipeIn{0%{clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:scale(1.03)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+@keyframes zoomIn{0%{transform:scale(1.08);opacity:0;filter:brightness(1.6) saturate(2)}100%{transform:none;opacity:1;filter:none}}
+@keyframes flipIn{0%{transform:perspective(1200px) rotateY(9deg) scale(.96);opacity:0}100%{transform:none;opacity:1}}
+@keyframes slideIn{0%{transform:translateX(4%);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.scene.motion-cut.on,.scene.motion-wipe.on,.scene.motion-zoom.on,.scene.motion-flip.on,.scene.motion-slide.on{animation:none!important}}

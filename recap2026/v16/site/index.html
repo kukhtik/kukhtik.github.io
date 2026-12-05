@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 / данные года</title>
+<meta name="description" content="2026 в данных: месяцы, проекты, агенты, модели, диск. Интерактивный обзор.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — данные года</h1>
+<header class="top">
+  <a class="mark" href="#overview">2026<span>®</span></a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#months" data-nav="months">месяцы</a>
+    <a href="#projects" data-nav="projects">проекты</a>
+    <a href="#agents" data-nav="agents">агенты</a>
+    <a href="#models" data-nav="models">модели</a>
+    <a href="#machine" data-nav="machine">машина</a>
+  </nav>
+  <a class="teaser-link" href="../trailer/">итоги года ↗</a>
+</header>
+
+<main>
+  <section id="overview" class="overview">
+    <div class="overview-copy">
+      <span class="eyebrow">2026 / снимок 03.12.2026</span>
+      <h2>Год<br><em>в данных.</em></h2>
+      <p>Не история. Инструмент: выбери месяц, проект, агента или модель — цифры ответят.</p>
+      <div class="overview-stats">
+        <div><b data-count="1884">1 884</b><span>коммита</span></div>
+        <div><b data-count="64463">64 463</b><span>файла</span></div>
+        <div><b data-count="341634">341 634</b><span>сообщения</span></div>
+        <div><b data-count="26.59">26,59</b><span>млрд токенов</span></div>
+      </div>
+    </div>
+    <div class="overview-chart">
+      <div class="chart-cap"><span>коммиты по месяцам</span><b id="year-total">1 884</b></div>
+      <div class="year-bars" id="year-bars" aria-label="Коммиты по месяцам"></div>
+      <div class="chart-foot"><span>янв</span><span>дек</span></div>
+    </div>
+    <div class="scroll-cue">листай вниз <i></i></div>
+  </section>
+
+  <section id="months" class="section months-section">
+    <div class="section-head"><span>01 / календарь</span><span>12 месяцев</span></div>
+    <div class="section-grid">
+      <div class="section-copy"><h2>Год<br><em>по месяцам</em></h2><p>Май включил год. Октябрь стал самым громким. Каждый столбец — коммиты; выбери месяц.</p><div class="month-big"><b id="month-value">429</b><span id="month-name">октябрь</span></div></div>
+      <div class="month-chart" id="month-chart"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section projects-section">
+    <div class="section-head"><span>02 / работы</span><span>14 проектов · 1 884 коммита</span></div>
+    <div class="projects-wrap">
+      <div class="treemap" id="treemap"></div>
+      <aside class="project-detail"><span class="eyebrow" id="p-index">01 / 14</span><h2 id="p-name">VETKA DWG</h2><p id="p-note"></p><div class="p-facts"><div><span>коммиты</span><b id="p-commits">508</b></div><div><span>строки</span><b id="p-lines">+4,4 млн</b></div><div><span>файлы</span><b id="p-files">4 142</b></div></div></aside>
+    </div>
+  </section>
+
+  <section id="agents" class="section agents-section">
+    <div class="section-head"><span>03 / агенты</span><span>25 профилей · 329 982 сообщения</span></div>
+    <div class="agents-wrap">
+      <div class="bubble-field" id="bubbles"></div>
+      <aside class="agent-detail"><span class="eyebrow" id="a-index">01 / 25</span><h2 id="a-name">wnn</h2><p id="a-role">нейросети / WNN</p><div class="a-facts"><div><span>сообщения</span><b id="a-messages">57 272</b></div><div><span>сессии</span><b id="a-sessions">339</b></div><div><span>дней</span><b id="a-days">40</b></div></div><p class="a-top" id="a-top">terminal · deepseek-v4.1-flash</p></aside>
+    </div>
+  </section>
+
+  <section id="models" class="section models-section">
+    <div class="section-head"><span>04 / модели</span><span>15 моделей · 131 505 вызовов</span></div>
+    <div class="models-wrap">
+      <div class="model-bars" id="model-bars"></div>
+      <aside class="model-detail"><span class="eyebrow">доля вызовов</span><h2 id="m-name">DeepSeek</h2><b id="m-calls">67 085</b><p>57,8 % всех вызовов года.</p></aside>
+    </div>
+  </section>
+
+  <section id="machine" class="section machine-section">
+    <div class="section-head"><span>05 / машина</span><span>диск · падения · браузер</span></div>
+    <div class="machine-grid">
+      
+      <div class="crash-chart"><div class="crash-top"><span>падения за 71 день</span><b id="crash-total">211</b></div><div class="crash-bars" id="crash-bars"></div><div class="chart-foot"><span>сен</span><span>окт</span><span>ноя</span></div><p class="machine-note">2,97 в день. Январь–август не покрыт логом.</p></div>
+      <div class="browser-stat"><span class="eyebrow">браузер</span><b>4 330</b><span>визитов · 208 доменов · 8 месяцев</span></div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <a href="../trailer/">← итоги года</a>
+    <span>2026 / данные</span>
+    <span>снимок 03.12.2026 16:10</span>
+  </footer>
+</main>
+<script src="site.js" defer></script>
+</body>
+</html>
