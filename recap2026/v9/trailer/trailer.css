@@ -1,0 +1,6 @@
+/* Teaser-only glue: the scene system comes from ../site/site.css. */
+.share-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.scene.final .title{max-width:9ch}
+.scene.final .share{gap:10px}
+.scene.final .share-btn:nth-child(2){border-color:var(--accent);color:var(--accent)}
+.scene.final .share-btn:nth-child(2):hover{background:var(--accent);color:var(--bg)}
