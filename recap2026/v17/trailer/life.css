@@ -1,0 +1,36 @@
+/* v17: living atmosphere, depth, smoother cuts */
+#ambient{position:fixed;inset:0;z-index:18;pointer-events:none;mix-blend-mode:screen;opacity:.65}
+#light{position:fixed;left:0;top:0;width:42vw;height:42vw;margin:-21vw 0 0 -21vw;border-radius:50%;z-index:17;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(217,255,63,.055) 32%,transparent 68%);filter:blur(18px);transition:opacity .4s;opacity:.85}
+.scene{filter:blur(10px);transition:opacity .78s cubic-bezier(.16,1,.3,1),filter .78s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),visibility .78s}
+.scene.on{filter:none}
+.scene .photo{transition:transform .3s ease-out;transform:translate3d(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px),0) scale(1.035)}
+.scene.on .copy h2{animation:titleRise .9s var(--ease) both;animation-delay:.08s}
+.scene.on .copy p{animation:titleRise .9s var(--ease) both;animation-delay:.18s}
+.scene.on .caption{animation:titleRise .9s var(--ease) both;animation-delay:.28s}
+.scene.on .photo{animation:photoIn 1.15s var(--ease) both}
+@keyframes titleRise{0%{opacity:0;transform:translateY(22px);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+/* reveal only when the frame is on; hidden frames must not spend their animation */
+.scene:not(.on) .tm-block,.scene:not(.on) .tower-col i,.scene:not(.on) .repo-wall i,.scene:not(.on) .crowd-field i,.scene:not(.on) .archive-grid i,.scene:not(.on) .film-strip i,.scene:not(.on) .camp,.scene:not(.on) .skill-wall i,.scene:not(.on) .people-grid i,.scene:not(.on) .month-bars i,.scene:not(.on) .final-mosaic i,.scene:not(.on) .ecg-line polyline{animation:none!important;opacity:0}
+.scene.on .tm-block{animation:blockIn .62s var(--ease) both;animation-delay:calc(var(--k,0)*.04s)}
+.scene.on .tower-col i{animation:growUp .85s var(--ease) both;animation-delay:calc(var(--i,0)*.045s)}
+.scene.on .repo-wall i{animation:blockIn .55s var(--ease) both;animation-delay:calc(var(--i)*.014s)}
+.scene.on .crowd-field i{animation:pop .55s var(--ease) both;animation-delay:calc(var(--i)*.022s)}
+.scene.on .archive-grid i{animation:blockIn .5s var(--ease) both;animation-delay:calc(var(--i)*.012s)}
+.scene.on .film-strip i{animation:blockIn .5s var(--ease) both;animation-delay:calc(var(--i)*.025s)}
+.scene.on .camp{animation:pop .65s var(--ease) both}
+.scene.on .skill-wall i{animation:pop .45s var(--ease) both;animation-delay:calc(var(--i)*.018s)}
+.scene.on .people-grid i{animation:pop .5s var(--ease) both;animation-delay:calc(var(--i)*.024s)}
+.scene.on .month-bars .mo i{animation:growUp .8s var(--ease) both;animation-delay:calc(var(--i,0)*.04s)}
+.scene.on .final-mosaic i{animation:blockIn .6s var(--ease) both;animation-delay:calc(var(--i)*.018s)}
+.scene.on .ecg-line polyline{animation:draw 1.6s var(--ease) forwards}
+@keyframes blockIn{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
+.scene.on .cal-month{animation:blockIn .7s var(--ease) both;animation-delay:calc(var(--i,0)*.035s)}
+.scene.on .cal-month:nth-child(5){animation-delay:.2s}
+.scene.on .tm-block{animation-delay:calc(var(--k,0)*.045s)}
+.scene.on .may-tower{animation:towerRise 1s var(--ease) both}
+@keyframes towerRise{0%{transform:translateX(-50%) scaleY(0)}100%{transform:translateX(-50%) scaleY(1)}}
+.scene.on .profile-ring{animation:spin 28s linear infinite,pop .7s var(--ease) both}
+.scene.on .cache-rings i{animation:spin 26s linear infinite}
+.scene.on .subway-map path{animation:draw 1.3s var(--ease) forwards}
+.scene.on .range-big i{animation:growX .9s var(--ease) both}
+.scene.on .future-road i{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i)*.05s)}
