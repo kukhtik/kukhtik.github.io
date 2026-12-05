@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026 · 30 кадров · интерактивный тизер</title>
+<meta name="description" content="2026 в тридцати кадрах. Крути ручку, листай кадры, собери год.">
+<link rel="stylesheet" href="trailer.css">
+</head>
+<body>
+<h1 class="sr-only">2026 — интерактивный тизер: тридцать кадров</h1>
+<div class="grain" aria-hidden="true"></div>
+<div class="shell">
+  <header class="shell-top">
+    <a href="../site/">← весь год</a>
+    <span>2026 / КАДРЫ</span>
+    <span id="counter">01 / 30</span>
+  </header>
+  <div class="stage" id="stage">
+    <div class="phone" id="phone"></div>
+    <div class="progress" id="progress" aria-label="Кадры"></div>
+  </div>
+  <div class="controls">
+    <button id="prev" aria-label="Предыдущий кадр">←</button>
+    <button id="play" aria-label="Пауза" aria-pressed="true">❚❚</button>
+    <button id="next" aria-label="Следующий кадр">→</button>
+    <span id="label">ТИЗЕР · 2026</span>
+    <span class="hint">колесо · стрелки · свайп · пробел</span>
+  </div>
+</div>
+<script src="trailer.js" defer></script>
+</body>
+</html>
