@@ -2,13 +2,40 @@ import { createScene as ratio, meta as m1 } from '../trailer/scenes/01_ratio.js'
 import { createScene as logzoom, meta as m2 } from '../trailer/scenes/02_logzoom.js';
 import { createScene as week, meta as m3 } from '../trailer/scenes/03_week.js';
 import { createScene as cache, meta as m4 } from '../trailer/scenes/04_cache.js';
+import { createScene as clock } from '../trailer/scenes/05_clock.js';
+import { createScene as tools } from '../trailer/scenes/06_tools.js';
+import { createScene as collapse } from '../trailer/scenes/07_collapse.js';
+import { createScene as hardware } from '../trailer/scenes/08_hardware.js';
+import { createScene as repos } from '../trailer/scenes/09_repos.js';
+import { createScene as profiles } from '../trailer/scenes/10_profiles.js';
+import { createScene as projects } from '../trailer/scenes/11_projects.js';
+import { createScene as messages } from '../trailer/scenes/12_messages.js';
+import { createScene as commits } from '../trailer/scenes/13_commits.js';
+import { createScene as languages } from '../trailer/scenes/14_languages.js';
+import { createScene as files } from '../trailer/scenes/15_files.js';
+import { createScene as media } from '../trailer/scenes/16_media.js';
+import { createScene as visits } from '../trailer/scenes/17_visits.js';
+import { createScene as domains } from '../trailer/scenes/18_domains.js';
+import { createScene as models } from '../trailer/scenes/19_models.js';
+import { createScene as tokens } from '../trailer/scenes/20_tokens.js';
+import { createScene as api } from '../trailer/scenes/21_api.js';
+import { createScene as session } from '../trailer/scenes/22_session.js';
+import { createScene as peakday } from '../trailer/scenes/23_peakday.js';
+import { createScene as chars } from '../trailer/scenes/24_chars.js';
+import { createScene as skills } from '../trailer/scenes/25_skills.js';
+import { createScene as crashes } from '../trailer/scenes/26_crashes.js';
+import { createScene as apps } from '../trailer/scenes/27_apps.js';
+import { createScene as search } from '../trailer/scenes/28_search.js';
+import { createScene as future } from '../trailer/scenes/29_future.js';
+import { createScene as final } from '../trailer/scenes/30_final.js';
 
-const mods = {ratio, logzoom, week, cache};
+const mods = {ratio, logzoom, week, cache, clock, tools, collapse, hardware, repos, profiles, projects, messages, commits, languages, files, media, visits, domains, models, tokens, api, session, peakday, chars, skills, crashes, apps, search, future, final};
 const metas = [m1, m2, m3, m4];
+const keys = ['ratio','logzoom','week','cache','clock','tools','collapse','hardware','repos','profiles','projects','messages','commits','languages','files','media','visits','domains','models','tokens','api','session','peakday','chars','skills','crashes','apps','search','future','final'];
 const $ = s => document.querySelector(s);
 const rail = $('#rail'), frame = $('#frame'), scrub = $('#scrub'), playBtn = $('#play'), time = $('#time');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let facts, keys = ['ratio','logzoom','week','cache'], active = 'ratio', tl = null, playing = false;
+let facts, active = 'ratio', tl = null, playing = false;
 
 function fit(){
   if (!tl) return;
@@ -24,13 +51,15 @@ function paint(){
   document.querySelectorAll('.scene-btn').forEach(b=>b.classList.toggle('on', b.dataset.key===active));
   const d = facts.scenes[active], idx = keys.indexOf(active)+1;
   $('#pos').textContent = String(idx).padStart(2,'0');
+  $('#total').textContent = String(keys.length);
   $('#i-tag').textContent = `${d.n} · ${d.tag.toLowerCase()}`;
   $('#i-title').textContent = d.title;
   $('#i-lead').textContent = d.lead;
   $('#i-source').textContent = d.source;
   $('#i-construction').textContent = d.construction;
   $('#i-beats').innerHTML = d.beats.map(x=>`<li>${x}</li>`).join('');
-  $('#kind').textContent = `${d.tag.toLowerCase()} · ${idx}/4`;
+  $('#kind').textContent = `${d.tag.toLowerCase()} · ${idx}/${keys.length}`;
+  $('#count').textContent = `${String(keys.length).padStart(2,'0')} / ${String(keys.length).padStart(2,'0')}`;
   state();
 }
 function select(key, autoplay=true){

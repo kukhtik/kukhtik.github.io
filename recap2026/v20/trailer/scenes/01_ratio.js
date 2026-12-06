@@ -15,8 +15,6 @@ const CSS = `
 .s1-rlabel{display:block;font:400 clamp(8px,1.5cqw,11px)/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin-bottom:1.1em;text-shadow:none;opacity:.78}
 .s1-cap{position:absolute;left:7cqw;right:7cqw;bottom:6.5cqh;z-index:11;font:400 clamp(10px,1.7cqw,13px)/1.35 var(--font-body);color:var(--muted);max-width:42ch}
 .s1-cap b{color:var(--paper);font-weight:500}
-.s1-machine{position:absolute;right:7cqw;top:7cqh;z-index:11;text-align:right;color:var(--muted);font:400 9px/1.3 var(--font-mono)}
-.s1-machine b{display:block;color:var(--paper);font:600 clamp(15px,2.6cqw,23px)/1 var(--font-display);letter-spacing:-.03em;margin-bottom:.35em}
 `;
 const LABELS = ["ответ","tool","лог","агент","файл","diff","терминал","поиск","session","patch","stdout","JSON","render","commit","skill","web","image","error","retry","build","read","write","scan","test","plan","shell","model","cache","token","queue","run","done"];
 // Blocks stop above 68%: the bottom 32% is a reserved caption/ratio zone.
@@ -36,12 +34,11 @@ export function createScene(root, data) {
   scene.className = 'scene s1';
   root.replaceChildren(scene);
   root = scene;
-  root.innerHTML = `<div class="s1-head mono"><span class="s1-tag">${data.tag}</span></div><div class="s1-field"></div><div class="s1-user"><small>ты</small><b>${data.user}</b><em>сообщений</em></div><div class="s1-ratio"><span class="s1-rlabel">сообщений на одно твоё</span><b>1</b><i>:</i><b>${data.ratio}</b></div><div class="s1-cap"><b>${data.machine.toLocaleString('ru-RU')}</b> сообщений машины — ответы и результаты инструментов.</div><div class="s1-machine"><b>× ${data.ratio}</b>на одно твоё</div>`;
+  root.innerHTML = `<div class="s1-head mono"><span class="s1-tag">${data.tag}</span></div><div class="s1-field"></div><div class="s1-user"><small>ты</small><b>${data.user}</b><em>сообщений</em></div><div class="s1-ratio"><span class="s1-rlabel">сообщений на одно твоё</span><b>1</b><i>:</i><b>${data.ratio}</b></div><div class="s1-cap"><b>${data.machine.toLocaleString('ru-RU')}</b> сообщений машины — ответы и результаты инструментов.</div>`;
   const field = root.querySelector('.s1-field');
   const user = root.querySelector('.s1-user');
   const ratio = root.querySelector('.s1-ratio');
   const cap = root.querySelector('.s1-cap');
-  const machine = root.querySelector('.s1-machine');
   const blocks = LABELS.map((label, i) => {
     const el = document.createElement('div');
     el.className='s1-block'; el.textContent=label;
@@ -49,7 +46,7 @@ export function createScene(root, data) {
     el.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; field.appendChild(el); return el;
   });
   // Punchline is off-stage until the avalanche has landed.
-  gsap.set([ratio, cap, machine], {opacity:0, y:18});
+  gsap.set([ratio, cap], {opacity:0, y:18});
   gsap.set(ratio, {scale:.72});
   blocks.forEach((el,i)=>{
     const dirX = i%2 ? 1 : -1, dirY = i%3 ? 1 : -1;
@@ -63,8 +60,7 @@ export function createScene(root, data) {
   });
   tl.to(ratio,{opacity:1,y:0,scale:1.06,duration:.52,ease:'expo.out'},1.72)
     .to(ratio,{scale:1,duration:.18,ease:'power2.inOut'},2.24)
-    .to(cap,{opacity:1,y:0,duration:.4,ease:'power2.out'},1.9)
-    .to(machine,{opacity:1,y:0,duration:.4,ease:'power2.out'},1.96);
+    .to(cap,{opacity:1,y:0,duration:.4,ease:'power2.out'},1.9);
   tl.progress(0).pause();
   return {timeline:tl, idle:()=>gsap.to(user,{scale:.61,duration:1.8,repeat:-1,yoyo:true,ease:'sine.inOut'}), meta:{...meta, data}};
 }

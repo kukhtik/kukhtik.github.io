@@ -2,7 +2,7 @@ const CSS = `
 .s2{background:var(--paper);color:var(--ink)}
 .s2::before{background:linear-gradient(180deg,rgba(0,0,0,.035),transparent 26%,rgba(0,0,0,.055))}
 .s2-kicker{position:absolute;left:7cqw;top:7cqh;z-index:6;color:var(--orange)}
-.s2-wall{position:absolute;left:-2cqw;top:10cqh;width:104cqw;height:78cqh;overflow:hidden;z-index:2;color:rgba(9,10,12,.56);font:400 5px/1.12 var(--font-mono);display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:1fr;gap:1px;transform-origin:left top;will-change:transform}
+.s2-wall{position:absolute;left:-2cqw;top:25cqh;width:104cqw;height:70cqh;overflow:hidden;z-index:2;color:rgba(9,10,12,.56);font:400 5px/1.12 var(--font-mono);display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:1fr;gap:1px;transform-origin:left top;will-change:transform}
 .s2-wall span{white-space:nowrap;overflow:hidden}
 .s2-wall span:nth-child(7n){color:rgba(255,91,46,.82)}
 .s2-wall span:nth-child(11n){color:rgba(9,10,12,.8)}
