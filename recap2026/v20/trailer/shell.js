@@ -16,7 +16,7 @@ let i = 0;
 let tl = null;
 let busy = false;
 
-const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>private / 4 scenes</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">Четыре факта.<br><em>Четыре разные конструкции.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — 04</span></div></div></div>`;
+const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>vertical slice / 4 scenes</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">Четыре факта.<br><em>Четыре разные конструкции.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — 04</span></div></div></div>`;
 const OUTRO = `<div class="outro"><div class="outro-in"><div class="outro-kicker mono">конец среза · не конец года</div><div class="outro-big">1<i>:</i>32</div><div class="outro-sub">сообщений на одно твоё</div><div class="outro-list"><div class="outro-row"><span>твои сообщения</span><b>340</b></div><div class="outro-row"><span>ответы машины</span><b>10 959</b></div><div class="outro-row"><span>самый длинный / самый короткий</span><b class="hot">140 203 / 6</b></div><div class="outro-row"><span>суббота + воскресенье</span><b class="hot">0</b></div><div class="outro-row"><span>кэш / новый ввод</span><b>18,6×</b></div></div><div class="outro-foot"><span>снимок <b>03.12.2026</b></span><span>четыре факта · четыре сцены</span></div></div></div>`;
 
 function paintTicks(){
