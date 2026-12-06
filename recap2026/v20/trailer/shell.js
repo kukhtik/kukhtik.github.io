@@ -14,6 +14,7 @@ const keys = ['ratio', 'logzoom', 'week', 'cache'];
 let facts = null;
 let i = 0;
 let tl = null;
+let idleTween = null;
 let busy = false;
 
 const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>vertical slice / 4 scenes</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">Четыре факта.<br><em>Четыре разные конструкции.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — 04</span></div></div></div>`;
@@ -28,6 +29,7 @@ function enter(){
 function show(n){
   i = Math.max(0, Math.min(5, n));
   busy = true;
+  if (idleTween) { idleTween.kill(); idleTween = null; }
   if (tl) { tl.kill(); tl = null; }
   stage.replaceChildren();
   hint.style.display = i === 0 ? '' : 'none';
@@ -51,7 +53,10 @@ function show(n){
     const sc = modules[i-1](stage, facts.scenes[key]);
     tl = sc.timeline;
     tl.progress(STATIC || reduced ? 1 : 0).pause();
-    if (!STATIC && !reduced) tl.play(0);
+    if (!STATIC && !reduced) {
+      if (sc.idle) tl.eventCallback('onComplete', ()=>{ idleTween = sc.idle(); });
+      tl.play(0);
+    }
   }
   paintTicks();
   window.__v20 = {i, total:6, facts:4, key: i>=1&&i<=4?keys[i-1]:null, playing: !STATIC && !reduced, static: STATIC, duration: tl?tl.duration():0, progress: tl?tl.progress():0, seek: (v)=>{ if(tl) tl.progress(v); }};

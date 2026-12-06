@@ -46,5 +46,6 @@ export function createScene(root,data){
     .to(zero,{scale:1.06,duration:.2,ease:'power2.out'},1.75)
     .to(zero,{scale:1,duration:.2,ease:'power2.inOut'},1.95);
   tl.progress(0).pause();
-  return {timeline:tl,meta:{...meta,data}};
+  const peakNum = root.querySelector('.s3-peak b');
+  return {timeline:tl, idle:()=>gsap.to(peakNum,{scale:1.04,duration:1.6,repeat:-1,yoyo:true,ease:'sine.inOut',transformOrigin:'left center'}),meta:{...meta,data}};
 }
