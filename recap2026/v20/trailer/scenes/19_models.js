@@ -20,7 +20,7 @@ export function createScene(root,data){
  const colors=['#8a6dff','#ff9ac4','#8aa6ff','#caff4a','#6b6861'];
  const layers=data.items.map(([n,v,s],i)=>`<div class="s19-layer" style="--h:${s}%;--c:${colors[i]}"><b>${n}</b><span>${s} %</span></div>`).join('');
  const labels=data.items.map(([n,v,s],i)=>`<div class="s19-leg" style="--h:${s}%">${v.toLocaleString('ru-RU')} вызовов</div>`).join('');
- root.innerHTML=`<div class="s19-kicker mono">${data.tag}</div><div class="s19-note">121 485 вызовов<br>6 моделей</div><div class="s19-tower">${layers}</div><div class="s19-label">${labels}</div><div class="s19-big"><b>57,8 %</b>DeepSeek</div><div class="s19-top2"><b>78,2 %</b>топ-2</div>`;
+ root.innerHTML=`<div class="s19-kicker mono">${data.tag}</div><div class="s19-note">121 485 вызовов<br>6 моделей</div><div class="s19-tower">${layers}</div><div class="s19-label">${labels}</div><div class="s19-big"><b>55,2 %</b>DeepSeek</div><div class="s19-top2"><b>78,2 %</b>топ-2</div>`;
  const layerEls=[...root.querySelectorAll('.s19-layer')];
  const big=root.querySelector('.s19-big');
  const top2=root.querySelector('.s19-top2');

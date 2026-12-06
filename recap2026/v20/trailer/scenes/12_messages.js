@@ -1,8 +1,8 @@
 const CSS = `
 .s12{background:radial-gradient(90% 80% at 50% 40%,#161016,#090a0c 64%)}
 .s12-kicker{position:absolute;left:7cqw;top:7cqh;z-index:6;color:#ff9ac4}
-.s12-note{position:absolute;right:7cqw;top:7cqh;z-index:6;text-align:right;font:400 8px/1.3 var(--font-mono);color:var(--muted)}
-.s12-river{position:absolute;left:0;right:0;top:25cqh;z-index:2;display:flex;flex-direction:column;gap:2.5cqh;overflow:hidden}
+.s12-note{position:absolute;right:var(--safe-r);top:7cqh;z-index:6;text-align:right;font:400 8px/1.3 var(--font-mono);color:var(--muted)}
+.s12-river{position:absolute;left:0;right:var(--safe-r);top:25cqh;z-index:2;display:flex;flex-direction:column;gap:2.5cqh;overflow:hidden}
 .s12-band{position:relative;height:16cqh;margin-left:auto;margin-right:0;background:linear-gradient(90deg,rgba(255,154,196,.05),rgba(255,154,196,.52));border-left:1px solid rgba(255,154,196,.7);transform-origin:right;will-change:transform}
 .s12-band:nth-child(2){background:linear-gradient(90deg,rgba(138,166,255,.04),rgba(138,166,255,.42));border-color:rgba(138,166,255,.7)}
 .s12-band:nth-child(3){background:linear-gradient(90deg,rgba(202,255,74,.04),rgba(202,255,74,.35));border-color:rgba(202,255,74,.65)}

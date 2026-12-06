@@ -1,14 +1,14 @@
 const CSS = `
 .s29{background:radial-gradient(80% 70% at 50% 100%,#10150e,#090a0c 66%)}
 .s29-kicker{position:absolute;left:7cqw;top:7cqh;z-index:6;color:var(--lime)}
-.s29-note{position:absolute;right:7cqw;top:7cqh;z-index:6;text-align:right;font:400 8px/1.3 var(--font-mono);color:var(--muted)}
+.s29-note{position:absolute;right:var(--safe-r);top:7cqh;z-index:6;text-align:right;font:400 8px/1.3 var(--font-mono);color:var(--muted)}
 .s29-year{position:absolute;left:7cqw;top:26cqh;z-index:6;font:800 clamp(84px,25cqw,230px)/.7 var(--font-display);letter-spacing:-.1em;color:var(--paper);white-space:nowrap}
 .s29-year i{font-style:normal;color:var(--lime)}
 .s29-horizon{position:absolute;left:0;right:0;bottom:31cqh;height:1px;background:linear-gradient(90deg,transparent,rgba(202,255,74,.75),transparent);z-index:2;transform-origin:left}
-.s29-block{position:absolute;left:7cqw;bottom:35cqh;height:13cqh;width:93.2%;background:rgba(202,255,74,.18);border-left:2px solid var(--lime);border-top:1px solid rgba(202,255,74,.5);z-index:3;transform-origin:left}
+.s29-block{position:absolute;left:7cqw;right:calc(var(--safe-r) + 8cqw);bottom:35cqh;height:13cqh;background:rgba(202,255,74,.18);border-left:2px solid var(--lime);border-top:1px solid rgba(202,255,74,.5);z-index:3;transform-origin:left}
 .s29-block span{position:absolute;left:1.2cqw;top:1.2cqh;font:400 7px/1.3 var(--font-mono);color:#dcefb0;text-transform:uppercase;letter-spacing:.08em}
-.s29-empty{position:absolute;right:7cqw;bottom:35cqh;width:5cqw;height:13cqh;border:1px dashed rgba(241,237,229,.3);z-index:3;display:flex;align-items:center;justify-content:center;color:var(--muted);font:400 7px/1.3 var(--font-mono);text-align:center}
-.s29-foot{position:absolute;left:7cqw;right:7cqw;bottom:8cqh;z-index:6;display:flex;justify-content:space-between;gap:2em;font:400 8px/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.s29-empty{position:absolute;right:var(--safe-r);bottom:35cqh;width:5cqw;height:13cqh;border:1px dashed rgba(241,237,229,.3);z-index:3;display:flex;align-items:center;justify-content:center;color:var(--muted);font:400 7px/1.3 var(--font-mono);text-align:center}
+.s29-foot{position:absolute;left:7cqw;right:var(--safe-r);bottom:8cqh;z-index:6;display:flex;justify-content:space-between;gap:2em;font:400 8px/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .s29-foot b{display:block;color:var(--paper);font:800 clamp(20px,4.6cqw,42px)/.9 var(--font-display);margin-bottom:.45em}
 .s29-foot .hot b{color:var(--lime)}
 `;

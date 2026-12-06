@@ -16,7 +16,7 @@ const CSS = `
 .s8-crash b{font:800 clamp(42px,10cqw,94px)/.78 var(--font-display);letter-spacing:-.08em;color:var(--orange)}
 .s8-crash span{font:400 8px/1.4 var(--font-mono);color:#6f6b63;text-transform:uppercase;letter-spacing:.08em;max-width:13ch}
 .s8-crash span i{display:block;color:var(--ink);font-style:normal;font-weight:700}
-.s8-badge{position:absolute;right:9cqw;bottom:8cqh;width:min(24cqw,28cqh);height:14cqh;border:2px solid var(--orange);transform:rotate(-4deg);display:flex;align-items:center;justify-content:center;color:var(--orange);font:800 clamp(16px,3.8cqw,28px)/.9 var(--font-display);letter-spacing:-.04em;text-align:center;z-index:6}
+.s8-badge{position:absolute;right:9cqw;bottom:3cqh;width:min(24cqw,28cqh);height:14cqh;border:2px solid var(--orange);transform:rotate(-4deg);display:flex;align-items:center;justify-content:center;color:var(--orange);font:800 clamp(16px,3.8cqw,28px)/.9 var(--font-display);letter-spacing:-.04em;text-align:center;z-index:6}
 .s8-badge small{display:block;font:400 6px/1.3 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;margin-top:.6em}
 `;
 const style=document.createElement('style');style.id='scene-hardware-style';style.textContent=CSS;document.head.appendChild(style);

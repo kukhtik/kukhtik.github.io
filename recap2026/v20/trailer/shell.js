@@ -46,8 +46,8 @@ let tl = null;
 let idleTween = null;
 let busy = false;
 
-const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>vertical slice / ${N} scenes</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">${N} фактов.<br><em>${N} разных конструкций.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — ${String(N).padStart(2,'0')}</span></div></div></div>`;
-const OUTRO = `<div class="outro"><div class="outro-in"><div class="outro-kicker mono">конец среза · не конец года</div><div class="outro-big">1<i>:</i>32</div><div class="outro-sub">сообщений на одно твоё</div><div class="outro-list"><div class="outro-row"><span>твои сообщения</span><b>340</b></div><div class="outro-row"><span>ответы машины</span><b>10 959</b></div><div class="outro-row"><span>самый длинный / самый короткий</span><b class="hot">140 203 / 6</b></div><div class="outro-row"><span>суббота + воскресенье</span><b class="hot">0</b></div><div class="outro-row"><span>кэш / новый ввод</span><b>18,6×</b></div></div><div class="outro-foot"><span>снимок <b>03.12.2026</b></span><span>${N} фактов · ${N} сцен</span></div></div></div>`;
+const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>ИТОГИ ГОДА / ${N} СЦЕН</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">${N} фактов.<br><em>${N} разных конструкций.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — ${String(N).padStart(2,'0')}</span></div></div></div>`;
+const OUTRO = `<div class="outro"><div class="outro-in"><div class="outro-kicker mono">ИТОГИ 2026 · ФИНАЛ</div><div class="outro-big">1<i>:</i>32</div><div class="outro-sub">сообщений на одно твоё</div><div class="outro-list"><div class="outro-row"><span>твои сообщения</span><b>340</b></div><div class="outro-row"><span>ответы машины</span><b>10 959</b></div><div class="outro-row"><span>самый длинный / самый короткий</span><b class="hot">140 203 / 6</b></div><div class="outro-row"><span>суббота + воскресенье</span><b class="hot">0</b></div><div class="outro-row"><span>кэш / новый ввод</span><b>18,6×</b></div></div><div class="outro-foot"><span>снимок <b>03.12.2026</b></span><span>${N} фактов · ${N} сцен</span></div></div></div>`;
 
 function paintTicks(){
   ticks.forEach((t,k)=>t.classList.toggle('on', i===0 ? false : (i===N+1 ? true : k===i-1)));
@@ -64,14 +64,14 @@ function show(n){
   hint.style.display = i === 0 ? '' : 'none';
   if (i === 0) {
     stage.innerHTML = COVER;
-    if (!reduced) {
+    if (!reduced && !STATIC) {
       const c = stage.querySelector('.cover-in');
       gsap.from(c.querySelector('.cover-year'), {y:36, opacity:0, duration:.8, ease:'expo.out'});
       gsap.from(c.querySelectorAll('.cover-copy,.cover-top,.cover-bottom,.cover-line'), {y:14, opacity:0, stagger:.08, duration:.5, delay:.12, ease:'power2.out'});
     }
   } else if (i === N+1) {
     stage.innerHTML = OUTRO;
-    if (!reduced) {
+    if (!reduced && !STATIC) {
       const o = stage.querySelector('.outro-in');
       gsap.from(o.querySelector('.outro-big'), {scale:1.35, opacity:0, duration:.7, ease:'expo.out'});
       gsap.from(o.querySelectorAll('.outro-row'), {x:-18, opacity:0, stagger:.06, duration:.4, delay:.15, ease:'power2.out'});
