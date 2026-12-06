@@ -54,7 +54,7 @@ function show(n){
     if (!STATIC && !reduced) tl.play(0);
   }
   paintTicks();
-  window.__v20 = {i, total:6, facts:4, key: i>=1&&i<=4?keys[i-1]:null, playing: !STATIC && !reduced, static: STATIC, timeline: tl};
+  window.__v20 = {i, total:6, facts:4, key: i>=1&&i<=4?keys[i-1]:null, playing: !STATIC && !reduced, static: STATIC, duration: tl?tl.duration():0, progress: tl?tl.progress():0, seek: (v)=>{ if(tl) tl.progress(v); }};
   setTimeout(()=>{busy=false}, 80);
 }
 function next(){ if (i < 5) show(i+1); else show(0); }
