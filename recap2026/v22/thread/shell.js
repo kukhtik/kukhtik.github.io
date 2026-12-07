@@ -35,6 +35,15 @@ function drawMotif(s, parent, idx) {
   el('rect', { class: 'motif-thin', x: 13, y: 13, width: 278, height: 278 }, g);
   el('text', { class: 'motif-code', x: 16, y: 22 }, g).textContent = s.key.replace(/[-_]/g, ' ').slice(0, 14).toUpperCase();
   el('text', { class: 'motif-code', x: 288, y: 22, 'text-anchor': 'end' }, g).textContent = `${String(s.n).padStart(2, '0')} / 46`;
+  const big = el('text', { class: 'motif-big', x: 152, y: 250, 'text-anchor': 'middle' }, g);
+  big.textContent = String(s.n).padStart(2, '0');
+  for (const [x, y] of [[16, 16], [288, 16], [16, 288], [288, 288]]) {
+    el('path', { class: 'motif-tick', d: `M ${x - 4} ${y} H ${x + 4} M ${x} ${y - 4} V ${y + 4}` }, g);
+  }
+  for (let i = 0; i < 9; i++) {
+    el('line', { class: 'motif-tick', x1: 14, y1: 42 + i * 27, x2: 18, y2: 42 + i * 27 }, g);
+    el('line', { class: 'motif-tick', x1: 286, y1: 42 + i * 27, x2: 290, y2: 42 + i * 27 }, g);
+  }
   for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
     const x = 28 + i * 40 + (seed() - .5) * 4, y = 42 + j * 33 + (seed() - .5) * 4;
     el('circle', { class: 'motif-dot', cx: x, cy: y, r: .9, opacity: .18 + seed() * .3 }, g);
@@ -355,16 +364,32 @@ function go(i, animate = true) {
     rotation: base, duration: dur * .9,
     ease: mode === 'swing' ? 'elastic.out(1,.55)' : 'power3.out'
   });
-  gsap.fromTo(at.loop, { scale: mode === 'tighten' ? 1.22 : 1, opacity: .25 }, {
-    scale: 1, opacity: 1, duration: .38, ease: 'power2.out',
+  const tail = at.el.querySelector('.tag-thread');
+  gsap.killTweensOf(tail);
+  gsap.fromTo(tail,
+    { rotation: mode === 'swing' ? 8 : mode === 'weave' ? -7 : mode === 'snap' ? 12 : 0, y: mode === 'drop' ? -5 : 0 },
+    { rotation: 0, y: 0, duration: dur * .95, ease: mode === 'swing' ? 'elastic.out(1,.5)' : 'power3.out', transformOrigin: '34px 32px' }
+  );
+  gsap.fromTo(at.loop, {
+    scale: mode === 'tighten' ? 1.22 : 1,
+    opacity: .25,
+    rotation: mode === 'swing' ? (i % 2 ? 7 : -7) : 0,
+    y: mode === 'drop' ? -5 : 0
+  }, {
+    scale: 1, opacity: 1, rotation: 0, y: 0, duration: .38, ease: 'power2.out',
     transformOrigin: `${at.grommet.x}px ${at.grommet.y}px`
   });
+  if (mode === 'tighten') {
+    gsap.fromTo('#cordGlow', { opacity: .15 }, { opacity: 1, duration: .24, yoyo: true, repeat: 1, ease: 'power2.out' });
+  }
   gsap.to(copyInner, {
     opacity: 0, y: prev < i ? -12 : 12, duration: .22, ease: 'power2.in',
     onComplete: () => {
       renderCopy(s);
-      gsap.fromTo(copyInner, { opacity: 0, y: prev < i ? 12 : -12 }, {
-        opacity: 1, y: 0, duration: .42, ease: 'power3.out'
+      const fromX = mode === 'swing' ? 26 : mode === 'weave' ? -26 : 0;
+      const fromY = mode === 'drop' ? -16 : mode === 'glide' ? 12 : 0;
+      gsap.fromTo(copyInner, { opacity: 0, x: fromX, y: fromY, scale: mode === 'tighten' ? .96 : 1 }, {
+        opacity: 1, x: 0, y: 0, scale: 1, duration: mode === 'snap' ? .2 : .42, ease: 'power3.out'
       });
     }
   });
