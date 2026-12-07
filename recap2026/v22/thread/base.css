@@ -47,6 +47,16 @@ body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--font-b);
 .tag.on{opacity:1}
 .tag-paper{fill:url(#paperGrad);stroke:#8c7357;stroke-width:1.2}
 .tag-inner-paper{fill:#e7dcc7;stroke:rgba(23,18,13,.16);stroke-width:1}
+.tag-panel{fill:#17120d;stroke:#3b3025;stroke-width:1.2}
+.motif-border{fill:none;stroke:rgba(239,231,214,.5);stroke-width:1;stroke-dasharray:3 5}
+.motif-line{fill:none;stroke:#e7dcc7;stroke-width:1.2;stroke-linecap:round;opacity:.72}
+.motif-thin{fill:none;stroke:rgba(239,231,214,.35);stroke-width:.8;stroke-linecap:round}
+.motif-accent{fill:none;stroke:#ff5b2e;stroke-width:2;stroke-linecap:round}
+.motif-dot{fill:#e7dcc7;opacity:.55}
+.motif-accent-fill{fill:#ff5b2e}
+.motif-code{font:400 6px var(--font-m);letter-spacing:.12em;fill:rgba(239,231,214,.62);text-transform:uppercase}
+.motif-num{font:700 11px var(--font-m);letter-spacing:.04em;fill:#e7dcc7}
+.motif-stitch{fill:none;stroke:#ff5b2e;stroke-width:1.2;stroke-dasharray:2 4;opacity:.7}
 .tag-print{fill:#111;stroke:#8c7357;stroke-width:2}
 .tag-shadow{fill:#000;opacity:.45}
 .tag-shadow2{fill:#000;opacity:.22}
