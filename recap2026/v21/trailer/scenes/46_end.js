@@ -1,0 +1,24 @@
+const CSS=`
+.s46{background:#030304;color:rgba(238,244,248,.8)}
+.s46-kicker{position:absolute;left:7cqw;top:7cqh;z-index:7;color:rgba(46,230,255,.65)}
+.s46-title{position:absolute;left:7cqw;top:14cqh;z-index:7;font:800 clamp(34px,6.4cqw,82px)/.9 var(--font-display);letter-spacing:-.07em;color:var(--cool-paper)}
+.s46-title em{font-style:normal;color:rgba(46,230,255,.75)}
+.s46-side{position:absolute;right:var(--safe-r);top:7cqh;z-index:7;text-align:right;font:400 8px/1.4 var(--font-mono);color:rgba(238,244,248,.35);text-transform:uppercase}
+.s46-dots{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;gap:4cqw;z-index:4}
+.s46-dots i{display:block;width:8px;height:8px;border-radius:50%;background:var(--old-amber);box-shadow:0 0 18px rgba(255,91,46,.7)}
+.s46-dots i.new{background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.s46-copy{position:absolute;left:7cqw;right:var(--safe-r);bottom:8cqh;z-index:7;display:flex;justify-content:space-between;gap:2em;border-top:1px solid rgba(238,244,248,.12);padding-top:1.4cqh;font:400 8px/1.4 var(--font-mono);color:rgba(238,244,248,.4);text-transform:uppercase}
+.s46-copy b{color:rgba(238,244,248,.8);font-weight:500}
+@media(max-width:620px){.s46-title{font-size:clamp(31px,8.4cqw,48px)}.s46-dots{gap:6cqw}.s46-copy{font-size:7px;flex-wrap:wrap;gap:.5em}.s46-copy span:nth-child(3){display:none}}
+`;
+const style=document.createElement('style');style.id='scene-p46-style';style.textContent=CSS;document.head.appendChild(style);
+export const meta={key:'p46',n:'46',title:'Конец'};
+export function createScene(root,data){
+ const scene=document.createElement('section');scene.className='scene s46';root.replaceChildren(scene);
+ scene.innerHTML=`<div class="s46-kicker mono">46 · конец</div><div class="s46-side">2026<br>31.12.2026</div><h2 class="s46-title">Две машины.<br><em>Не сумма.</em></h2><div class="s46-dots"><i></i><i class="new"></i></div><div class="s46-copy"><span><b>2026</b></span><span><b>2</b> контура</span><span>конец</span></div>`;
+ const dots=[...scene.querySelectorAll('.s46-dots i')];
+ const tl=gsap.timeline({paused:true});
+ tl.from(scene.querySelector('.s46-kicker,.s46-side'),{opacity:0,y:8,duration:.3,stagger:.08},0).from(scene.querySelector('.s46-title'),{opacity:0,y:16,duration:.7,ease:'power2.out'},.1).from(dots,{scale:0,opacity:0,duration:.6,stagger:.2,ease:'back.out(1.7)'},.55).from(scene.querySelector('.s46-copy'),{opacity:0,duration:.4},1.3);
+ tl.progress(0).pause();
+ return {timeline:tl,idle:()=>gsap.to(dots,{opacity:.5,duration:1.2,stagger:.2,yoyo:true,repeat:-1,ease:'sine.inOut'}),meta:{...meta,data}};
+}

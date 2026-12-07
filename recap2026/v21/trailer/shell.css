@@ -1,0 +1,11 @@
+#stage{position:fixed;inset:0;z-index:1}
+#stage>.scene{position:absolute;inset:0}
+#ticks{position:fixed;right:max(14px,2.4vw);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px 0}
+#ticks span{display:block;width:2px;height:10px;background:rgba(241,237,229,.2);transition:background .25s,height .25s}
+#ticks span.on{background:var(--old-amber);height:20px}
+body[data-act="new"] #ticks span.on{background:var(--cyan)}
+#hint{position:fixed;left:50%;bottom:6.5vh;transform:translateX(-50%);z-index:40;color:rgba(241,237,229,.62);font:400 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;animation:hint 2.4s ease-in-out infinite}
+#hint b{color:var(--old-paper);font-weight:500}
+@keyframes hint{0%,100%{opacity:.45}50%{opacity:1}}
+@media(max-width:620px){#ticks{right:10px;gap:4px}#ticks span{height:8px}#ticks span.on{height:16px}#hint{bottom:4.2vh;font-size:8px}}
+@media(prefers-reduced-motion:reduce){#hint{animation:none}}
