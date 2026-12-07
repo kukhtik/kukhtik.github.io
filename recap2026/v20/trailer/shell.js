@@ -28,6 +28,18 @@ import { createScene as apps } from './scenes/27_apps.js';
 import { createScene as search } from './scenes/28_search.js';
 import { createScene as future } from './scenes/29_future.js';
 import { createScene as final } from './scenes/30_final.js';
+import { createScene as shift } from './scenes/31_shift.js';
+import { createScene as night } from './scenes/32_night.js';
+import { createScene as city } from './scenes/33_city.js';
+import { createScene as fleet } from './scenes/34_fleet.js';
+import { createScene as tools2 } from './scenes/35_tools2.js';
+import { createScene as models2 } from './scenes/36_models2.js';
+import { createScene as tokens2 } from './scenes/37_tokens2.js';
+import { createScene as skills2 } from './scenes/38_skills2.js';
+import { createScene as github } from './scenes/39_github.js';
+import { createScene as profiles2 } from './scenes/40_profiles2.js';
+import { createScene as steps } from './scenes/41_steps.js';
+import { createScene as headroom } from './scenes/42_headroom.js';
 
 const stage = document.getElementById('stage');
 const tickRoot = document.getElementById('ticks');
@@ -35,8 +47,8 @@ const hint = document.getElementById('hint');
 const q = new URLSearchParams(location.search);
 const STATIC = q.has('static');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const modules = [ratio, logzoom, week, cache, clock, tools, collapse, hardware, repos, profiles, projects, messages, commits, languages, files, media, visits, domains, models, tokens, api, session, peakday, chars, skills, crashes, apps, search, future, final];
-const keys = ['ratio', 'logzoom', 'week', 'cache', 'clock', 'tools', 'collapse', 'hardware', 'repos', 'profiles', 'projects', 'messages', 'commits', 'languages', 'files', 'media', 'visits', 'domains', 'models', 'tokens', 'api', 'session', 'peakday', 'chars', 'skills', 'crashes', 'apps', 'search', 'future', 'final'];
+const modules = [ratio, logzoom, week, cache, clock, tools, collapse, hardware, repos, profiles, projects, messages, commits, languages, files, media, visits, domains, models, tokens, api, session, peakday, chars, skills, crashes, apps, search, future, final, shift, night, city, fleet, tools2, models2, tokens2, skills2, github, profiles2, steps, headroom];
+const keys = ['ratio', 'logzoom', 'week', 'cache', 'clock', 'tools', 'collapse', 'hardware', 'repos', 'profiles', 'projects', 'messages', 'commits', 'languages', 'files', 'media', 'visits', 'domains', 'models', 'tokens', 'api', 'session', 'peakday', 'chars', 'skills', 'crashes', 'apps', 'search', 'future', 'final', 'shift', 'night', 'city', 'fleet', 'tools2', 'models2', 'tokens2', 'skills2', 'github', 'profiles2', 'steps', 'headroom'];
 const N = modules.length;
 tickRoot.innerHTML = '<span></span>'.repeat(N);
 const ticks = [...tickRoot.querySelectorAll('span')];
@@ -47,7 +59,7 @@ let idleTween = null;
 let busy = false;
 
 const COVER = `<div class="cover"><div class="cover-in"><div class="cover-top"><span>итоги <b>2026</b></span><span>ИТОГИ ГОДА / ${N} СЦЕН</span></div><div><div class="cover-year">20<i>2</i>6</div><div class="cover-line"></div><div class="cover-copy">${N} фактов.<br><em>${N} разных конструкций.</em></div></div><div class="cover-bottom"><span>машина · агенты · <b>один год</b></span><span>01 — ${String(N).padStart(2,'0')}</span></div></div></div>`;
-const OUTRO = `<div class="outro"><div class="outro-in"><div class="outro-kicker mono">ИТОГИ 2026 · ФИНАЛ</div><div class="outro-big">1<i>:</i>32</div><div class="outro-sub">сообщений на одно твоё</div><div class="outro-list"><div class="outro-row"><span>твои сообщения</span><b>340</b></div><div class="outro-row"><span>ответы машины</span><b>10 959</b></div><div class="outro-row"><span>самый длинный / самый короткий</span><b class="hot">140 203 / 6</b></div><div class="outro-row"><span>суббота + воскресенье</span><b class="hot">0</b></div><div class="outro-row"><span>кэш / новый ввод</span><b>18,6×</b></div></div><div class="outro-foot"><span>снимок <b>03.12.2026</b></span><span>${N} фактов · ${N} сцен</span></div></div></div>`;
+const OUTRO = `<div class="outro"><div class="outro-in"><div class="outro-kicker mono">ИТОГИ 2026 · ДВА КОНТУРА</div><div class="outro-big">1<i>:</i>32</div><div class="outro-sub">сообщений на одно твоё · первый контур</div><div class="outro-list"><div class="outro-row"><span>твои сообщения</span><b>340</b></div><div class="outro-row"><span>ответы машины</span><b>10 959</b></div><div class="outro-row"><span>самый длинный / самый короткий</span><b class="hot">140 203 / 6</b></div><div class="outro-row"><span>суббота + воскресенье</span><b class="hot">0</b></div><div class="outro-row"><span>кэш / новый ввод</span><b>18,6×</b></div><div class="outro-row"><span>второй контур · сообщений</span><b class="hot">421 316</b></div><div class="outro-row"><span>второй контур · коммитов</span><b class="hot">7 402</b></div></div><div class="outro-foot"><span>снимок <b>03.12 / 07.12.2026</b></span><span>${N} фактов · ${N} сцен</span></div></div></div>`;
 
 function paintTicks(){
   ticks.forEach((t,k)=>t.classList.toggle('on', i===0 ? false : (i===N+1 ? true : k===i-1)));
@@ -115,8 +127,11 @@ addEventListener('keydown', e=>{
 });
 addEventListener('resize', ()=>{ if (i>=1 && i<=N && tl && (STATIC||reduced)) tl.progress(1); });
 
-fetch('data/facts.json').then(r=>r.json()).then(d=>{
-  facts=d;
+Promise.all([
+  fetch('data/facts.json').then(r=>r.json()),
+  fetch('data/act2.json').then(r=>r.json())
+]).then(([act1, act2])=>{
+  facts={...act1, scenes:{...act1.scenes, ...act2.scenes}};
   const s=q.get('scene');
   show(STATIC && s!==null ? Math.max(0,Math.min(N+1,Number(s))) : 0);
 }).catch(err=>{ console.error(err); stage.textContent='данные недоступны'; });

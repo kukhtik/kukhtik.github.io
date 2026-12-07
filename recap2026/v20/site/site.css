@@ -20,6 +20,8 @@
 .scene-btn.on .n{color:var(--orange)}
 .scene-btn.on .t{color:var(--orange)}
 .scene-btn:hover .t{color:var(--paper)}
+.rail-act{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding:16px 4px 10px;font:400 8px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.rail-act b{font-weight:500;color:var(--paper);letter-spacing:.06em}
 .view{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 28px;gap:14px;background:radial-gradient(70% 70% at 50% 45%,rgba(255,255,255,.025),transparent 70%)}
 .view-top{width:min(100%,430px);display:flex;justify-content:space-between;color:var(--muted);letter-spacing:.08em}
 .view-top b{color:var(--paper);font-weight:500}

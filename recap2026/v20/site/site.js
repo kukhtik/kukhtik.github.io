@@ -28,10 +28,22 @@ import { createScene as apps } from '../trailer/scenes/27_apps.js';
 import { createScene as search } from '../trailer/scenes/28_search.js';
 import { createScene as future } from '../trailer/scenes/29_future.js';
 import { createScene as final } from '../trailer/scenes/30_final.js';
+import { createScene as shift } from '../trailer/scenes/31_shift.js';
+import { createScene as night } from '../trailer/scenes/32_night.js';
+import { createScene as city } from '../trailer/scenes/33_city.js';
+import { createScene as fleet } from '../trailer/scenes/34_fleet.js';
+import { createScene as tools2 } from '../trailer/scenes/35_tools2.js';
+import { createScene as models2 } from '../trailer/scenes/36_models2.js';
+import { createScene as tokens2 } from '../trailer/scenes/37_tokens2.js';
+import { createScene as skills2 } from '../trailer/scenes/38_skills2.js';
+import { createScene as github } from '../trailer/scenes/39_github.js';
+import { createScene as profiles2 } from '../trailer/scenes/40_profiles2.js';
+import { createScene as steps } from '../trailer/scenes/41_steps.js';
+import { createScene as headroom } from '../trailer/scenes/42_headroom.js';
 
-const mods = {ratio, logzoom, week, cache, clock, tools, collapse, hardware, repos, profiles, projects, messages, commits, languages, files, media, visits, domains, models, tokens, api, session, peakday, chars, skills, crashes, apps, search, future, final};
+const mods = {ratio, logzoom, week, cache, clock, tools, collapse, hardware, repos, profiles, projects, messages, commits, languages, files, media, visits, domains, models, tokens, api, session, peakday, chars, skills, crashes, apps, search, future, final, shift, night, city, fleet, tools2, models2, tokens2, skills2, github, profiles2, steps, headroom};
 const metas = [m1, m2, m3, m4];
-const keys = ['ratio','logzoom','week','cache','clock','tools','collapse','hardware','repos','profiles','projects','messages','commits','languages','files','media','visits','domains','models','tokens','api','session','peakday','chars','skills','crashes','apps','search','future','final'];
+const keys = ['ratio','logzoom','week','cache','clock','tools','collapse','hardware','repos','profiles','projects','messages','commits','languages','files','media','visits','domains','models','tokens','api','session','peakday','chars','skills','crashes','apps','search','future','final','shift','night','city','fleet','tools2','models2','tokens2','skills2','github','profiles2','steps','headroom'];
 const $ = s => document.querySelector(s);
 const rail = $('#rail'), frame = $('#frame'), scrub = $('#scrub'), playBtn = $('#play'), time = $('#time');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,10 +90,16 @@ function select(key, autoplay=true){
   paint(); fit();
 }
 function buildRail(){
-  rail.innerHTML = keys.map((k,i)=>{
+  const buttons = keys.map((k,i)=>{
     const d=facts.scenes[k];
-    return `<button class="scene-btn" data-key="${k}" type="button"><span class="n">0${i+1}</span><span><span class="t">${d.title}</span><span class="v">${d.tag.toLowerCase()}</span></span></button>`;
-  }).join('');
+    return `<button class="scene-btn" data-key="${k}" type="button"><span class="n">${String(i+1).padStart(2,'0')}</span><span><span class="t">${d.title}</span><span class="v">${d.tag.toLowerCase()}</span></span></button>`;
+  });
+  const split = buttons.length > 30 ? 30 : buttons.length;
+  rail.innerHTML = [
+    ...buttons.slice(0, split),
+    `<div class="rail-act" role="presentation"><span>Акт II</span><b>Второй контур</b></div>`,
+    ...buttons.slice(split)
+  ].join('');
   rail.querySelectorAll('.scene-btn').forEach(b=>b.addEventListener('click',()=>select(b.dataset.key,true)));
 }
 playBtn.addEventListener('click',()=>{
@@ -104,6 +122,10 @@ $('#silent').addEventListener('click',e=>{
 addEventListener('keydown',e=>{
   if (e.key===' ' && !e.target.closest('input,button')) { e.preventDefault(); playBtn.click(); }
 });
-fetch('../trailer/data/facts.json').then(r=>r.json()).then(d=>{
-  facts=d; buildRail(); select('ratio', true);
+Promise.all([
+  fetch('../trailer/data/facts.json').then(r=>r.json()),
+  fetch('../trailer/data/act2.json').then(r=>r.json())
+]).then(([act1, act2])=>{
+  facts={...act1, scenes:{...act1.scenes, ...act2.scenes}};
+  buildRail(); select('ratio', true);
 }).catch(err=>{ console.error(err); frame.textContent='данные недоступны'; });
