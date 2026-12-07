@@ -1,0 +1,2103 @@
+{
+  "meta": {
+    "title": "2026",
+    "total": 46,
+    "version": "v22",
+    "note": "46 сцен: 45 проектных + финал. Волна 7 — сцены 21–46."
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "key": "hangman",
+      "station": 0,
+      "stationLabel": "дек 25",
+      "date": "2025-12-22",
+      "period": "22 декабря 2025",
+      "kicker": "первый репозиторий года",
+      "title": "HangMan",
+      "lead": "Год начался не с большого проекта, а с игры. 22 декабря появился HangMan: один вечер, один репозиторий, ни одной строки на публику.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "22.12",
+          "l": "декабрь 2025"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "HangMan",
+      "machine": "NITRO PC",
+      "machineRole": "весь код — старая машина",
+      "visual": "hangman",
+      "source": "github_repos.json · createdAt 2025-12-22",
+      "thread": {
+        "in": {
+          "x": -0.04,
+          "y": 0.76,
+          "a": 0
+        },
+        "out": {
+          "x": 0.52,
+          "y": 1.04,
+          "a": 90
+        }
+      }
+    },
+    {
+      "n": 2,
+      "key": "javaanki",
+      "station": 2,
+      "stationLabel": "янв",
+      "date": "2025-12-22/2026-01-23",
+      "period": "22 декабря — 23 января",
+      "kicker": "месяц карточек",
+      "title": "JavaAnki",
+      "lead": "Java через Anki: 32 дня карточек и повторений. Не продукт, а учёба — но именно здесь появился ритм, с которым год пошёл дальше.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "32",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "JavaAnki",
+      "machine": "NITRO PC",
+      "machineRole": "учёба на старой машине",
+      "visual": "cards",
+      "source": "github_repos.json · createdAt 2025-12-22 · pushedAt 2026-01-23",
+      "thread": {
+        "in": {
+          "x": 0.52,
+          "y": -0.04,
+          "a": 90
+        },
+        "out": {
+          "x": 1.04,
+          "y": 0.72,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 3,
+      "key": "geo-converter",
+      "station": 3,
+      "stationLabel": "янв",
+      "date": "2026-01-22/2026-11-04",
+      "period": "22 января 2026",
+      "kicker": "первый инструмент года",
+      "title": "geo-converter",
+      "lead": "Перевод геоданных из одного формата в другой. Один репозиторий, который дожил до ноября — дольше почти всех проектов года.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "22.01",
+          "l": "старт"
+        },
+        {
+          "v": "04.11",
+          "l": "последний push"
+        }
+      ],
+      "project": "geo-converter",
+      "machine": "NITRO PC",
+      "machineRole": "начат на старой машине",
+      "visual": "geo",
+      "source": "github_repos.json · createdAt 2026-01-22 · pushedAt 2026-11-04",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 4,
+      "key": "terminal-player",
+      "station": 8,
+      "stationLabel": "мар",
+      "date": "2026-03-03/2026-03-09",
+      "period": "3–9 марта 2026",
+      "kicker": "неделя на эксперимент",
+      "title": "terminal_player",
+      "lead": "Плеер в терминале: семь дней, один репозиторий, проверка идеи. Не всё, что начинается, должно стать продуктом.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "7",
+          "l": "дней"
+        },
+        {
+          "v": "09.03",
+          "l": "последний push"
+        }
+      ],
+      "project": "terminal_player",
+      "machine": "NITRO PC",
+      "machineRole": "эксперимент на старой машине",
+      "visual": "terminal",
+      "source": "github_repos.json · createdAt 2026-03-03 · pushedAt 2026-03-09",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 5,
+      "key": "link-tracker",
+      "station": 10,
+      "stationLabel": "апр",
+      "date": "2026-04-02/2026-04-03",
+      "period": "2–3 апреля 2026",
+      "kicker": "два репозитория за два дня",
+      "title": "link-tracker",
+      "lead": "Цепочка ссылок: за два дня — два репозитория, link-tracker и link-tracker-3. Идея, которую сразу переписали.",
+      "facts": [
+        {
+          "v": "2",
+          "l": "репозитория"
+        },
+        {
+          "v": "2",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "link-tracker",
+      "machine": "NITRO PC",
+      "machineRole": "старая машина",
+      "visual": "link",
+      "source": "github_repos.json · link-tracker 2026-04-02 · link-tracker-3 2026-04-03",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 6,
+      "key": "statai",
+      "station": 11,
+      "stationLabel": "апр",
+      "date": "2026-04-06",
+      "period": "6 апреля 2026",
+      "kicker": "один день на тексты",
+      "title": "statai",
+      "lead": "Репозиторий статей. Один день, один репозиторий — но тексты остались.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "06.04",
+          "l": "апрель"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "statai",
+      "machine": "NITRO PC",
+      "machineRole": "старая машина",
+      "visual": "statai",
+      "source": "github_repos.json · createdAt 2026-04-06 · pushedAt 2026-04-06",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 7,
+      "key": "piano",
+      "station": 12,
+      "stationLabel": "апр",
+      "date": "2026-04-09",
+      "period": "9 апреля 2026",
+      "kicker": "этюд на клавишах",
+      "title": "PIANO",
+      "lead": "Клавиши на экране. Один день, один репозиторий — короткий этюд.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "09.04",
+          "l": "апрель"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "PIANO",
+      "machine": "NITRO PC",
+      "machineRole": "старая машина",
+      "visual": "piano",
+      "source": "github_repos.json · createdAt 2026-04-09 · pushedAt 2026-04-09",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 8,
+      "key": "abris-2",
+      "station": 13,
+      "stationLabel": "апр",
+      "date": "2026-04-17/2026-04-19",
+      "period": "17–19 апреля 2026",
+      "kicker": "контур за два дня",
+      "title": "ABRIS_2",
+      "lead": "Абрис, который проступил за два дня. Второй заход к контуру — с новым слоем.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "2",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "ABRIS_2",
+      "machine": "NITRO PC",
+      "machineRole": "старая машина",
+      "visual": "abris",
+      "source": "github_repos.json · createdAt 2026-04-17 · pushedAt 2026-04-19",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 9,
+      "key": "vetka",
+      "station": 14,
+      "stationLabel": "апр",
+      "date": "2026-04-19/2026-04-28",
+      "period": "19–28 апреля 2026",
+      "kicker": "девять дней на ветку",
+      "title": "VETKA",
+      "lead": "Ветка: девять дней, один репозиторий. Проект, который вырос из одной идеи в ветвящуюся систему.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "9",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "VETKA",
+      "machine": "NITRO PC",
+      "machineRole": "старая машина",
+      "visual": "vetka",
+      "source": "github_repos.json · createdAt 2026-04-19 · pushedAt 2026-04-28",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 10,
+      "key": "hermes",
+      "station": 15,
+      "stationLabel": "май",
+      "date": "2026-05-13",
+      "period": "13 мая 2026",
+      "kicker": "три контура за один день",
+      "title": "HERMES",
+      "lead": "Три репозитория за один день: автоматизация, GUI и мультиконтур. Один день — три ветки одной системы.",
+      "facts": [
+        {
+          "v": "3",
+          "l": "репозитория"
+        },
+        {
+          "v": "13.05",
+          "l": "май"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "HERMES_AUTOMATION · HERMES_GUI · HERMES_MULTI",
+      "machine": "NITRO PC",
+      "machineRole": "весенний контур",
+      "visual": "hermes",
+      "source": "github_repos.json · 3 repos created 2026-05-13",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 11,
+      "key": "vpn",
+      "station": 16,
+      "stationLabel": "май",
+      "date": "2026-05-13",
+      "period": "13 мая 2026",
+      "kicker": "один день на туннель",
+      "title": "VPN",
+      "lead": "Туннель на один день: один репозиторий, проверка идеи.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "13.05",
+          "l": "май"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "VPN",
+      "machine": "NITRO PC",
+      "machineRole": "весенний контур",
+      "visual": "vpn",
+      "source": "github_repos.json · createdAt 2026-05-13 · pushedAt 2026-05-13",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 12,
+      "key": "family-tree",
+      "station": 17,
+      "stationLabel": "май",
+      "date": "2026-05-16/2026-06-03",
+      "period": "16 мая — 3 июня 2026",
+      "kicker": "родословная за восемнадцать дней",
+      "title": "FAMILY_TREE",
+      "lead": "Граф родословной: восемнадцать дней, один репозиторий. Самая сложная схема весны.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "18",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "FAMILY_TREE",
+      "machine": "NITRO PC",
+      "machineRole": "весенний контур",
+      "visual": "family",
+      "source": "github_repos.json · createdAt 2026-05-16 · pushedAt 2026-06-03",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 13,
+      "key": "pivobot",
+      "station": 18,
+      "stationLabel": "июн",
+      "date": "2026-06-26/2026-07-22",
+      "period": "26 июня — 22 июля 2026",
+      "kicker": "двадцать семь дней на бота",
+      "title": "PIVOBOT",
+      "lead": "PIVOBOT: бот, который прожил почти месяц — с конца июня до конца июля.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "27",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "PIVOBOT",
+      "machine": "KUKHTIK PC",
+      "machineRole": "летний контур",
+      "visual": "pivobot",
+      "source": "github_repos.json · createdAt 2026-06-26 · pushedAt 2026-07-22",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "key": "hermes-agent-desktop",
+      "station": 19,
+      "stationLabel": "июн",
+      "date": "2026-06-27/2026-11-03",
+      "period": "27 июня — 3 ноября 2026",
+      "kicker": "четыре месяца на десктоп",
+      "title": "HERMES_AGENT_DESKTOP",
+      "lead": "HERMES_AGENT_DESKTOP: не неделя и не месяц — проект, который дожил до ноября.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "129",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "HERMES_AGENT_DESKTOP",
+      "machine": "KUKHTIK PC",
+      "machineRole": "долгий контур",
+      "visual": "desktop",
+      "source": "github_repos.json · createdAt 2026-06-27 · pushedAt 2026-11-03",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 15,
+      "key": "engineer-companion",
+      "station": 20,
+      "stationLabel": "июл",
+      "date": "2026-07-06",
+      "period": "6 июля 2026",
+      "kicker": "офлайн-RAG за один день",
+      "title": "engineer-companion",
+      "lead": "Офлайн-RAG по технической документации: гибридный поиск, cross-encoder, ответы без сети.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "06.07",
+          "l": "июль"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "engineer-companion",
+      "machine": "KUKHTIK PC",
+      "machineRole": "летний контур",
+      "visual": "rag",
+      "source": "github_repos.json · createdAt 2026-07-06 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 16,
+      "key": "trading-bot",
+      "station": 21,
+      "stationLabel": "июл",
+      "date": "2026-07-08/2026-11-04",
+      "period": "8 июля — 4 ноября 2026",
+      "kicker": "четыре месяца на стратегию",
+      "title": "trading-bot",
+      "lead": "Bybit futures, стратегия belt_bear: свечи, позиции и четыре месяца проверки.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "4",
+          "l": "месяца"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "trading-bot",
+      "machine": "KUKHTIK PC",
+      "machineRole": "долгий контур",
+      "visual": "trading",
+      "source": "github_repos.json · createdAt 2026-07-08 · pushedAt 2026-11-04 · belt_bear",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 17,
+      "key": "hermes-stack",
+      "station": 22,
+      "stationLabel": "июл",
+      "date": "2026-07-03/2026-07-04",
+      "period": "3–4 июля 2026",
+      "kicker": "четыре репозитория за два дня",
+      "title": "HERMES STACK",
+      "lead": "Патчи, скиллы, визуализация и профили — четыре слоя Hermes за два дня.",
+      "facts": [
+        {
+          "v": "4",
+          "l": "репозитория"
+        },
+        {
+          "v": "2",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "hermes-patches · hermes-skills · hermes-viz · hermes-profiles",
+      "machine": "KUKHTIK PC",
+      "machineRole": "летний контур",
+      "visual": "hstack",
+      "source": "github_repos.json · 4 repos 2026-07-03/04",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 18,
+      "key": "rigger",
+      "station": 23,
+      "stationLabel": "июл",
+      "date": "2026-07-19",
+      "period": "19 июля 2026",
+      "kicker": "один день на каркас",
+      "title": "RIGGER",
+      "lead": "Скелет и связи: один день на каркас, который держит форму.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "19.07",
+          "l": "июль"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "RIGGER",
+      "machine": "KUKHTIK PC",
+      "machineRole": "летний контур",
+      "visual": "rigger",
+      "source": "github_repos.json · createdAt 2026-07-19 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 19,
+      "key": "secret-hitler",
+      "station": 24,
+      "stationLabel": "июл",
+      "date": "2026-07-19",
+      "period": "19 июля 2026",
+      "kicker": "настолка за один день",
+      "title": "SECRET HITLER",
+      "lead": "Тайные роли, голосования и скрытая колода — онлайн-версия настолки за один день.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "19.07",
+          "l": "июль"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "Secret-Hitler-Online",
+      "machine": "KUKHTIK PC",
+      "machineRole": "летний контур",
+      "visual": "hitler",
+      "source": "github_repos.json · createdAt 2026-07-19 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 20,
+      "key": "hermes-reform",
+      "station": 25,
+      "stationLabel": "авг",
+      "date": "2026-08-26/2026-10-05",
+      "period": "26 августа — 5 октября 2026",
+      "kicker": "сорок дней на реформу",
+      "title": "HERMES REFORM",
+      "lead": "Разбор системы на модули и сборка заново. Сорок дней между старой и новой архитектурой.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "40",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "hermes-reform",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "reform",
+      "source": "github_repos.json · createdAt 2026-08-26 · pushedAt 2026-10-05",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 21,
+      "key": "neuro-property-trade",
+      "station": 26,
+      "stationLabel": "сен",
+      "date": "2026-09-06/2026-11-04",
+      "period": "6 сентября — 4 ноября 2026",
+      "kicker": "настольная игра на два месяца",
+      "title": "NEURO PROPERTY",
+      "lead": "Standalone property-trading board game: классические правила и собственная нейро-механика.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "59",
+          "l": "дней"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "neuro-property-trade",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "board",
+      "viz": {
+        "cols": 7,
+        "rows": 5,
+        "label": "PROPERTY BOARD",
+        "sub": "7 × 5 · 8 TOKENS"
+      },
+      "source": "github_repos.json · createdAt 2026-09-06 · pushedAt 2026-11-04 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 22,
+      "key": "kanban-e2e-toycalc",
+      "station": 27,
+      "stationLabel": "сен",
+      "date": "2026-09-13",
+      "period": "13 сентября 2026",
+      "kicker": "e2e за один день",
+      "title": "KANBAN E2E",
+      "lead": "E2E-калькулятор на канбан-доске: проверка пути от карточки до результата.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "13.09",
+          "l": "сентябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "kanban-e2e-toycalc",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "grid",
+      "viz": {
+        "cols": 6,
+        "rows": 4,
+        "label": "E2E CARDS",
+        "sub": "6 × 4"
+      },
+      "source": "github_repos.json · createdAt 2026-09-13",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 23,
+      "key": "vetka-library-webgui",
+      "station": 28,
+      "stationLabel": "сен",
+      "date": "2026-09-18",
+      "period": "18 сентября 2026",
+      "kicker": "библиотека блоков за день",
+      "title": "VETKA LIBRARY",
+      "lead": "WebGUI для проверки библиотеки блоков VETKA_DWG.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "18.09",
+          "l": "сентябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "vetka-library-webgui",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "grid",
+      "viz": {
+        "cols": 7,
+        "rows": 3,
+        "label": "BLOCK LIBRARY",
+        "sub": "7 × 3"
+      },
+      "source": "github_repos.json · createdAt 2026-09-18",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 24,
+      "key": "wnn33-connectome",
+      "station": 29,
+      "stationLabel": "сен",
+      "date": "2026-09-18/2026-11-26",
+      "period": "18 сентября — 26 ноября 2026",
+      "kicker": "коннектом на 70 дней",
+      "title": "WNN33",
+      "lead": "Alpha Connectome: рабочий бэкап, который прожил до конца ноября.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "70",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "wnn33-connectome",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "net",
+      "viz": {
+        "count": 30,
+        "rings": 3,
+        "label": "WNN33 CONNECTOME",
+        "sub": "30 NODES"
+      },
+      "source": "github_repos.json · createdAt 2026-09-18 · pushedAt 2026-11-26",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 25,
+      "key": "vetka-dwg",
+      "station": 30,
+      "stationLabel": "окт",
+      "date": "2026-06-11/2026-11-04",
+      "period": "11 июня — 4 ноября 2026",
+      "kicker": "долгий контур DWG",
+      "title": "VETKA_DWG",
+      "lead": "Photo → DWG на PySide6/QML: долгий проект, который пережил полгода.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "146",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "VETKA_DWG",
+      "machine": "KUKHTIK PC",
+      "machineRole": "долгий контур",
+      "visual": "cad",
+      "viz": {
+        "layers": 5,
+        "label": "PHOTO → DWG",
+        "sub": "5 LAYERS"
+      },
+      "source": "github_repos.json · createdAt 2026-06-11 · pushedAt 2026-11-04",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 26,
+      "key": "mpt",
+      "station": 31,
+      "stationLabel": "окт",
+      "date": "2026-06-22/2026-11-07",
+      "period": "22 июня — 7 ноября 2026",
+      "kicker": "MPT до ноября",
+      "title": "MPT",
+      "lead": "MPT: контур, который дожил до ноября.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "138",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "MPT",
+      "machine": "KUKHTIK PC",
+      "machineRole": "долгий контур",
+      "visual": "pipeline",
+      "viz": {
+        "stages": [
+          "INPUT",
+          "MAP",
+          "RUN",
+          "CHECK",
+          "OUT"
+        ],
+        "label": "MPT",
+        "sub": "5 STAGES"
+      },
+      "source": "github_repos.json · createdAt 2026-06-22 · pushedAt 2026-11-07",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 27,
+      "key": "open-space",
+      "station": 32,
+      "stationLabel": "окт",
+      "date": "2026-10-01/2026-12-01",
+      "period": "1 октября — 1 декабря 2026",
+      "kicker": "витрина с замерами",
+      "title": "OPEN SPACE",
+      "lead": "Showcase с измеренными результатами: агентные системы, офлайн-RAG, CV.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "61",
+          "l": "день"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "Open_space",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "grid",
+      "viz": {
+        "cols": 4,
+        "rows": 5,
+        "label": "SHOWCASE",
+        "sub": "4 × 5"
+      },
+      "source": "github_repos.json · createdAt 2026-10-01 · pushedAt 2026-12-01 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 28,
+      "key": "kukhtik",
+      "station": 33,
+      "stationLabel": "окт",
+      "date": "2026-10-02/2026-11-30",
+      "period": "2 октября — 30 ноября 2026",
+      "kicker": "личный сайт за два месяца",
+      "title": "KUKHTIK",
+      "lead": "Maxim Kukhto — Python / AI-ML engineer: агентные системы, офлайн-RAG, CV.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "59",
+          "l": "дней"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "kukhtik",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "browser",
+      "viz": {
+        "panes": 4,
+        "label": "KUKHTIK",
+        "sub": "4 PANES"
+      },
+      "source": "github_repos.json · createdAt 2026-10-02 · pushedAt 2026-11-30 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 29,
+      "key": "site-concepts",
+      "station": 34,
+      "stationLabel": "окт",
+      "date": "2026-10-09",
+      "period": "9 октября 2026",
+      "kicker": "два концепта за день",
+      "title": "SITE CONCEPTS",
+      "lead": "Два статических концепта: инженерный чертёж и портфолио.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "09.10",
+          "l": "октябрь"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "site-concepts",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "grid",
+      "viz": {
+        "cols": 2,
+        "rows": 2,
+        "label": "TWO CONCEPTS",
+        "sub": "2 × 2"
+      },
+      "source": "github_repos.json · createdAt 2026-10-09 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 30,
+      "key": "razgon-kviz",
+      "station": 35,
+      "stationLabel": "окт",
+      "date": "2026-10-20/2026-10-23",
+      "period": "20–23 октября 2026",
+      "kicker": "квиз за три дня",
+      "title": "RAZGON QUIZ",
+      "lead": "Платформа квиз-бизнеса: зал, пульты, счёт.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "3",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "razgon-kviz",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "board",
+      "viz": {
+        "cols": 6,
+        "rows": 4,
+        "label": "QUIZ BOARD",
+        "sub": "6 × 4"
+      },
+      "source": "github_repos.json · createdAt 2026-10-20 · pushedAt 2026-10-23",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 31,
+      "key": "hermes-coontour",
+      "station": 36,
+      "stationLabel": "окт",
+      "date": "2026-10-23/2026-11-16",
+      "period": "23 октября — 16 ноября 2026",
+      "kicker": "автономный контур",
+      "title": "HERMES CONTOUR",
+      "lead": "Диспетчер → исполнители → проверка: автономный агентский контур.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "24",
+          "l": "дня"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "hermes-coontour",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "net",
+      "viz": {
+        "count": 18,
+        "rings": 2,
+        "label": "AGENT LOOP",
+        "sub": "18 NODES"
+      },
+      "source": "github_repos.json · createdAt 2026-10-23 · pushedAt 2026-11-16",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 32,
+      "key": "wardogs-uma-passthrough",
+      "station": 37,
+      "stationLabel": "окт",
+      "date": "2026-10-24/2026-11-05",
+      "period": "24 октября — 5 ноября 2026",
+      "kicker": "passthrough на 12 дней",
+      "title": "WARDOGS UMA",
+      "lead": "wardogs-uma-passthrough: слой прохождения между контурами.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "12",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "wardogs-uma-passthrough",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "pipeline",
+      "viz": {
+        "stages": [
+          "CAPTURE",
+          "PARSE",
+          "PASS",
+          "UMA"
+        ],
+        "label": "PASSTHROUGH",
+        "sub": "4 STAGES"
+      },
+      "source": "github_repos.json · createdAt 2026-10-24 · pushedAt 2026-11-05",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 33,
+      "key": "kukhtik-github-io",
+      "station": 38,
+      "stationLabel": "окт",
+      "date": "2026-10-26/2026-12-03",
+      "period": "26 октября — 3 декабря 2026",
+      "kicker": "case-study на 38 дней",
+      "title": "KUKHTIK.GITHUB.IO",
+      "lead": "Case-study site: Python / AI engineer — offline RAG, CAD, connectome.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "38",
+          "l": "дней"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "kukhtik.github.io",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "browser",
+      "viz": {
+        "panes": 5,
+        "label": "CASE STUDY",
+        "sub": "5 PANES"
+      },
+      "source": "github_repos.json · createdAt 2026-10-26 · pushedAt 2026-12-03 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 34,
+      "key": "register",
+      "station": 39,
+      "stationLabel": "окт",
+      "date": "2026-10-26",
+      "period": "26 октября 2026",
+      "kicker": "is-a.dev за день",
+      "title": "REGISTER",
+      "lead": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "26.10",
+          "l": "октябрь"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "register",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "grid",
+      "viz": {
+        "cols": 6,
+        "rows": 3,
+        "label": "SUB DOMAINS",
+        "sub": "6 × 3"
+      },
+      "source": "github_repos.json · createdAt 2026-10-26 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 35,
+      "key": "gnss-drawing-agent",
+      "station": 40,
+      "stationLabel": "ноя",
+      "date": "2026-11-03/2026-11-08",
+      "period": "3–8 ноября 2026",
+      "kicker": "контур по GNSS",
+      "title": "GNSS AGENT",
+      "lead": "GNSS + рисование: агент, который ведёт контур.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "5",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "gnss-drawing-agent",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "cad",
+      "viz": {
+        "layers": 4,
+        "label": "GNSS → CONTOUR",
+        "sub": "4 LAYERS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-03 · pushedAt 2026-11-08",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 36,
+      "key": "lcars-console",
+      "station": 41,
+      "stationLabel": "ноя",
+      "date": "2026-11-04/2026-11-05",
+      "period": "4–5 ноября 2026",
+      "kicker": "LCARS за день",
+      "title": "LCARS CONSOLE",
+      "lead": "LCARS console — personal engineering terminal.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "1",
+          "l": "день"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "lcars-console",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "lcars",
+      "viz": {
+        "label": "LCARS CONSOLE",
+        "sub": "6 PANELS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-04 · pushedAt 2026-11-05 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 37,
+      "key": "maya-site",
+      "station": 42,
+      "stationLabel": "ноя",
+      "date": "2026-11-05/2026-11-07",
+      "period": "5–7 ноября 2026",
+      "kicker": "театр за два дня",
+      "title": "MAYA SITE",
+      "lead": "Страница-театр для maya: приватный подарок и публичная версия.",
+      "facts": [
+        {
+          "v": "2",
+          "l": "репозитория"
+        },
+        {
+          "v": "2",
+          "l": "дня"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "maya-site · maya-site-pages",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "stage",
+      "viz": {
+        "cards": 7,
+        "label": "MAYA THEATRE",
+        "sub": "7 CARDS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-05 · pages 2026-11-06",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 38,
+      "key": "cad",
+      "station": 43,
+      "stationLabel": "ноя",
+      "date": "2026-11-07/2026-11-08",
+      "period": "7–8 ноября 2026",
+      "kicker": "эскиз → DXF",
+      "title": "CAD",
+      "lead": "Photo of a field sketch into DXF against the firm's own.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "1",
+          "l": "день"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "cad",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "cad",
+      "viz": {
+        "layers": 3,
+        "label": "PHOTO → DXF",
+        "sub": "3 LAYERS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-07 · pushedAt 2026-11-08 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 39,
+      "key": "research-hub",
+      "station": 44,
+      "stationLabel": "ноя",
+      "date": "2026-11-11/2026-11-27",
+      "period": "11–27 ноября 2026",
+      "kicker": "исследовательский хаб",
+      "title": "RESEARCH HUB",
+      "lead": "Гибридная исследовательская архитектура: карточки, ledger, поиск.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "16",
+          "l": "дней"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "research-hub",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "net",
+      "viz": {
+        "count": 24,
+        "rings": 2,
+        "label": "RESEARCH HUB",
+        "sub": "24 NODES"
+      },
+      "source": "github_repos.json · createdAt 2026-11-11 · pushedAt 2026-11-27",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 40,
+      "key": "aidl2026",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-13",
+      "period": "13 ноября 2026",
+      "kicker": "конференция за день",
+      "title": "AIDL 2026",
+      "lead": "AIDL 2026: конференция, один день.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "13.11",
+          "l": "ноябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "aidl2026-conference",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "stage",
+      "viz": {
+        "cards": 8,
+        "label": "AIDL 2026",
+        "sub": "8 CARDS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-13",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 41,
+      "key": "fitness-form-assistant",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-23",
+      "period": "23 ноября 2026",
+      "kicker": "pose + углы",
+      "title": "FITNESS FORM",
+      "lead": "Помощник формы упражнений: pose + углы суставов, оффлайн.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "23.11",
+          "l": "ноябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "fitness-form-assistant",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "skeleton",
+      "viz": {
+        "label": "POSE + ANGLES",
+        "sub": "14 JOINTS · 4 ARCS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-23",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 42,
+      "key": "vision-core",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-23",
+      "period": "23 ноября 2026",
+      "kicker": "CV-ядро за день",
+      "title": "VISION CORE",
+      "lead": "Переиспользуемое CV-ядро: кадр → детекция → трекинг → скор.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "23.11",
+          "l": "ноябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "vision-core",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "pipeline",
+      "viz": {
+        "stages": [
+          "FRAME",
+          "DETECT",
+          "TRACK",
+          "SCORE",
+          "OUT"
+        ],
+        "label": "CV CORE",
+        "sub": "5 STAGES"
+      },
+      "source": "github_repos.json · createdAt 2026-11-23",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 43,
+      "key": "wow-kobold-grinder",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-23",
+      "period": "23 ноября 2026",
+      "kicker": "пиксельный бот",
+      "title": "WOW KOBOLD",
+      "lead": "Пиксельный бот: захват → детекция → OCR → политика.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "23.11",
+          "l": "ноябрь"
+        },
+        {
+          "v": "private",
+          "l": "видимость"
+        }
+      ],
+      "project": "wow-kobold-grinder",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "pipeline",
+      "viz": {
+        "stages": [
+          "CAPTURE",
+          "DETECT",
+          "OCR",
+          "POLICY",
+          "ACT"
+        ],
+        "label": "PIXEL BOT",
+        "sub": "5 STAGES"
+      },
+      "source": "github_repos.json · createdAt 2026-11-23",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 44,
+      "key": "alfa-connectome",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-26",
+      "period": "26 ноября 2026",
+      "kicker": "кампания на 60 дней",
+      "title": "ALFA CONNECTOME",
+      "lead": "Wunder Fund Alfa Connectome: 60-дневная кампания, карточки и граф.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "60",
+          "l": "дней"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "alfa-connectome-research",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "net",
+      "viz": {
+        "count": 26,
+        "rings": 3,
+        "label": "ALFA CONNECTOME",
+        "sub": "26 NODES"
+      },
+      "source": "github_repos.json · createdAt 2026-11-26 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 45,
+      "key": "atelier",
+      "station": 45,
+      "stationLabel": "ноя",
+      "date": "2026-11-26/2026-11-30",
+      "period": "26–30 ноября 2026",
+      "kicker": "бюро за четыре дня",
+      "title": "ATELIER",
+      "lead": "Atelier — drafting-bureau portfolio of Maxim Kukhto.",
+      "facts": [
+        {
+          "v": "1",
+          "l": "репозиторий"
+        },
+        {
+          "v": "4",
+          "l": "дня"
+        },
+        {
+          "v": "public",
+          "l": "видимость"
+        }
+      ],
+      "project": "atelier",
+      "machine": "KUKHTIK PC",
+      "machineRole": "осенний контур",
+      "visual": "cad",
+      "viz": {
+        "layers": 4,
+        "label": "ATELIER",
+        "sub": "4 LAYERS"
+      },
+      "source": "github_repos.json · createdAt 2026-11-26 · pushedAt 2026-11-30 · public",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    },
+    {
+      "n": 46,
+      "key": "finale",
+      "station": 45,
+      "stationLabel": "дек",
+      "date": "2026-12-31",
+      "period": "весь 2026",
+      "kicker": "59 репозиториев",
+      "title": "2026",
+      "lead": "59 репозиториев, 15 публичных, две машины. Год собран.",
+      "facts": [
+        {
+          "v": "59",
+          "l": "репозиториев"
+        },
+        {
+          "v": "15",
+          "l": "публичных"
+        },
+        {
+          "v": "2",
+          "l": "машины"
+        }
+      ],
+      "project": "all",
+      "machine": "NITRO PC + KUKHTIK PC",
+      "machineRole": "два контура",
+      "visual": "finale",
+      "viz": {
+        "label": "59 REPOS · 15 PUBLIC",
+        "sub": "2 MACHINES · 193 FACTS"
+      },
+      "source": "itogi-2026/stats/catalog.json",
+      "thread": {
+        "in": {
+          "x": 0.04,
+          "y": 0.2,
+          "a": 0
+        },
+        "out": {
+          "x": 0.96,
+          "y": 0.2,
+          "a": 0
+        }
+      }
+    }
+  ]
+}
