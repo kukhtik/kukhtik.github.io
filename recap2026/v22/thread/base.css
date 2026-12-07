@@ -80,6 +80,15 @@ body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--font-b);
 .cord-glow2{fill:none;stroke:#ffb08a;stroke-width:1.2;stroke-dasharray:12 26;stroke-linecap:round;opacity:.55}
 .cord-loop{fill:none;stroke:#d9481f;stroke-width:5;stroke-linecap:round}
 .cord-loop.on{stroke:#ffb08a;stroke-width:6}
+#cord[data-mode="zigzag"] .cord-base{stroke-width:14}
+#cord[data-mode="zigzag"] .cord-mid{stroke-width:8}
+#cord[data-mode="coil"] .cord-base{stroke-width:16}
+#cord[data-mode="coil"] .cord-mid{stroke-width:11}
+#cord[data-mode="knot"] .cord-core{stroke-width:3.4}
+#cord[data-mode="knot"] .cord-glow{stroke-width:3}
+#cord[data-mode="spiral"] .cord-glow{stroke-width:3.2;stroke-dasharray:2 10}
+#cord[data-mode="braid"] .cord-strand-a{stroke-width:3.4;opacity:.95}
+#cord[data-mode="braid"] .cord-strand-b{stroke-width:3.6;opacity:.9}
 .hole-ring{fill:none;stroke:#b9a88e;stroke-width:2;opacity:.8}
 @media(max-width:700px){
   #copy{left:6%;top:6%;max-width:92%}

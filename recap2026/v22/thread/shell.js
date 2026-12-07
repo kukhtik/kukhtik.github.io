@@ -109,6 +109,129 @@ function drawMotif(s, parent, idx) {
   el('circle', { class: 'motif-accent-fill', cx: ax, cy: 246, r: 2 }, g);
 }
 
+const LINE_MODES = ['sag', 'wave', 'zigzag', 'coil', 'knot', 'spiral', 'braid'];
+const SEG = 16;
+let cordPaths = [];
+let linePoints = [];
+let lineTween = null;
+
+function lineModeFor(i) { return LINE_MODES[i % LINE_MODES.length]; }
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function lerpPt(a, b, t) { return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) }; }
+
+function cubicPoint(a, c1, c2, b, t) {
+  const u = 1 - t;
+  return {
+    x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x,
+    y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y
+  };
+}
+
+function basePoint(a, b, t) {
+  const my = (a.y + b.y) / 2;
+  return cubicPoint(a, { x: a.x, y: my }, { x: b.x, y: my }, b, t);
+}
+
+function petalPoint(center, radius, phase, u) {
+  const r = radius * Math.sin(Math.PI * u);
+  const a = Math.PI * 2 * u + phase;
+  return { x: center.x + Math.cos(a) * r, y: center.y + Math.sin(a) * r };
+}
+
+function pointsForMode(mode, active) {
+  const P = tags.map(t => t.grommet);
+  const edge = i => ({ x: tags[i].x + 12, y: tags[i].grommet.y });
+  const bottom = i => ({ x: tags[i].x + 12, y: tags[i].y + TAG_H + 22 });
+  const top = i => ({ x: tags[i].x + 12, y: tags[i].y - 18 });
+  const route = [{ p: { ...P[0] }, gi: 0 }, { p: edge(0), gi: -1 }];
+  for (let i = 0; i < P.length - 1; i++) {
+    route.push({ p: bottom(i), gi: -1 });
+    route.push({ p: top(i + 1), gi: -1 });
+    route.push({ p: edge(i + 1), gi: -1 });
+    route.push({ p: { ...P[i + 1] }, gi: i + 1 });
+    route.push({ p: edge(i + 1), gi: -1 });
+  }
+  const out = [{ ...route[0].p }];
+  for (let k = 0; k < route.length - 1; k++) {
+    const a = route[k].p, b = route[k + 1].p;
+    const gi = route[k].gi;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    for (let j = 1; j < SEG; j++) {
+      const t = j / (SEG - 1);
+      let p;
+      if (gi >= 0 && (mode === 'coil' || (mode === 'knot' && gi === active) || (mode === 'spiral' && gi === active))) {
+        const radius = mode === 'spiral' ? 92 : mode === 'knot' ? 84 : gi === active ? 76 : 56;
+        if (t < .64) p = petalPoint(a, radius, gi * .4, t / .64);
+        else p = lerpPt(a, b, (t - .64) / .36);
+      } else if (mode === 'zigzag' && gi < 0) {
+        const mid = { x: (a.x + b.x) / 2 - 48, y: (a.y + b.y) / 2 };
+        p = t < .5 ? lerpPt(a, mid, t * 2) : lerpPt(mid, b, (t - .5) * 2);
+      } else if (mode === 'wave' && gi < 0) {
+        p = basePoint(a, b, t);
+        const off = Math.sin(t * Math.PI * 2 * 2 + k * .9) * 22 * Math.sin(Math.PI * t);
+        p.x += nx * off; p.y += ny * off;
+      } else {
+        p = basePoint(a, b, t);
+        if (mode === 'braid' && gi < 0) {
+          const off = Math.sin(t * Math.PI * 2 * 3 + k * .7) * 12 * Math.sin(Math.PI * t);
+          p.x += nx * off; p.y += ny * off;
+        }
+      }
+      out.push({ x: p.x, y: p.y });
+    }
+  }
+  return out;
+}
+
+function offsetLine(pts, offset) {
+  return pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    return { x: p.x - dy / len * offset, y: p.y + dx / len * offset };
+  });
+}
+
+function ptsToD(pts) {
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) d += ` L ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;
+  return d;
+}
+
+function setCordD(pts, mode) {
+  const d = ptsToD(pts);
+  const da = mode === 'braid' ? ptsToD(offsetLine(pts, 9)) : d;
+  const db = mode === 'braid' ? ptsToD(offsetLine(pts, -9)) : d;
+  cordPaths.forEach(p => {
+    p.setAttribute('d', p.classList.contains('cord-strand-a') ? da : p.classList.contains('cord-strand-b') ? db : d);
+  });
+  cordG.dataset.mode = mode;
+}
+
+function morphLine(mode, active, instant = false, duration = 1) {
+  const to = pointsForMode(mode, active);
+  if (lineTween) { lineTween.kill(); lineTween = null; }
+  if (instant || reduce) {
+    linePoints = to; setCordD(to, mode); return;
+  }
+  const from = linePoints.map(p => ({ ...p }));
+  const proxy = { t: 0 };
+  lineTween = gsap.to(proxy, {
+    t: 1, duration, ease: 'power3.inOut',
+    onUpdate: () => {
+      const out = new Array(from.length);
+      for (let i = 0; i < from.length; i++) {
+        out[i] = { x: from[i].x + (to[i].x - from[i].x) * proxy.t, y: from[i].y + (to[i].y - from[i].y) * proxy.t };
+      }
+      linePoints = out;
+      setCordD(out, mode);
+    },
+    onComplete: () => { linePoints = to; setCordD(to, mode); lineTween = null; }
+  });
+}
+
 function buildWorld() {
   const defs = el('defs', {}, svg);
   const paper = el('linearGradient', { id: 'paperGrad', x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
@@ -122,12 +245,7 @@ function buildWorld() {
     return { s, i, ...p, rot, grommet };
   });
 
-  const pts = tags.map(t => t.grommet);
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
-    d += ` C ${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
-  }
+  linePoints = pointsForMode('sag', 0);
   const cordLayers = [
     ['cord-shadow', 0],
     ['cord-base', 0],
@@ -139,13 +257,15 @@ function buildWorld() {
     ['cord-glow2', 0],
   ];
   cordLayers.forEach(([cls], i) => {
-    const p = el('path', { d, class: cls, pathLength: '1' }, cordG);
+    const p = el('path', { d: '', class: cls, pathLength: '1' }, cordG);
     if (cls === 'cord-shadow') p.setAttribute('transform', 'translate(5 7)');
     if (cls === 'cord-strand-a') p.setAttribute('transform', 'translate(-4 -5)');
     if (cls === 'cord-strand-b') p.setAttribute('transform', 'translate(4 5)');
     if (cls === 'cord-glow') p.id = 'cordGlow';
     if (cls === 'cord-glow2') p.id = 'cordGlow2';
+    cordPaths.push(p);
   });
+  setCordD(linePoints, 'sag');
 
   tags.forEach((t, i) => {
     const tag = el('g', { class: 'tag', transform: `translate(${t.x} ${t.y})` }, tagsG);
@@ -193,6 +313,7 @@ function buildWorld() {
     s.style.animationDuration = (12 + Math.random() * 10) + 's';
     dust.appendChild(s);
   }
+  world.appendChild(cordG);
 }
 
 function tagDate(s) {
@@ -290,6 +411,9 @@ function go(i, animate = true) {
   const at = tags[i];
   const base = at.rot;
   const mode = motionFor(i);
+  const lineMode = lineModeFor(i);
+  const hideLoops = ['coil', 'knot', 'spiral'].includes(lineMode);
+  tags.forEach(t => { if (t.loop) t.loop.style.display = hideLoops ? 'none' : ''; });
   active = i;
   busy = true;
   tags.forEach((t, j) => {
@@ -315,6 +439,7 @@ function go(i, animate = true) {
   if (!animate || reduce) {
     gsap.set(at.zoom, { scale: 1.025, x: 0, y: 0 });
     gsap.set(at.tilt, { rotation: base });
+    morphLine(lineMode, i, true);
     cam = target; applyCamera();
     renderCopy(s);
     setIdle();
@@ -351,6 +476,7 @@ function go(i, animate = true) {
   if (mode === 'tighten') { dur = .84; ease = 'power4.inOut'; }
   if (mode === 'snap') { dur = .56; ease = 'power4.out'; }
 
+  morphLine(lineMode, i, false, Math.max(.8, dur * 1.05));
   gsap.to(cam, {
     x: target.x, y: target.y, s: target.s, duration: dur, ease,
     onUpdate: applyCamera
